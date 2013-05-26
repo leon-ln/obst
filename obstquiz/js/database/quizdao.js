@@ -1,0 +1,288 @@
+// The Employee Data Access Object (DAO). Encapsulates logic (in this case SQL statements) to access employee data.
+directory.dao.QuizDao = function(db) {
+    this.db = db;
+};
+
+_.extend(directory.dao.QuizDao.prototype, {
+
+    findByAvailable: function(callback) {
+        this.db.transaction(
+            function(tx) {
+                var sql = "SELECT q.quiz_id, qa.dateavailable, q.cindex " +
+                            "FROM QuizAvailable as qa, Quiz as q WHERE qa.quiz_id = q.quiz_id";
+//                tx.executeSql(sql, ['%' + key + '%'],
+                tx.executeSql(sql, null,
+                    function(tx, results) {
+                        var len = results.rows.length,
+                            employees = [],
+                            i = 0;
+                        for (; i < len; i = i + 1) {
+                            employees[i] = results.rows.item(i);
+                        }
+                        callback(employees);
+                    },
+                    this.txErrorHandler);
+            },
+            this.txErrorHandler
+        );
+    },
+
+    findById: function(id, callback) {
+        this.db.transaction(
+            function(tx) {
+                var sql = "SELECT q.quiz_id, qa.dateavailable, q.cindex " +
+                    "FROM QuizAvailable as qa, Quiz as q WHERE qa.quiz_id = q.quiz_id AND q.quiz_id = ?";
+                tx.executeSql(sql, [id],
+                    function(tx, results) {
+                        callback(results.rows.length === 1 ? results.rows.item(0) : null);
+                    }
+                );
+            },
+            this.txErrorHandler
+        );
+    },
+
+    findQuestion: function(questionId, callback) {
+        this.db.transaction(
+            function(tx) {
+                var sql = "SELECT * FROM Question WHERE question_id = ?";
+
+                tx.executeSql(sql, [questionId],
+                    function(tx, results) {
+                        callback(results.rows.length === 1 ? results.rows.item(0) : null);
+                    },
+                    this.txErrorHandler);
+            },
+            this.txErrorHandler
+        );
+    },
+
+    findLatestQuizState: function(quiz_id, user_guid, callback) {
+        this.db.transaction(
+            function(tx) {
+                var sql = "SELECT quiz_id, user_guid, currentquestion_id, started, lastactive, finished, score, numquestions, synced, quizstate_guid " +
+                    "FROM QuizState WHERE quiz_id = ? AND user_guid = ? AND started in (SELECT max(started) FROM QuizState WHERE quiz_id = ? AND user_guid = ?)";
+
+                console.log("QuizDao.findLatestQuizState: %o", [quiz_id,user_guid,quiz_id,user_guid]);
+                tx.executeSql(sql, [quiz_id,user_guid,quiz_id,user_guid],
+                    function(tx, results) {
+                        console.log("QuizDao.findLatestQuizState: %o", results.rows);
+                        callback(results.rows.length === 1 ? results.rows.item(0) : null);
+                    },
+                    this.txErrorHandler);
+            },
+            this.txErrorHandler
+        );
+    },
+
+    insertQuizState: function(quiz_id, user_guid, callback) {
+        this.db.transaction(
+            function(tx) {
+                var sql = "SELECT quiz_id, user_guid, currentquestion_id, started, lastactive, finished, score, numquestions, synced, quizstate_guid " +
+                    "FROM QuizState WHERE quiz_id = ? AND user_guid = ? AND started = (SELECT max(started) FROM QuizState WHERE quiz_id = ? AND user_guid = ?)";
+                tx.executeSql(sql, [quiz_id,user_guid,quiz_id,user_guid],
+                    function(tx, results) {
+                        callback(results.rows.length === 1 ? results.rows.item(0) : null);
+                    }
+                );
+            },
+            this.txErrorHandler
+        );
+    },
+
+    initialize: function(callback)
+    {
+        var self = this;
+
+        callback();
+    },
+
+    getLastSync: function(callback) {
+        this.db.transaction(
+            function(tx) {
+                var sql = "SELECT MAX(lastModified) as lastSync FROM employee";
+                tx.executeSql(sql, this.txErrorHandler,
+                    function(tx, results) {
+                        var lastSync = results.rows.item(0).lastSync;
+                        console.log('Last local timestamp is ' + lastSync);
+                        callback(lastSync);
+                    }
+                );
+            }
+        );
+    },
+
+    sync: function(cbSuccess, cbError) {
+
+        var self = this;
+        console.log('Starting synchronization...');
+        this.getLastSync(function(lastSync){
+            var syncURL = window.localStorage.getItem("syncURL");
+            self.getChanges(syncURL, lastSync,
+                function (changes) {
+                    if (changes.length > 0) {
+                        self.applyChanges(changes, cbSuccess, cbError);
+                    } else {
+                        console.log('Nothing to synchronize');
+                        cbSuccess(0);
+                    }
+                },
+                cbError
+            );
+        });
+
+    },
+
+    getChanges: function(syncURL, modifiedSince, cbSuccess, cbError) {
+        console.log("Getting server changes since  " + modifiedSince + " at " + syncURL);
+        $.ajax({
+            url: syncURL,
+            data: {modifiedSince: modifiedSince},
+            dataType:"json",
+            success:function (data) {
+                console.log("The server returned " + data.length + " changes that occurred after " + modifiedSince);
+                cbSuccess(data);
+            },
+            error: function(model, response) {
+                cbError("Can't get changes from the server. Make sure you the synchronization endpoint is available.");
+            }
+        });
+
+    },
+
+    applyChanges: function(employees, cbSuccess, cbError) {
+        this.db.transaction(
+            function(tx) {
+                var l = employees.length;
+                var sql =
+                    "INSERT OR REPLACE INTO employee " +
+                    "(id, firstName, lastName, managerId, title, department, officePhone, cellPhone, email, city, picture, twitterId, blogURL, deleted, lastModified) " +
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                console.log('Inserting or Updating in local database:');
+                var e;
+                for (var i = 0; i < l; i++) {
+                    $('#count').html(i);
+                    e = employees[i];
+                    console.log(e.id + ' ' + e.firstName + ' ' + e.lastName + ' ' + e.title + ' ' + e.officePhone + ' ' + e.deleted + ' ' + e.lastModified);
+                    var params = [e.id, e.firstName, e.lastName, e.managerId, e.title, e.department, e.officePhone, e.cellPhone, e.email, e.city, e.picture, e.twitterId, e.blogURL, e.deleted, e.lastModified];
+                    tx.executeSql(sql, params);
+                }
+                console.log('Synchronization complete (' + l + ' items synchronized)');
+                cbSuccess(l);
+            },
+            function(tx) {
+                cbError(tx.message);
+            }
+        );
+    },
+
+
+//    dropTable: function(callback) {
+//        this.db.transaction(
+//            function(tx) {
+//                console.log('Dropping EMPLOYEE table');
+//                tx.executeSql('DROP TABLE IF EXISTS employee');
+//            },
+//            this.txErrorHandler,
+//            function() {
+//                console.log('Table employee successfully DROPPED in local SQLite database');
+//                callback();
+//            }
+//        );
+//    },
+//
+//    reset: function(callback) {
+//        var self = this;
+//        this.dropTable(function() {
+//           self.createTable(function(){
+//               callback();
+//           });
+//        });
+//    },
+
+    txResultHandler: function(tx, result)
+    {
+        console.log("Tx result: %o tansaction: %o", result, tx);
+    } ,
+
+    txErrorHandler: function(tx)
+    {
+        console.error("Error: %s", tx.message);
+    }
+
+});
+
+
+// Overriding Backbone's sync method. Replace the default RESTful services-based implementation
+// with a simple local database approach.
+Backbone.sync = function(method, model, options) {
+
+var dao = new model.dao(directory.db);
+
+    console.log("Backbone.sync: %o instanceof: %s", model, model instanceof directory.models.QuizState);
+    console.log("Backbone.sync");
+
+    if(model instanceof directory.models.Quiz)
+    {
+        if(method === "read")
+        {
+            if(model.id)
+            {
+                dao.findById(model.id, function(data) {
+                    options.success(data);
+                });
+            }
+            else if(model.managerId)
+            {
+                dao.findByManager(model.managerId, function(data) {
+                    options.success(data);
+                });
+            }
+            else
+            {
+                dao.findAll(function(data) {
+                    options.success(data);
+                });
+            }
+        }
+    }
+    else if(model instanceof directory.models.Question)
+    {
+        if(method === "read")
+        {
+            if(model.questionId())
+            {
+                dao.findQuestion(model.questionId(),function(data) {
+                    options.success(data);
+                });
+            }
+        }
+        else if(method === "create")
+        {
+            console.log("Backbone.sync: in QuizState.save");
+            options.success(null);
+        }
+    }
+    else if(model instanceof directory.models.QuizState)
+    {
+        console.log("Backbone.sync: in QuizState: %s", method);
+
+        if(method === "read")
+        {
+            console.log("Backbone.sync: in QuizState.read %o %o", model, model.quizId());
+            if(model.quizId() && model.userGuid())
+            {
+                console.log("Backbone.sync: Finding quiz state");
+                dao.findLatestQuizState(model.quizId(),model.userGuid(), function(data) {
+                    options.success(data);
+                });
+            }
+        }
+        else if(method === "create")
+        {
+            console.log("Backbone.sync: in QuizState.save");
+            options.success(null);
+        }
+    }
+
+};
