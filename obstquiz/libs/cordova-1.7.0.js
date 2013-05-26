@@ -1719,13 +1719,13 @@ var utils = require('cordova/utils'),
     DirectoryReader = require('cordova/plugin/DirectoryReader');
 
 /**
- * An interface representing a directory on the file system.
+ * An interface representing a obstquiz on the file system.
  *
  * {boolean} isFile always false (readonly)
  * {boolean} isDirectory always true (readonly)
- * {DOMString} name of the directory, excluding the path leading to it (readonly)
- * {DOMString} fullPath the absolute full path to the directory (readonly)
- * {FileSystem} filesystem on which the directory resides (readonly)
+ * {DOMString} name of the obstquiz, excluding the path leading to it (readonly)
+ * {DOMString} fullPath the absolute full path to the obstquiz (readonly)
+ * {FileSystem} filesystem on which the obstquiz resides (readonly)
  */
 var DirectoryEntry = function(name, fullPath) {
      DirectoryEntry.__super__.constructor.apply(this, [false, true, name, fullPath]);
@@ -1734,17 +1734,17 @@ var DirectoryEntry = function(name, fullPath) {
 utils.extend(DirectoryEntry, Entry);
 
 /**
- * Creates a new DirectoryReader to read entries from this directory
+ * Creates a new DirectoryReader to read entries from this obstquiz
  */
 DirectoryEntry.prototype.createReader = function() {
     return new DirectoryReader(this.fullPath);
 };
 
 /**
- * Creates or looks up a directory
+ * Creates or looks up a obstquiz
  *
- * @param {DOMString} path either a relative or absolute path from this directory in which to look up or create a directory
- * @param {Flags} options to create or excluively create the directory
+ * @param {DOMString} path either a relative or absolute path from this obstquiz in which to look up or create a obstquiz
+ * @param {Flags} options to create or excluively create the obstquiz
  * @param {Function} successCallback is called with the new entry
  * @param {Function} errorCallback is called with a FileError
  */
@@ -1760,7 +1760,7 @@ DirectoryEntry.prototype.getDirectory = function(path, options, successCallback,
 };
 
 /**
- * Deletes a directory and all of it's contents
+ * Deletes a obstquiz and all of it's contents
  *
  * @param {Function} successCallback is called with no parameters
  * @param {Function} errorCallback is called with a FileError
@@ -1775,7 +1775,7 @@ DirectoryEntry.prototype.removeRecursively = function(successCallback, errorCall
 /**
  * Creates or looks up a file
  *
- * @param {DOMString} path either a relative or absolute path from this directory in which to look up or create a file
+ * @param {DOMString} path either a relative or absolute path from this obstquiz in which to look up or create a file
  * @param {Flags} options to create or excluively create the file
  * @param {Function} successCallback is called with the new entry
  * @param {Function} errorCallback is called with a FileError
@@ -1802,14 +1802,14 @@ var exec = require('cordova/exec'),
     FileError = require('cordova/plugin/FileError') ;
 
 /**
- * An interface that lists the files and directories in a directory.
+ * An interface that lists the files and directories in a obstquiz.
  */
 function DirectoryReader(path) {
     this.path = path || null;
 }
 
 /**
- * Returns a list of entries from a directory.
+ * Returns a list of entries from a obstquiz.
  *
  * @param {Function} successCallback is called with a list of entries
  * @param {Function} errorCallback is called with a FileError
@@ -1850,17 +1850,17 @@ var exec = require('cordova/exec'),
     Metadata = require('cordova/plugin/Metadata');
 
 /**
- * Represents a file or directory on the local file system.
+ * Represents a file or obstquiz on the local file system.
  *
  * @param isFile
  *            {boolean} true if Entry is a file (readonly)
  * @param isDirectory
- *            {boolean} true if Entry is a directory (readonly)
+ *            {boolean} true if Entry is a obstquiz (readonly)
  * @param name
- *            {DOMString} name of the file or directory, excluding the path
+ *            {DOMString} name of the file or obstquiz, excluding the path
  *            leading to it (readonly)
  * @param fullPath
- *            {DOMString} the absolute full path to the file or directory
+ *            {DOMString} the absolute full path to the file or obstquiz
  *            (readonly)
  */
 function Entry(isFile, isDirectory, name, fullPath, fileSystem) {
@@ -1892,10 +1892,10 @@ Entry.prototype.getMetadata = function(successCallback, errorCallback) {
 };
 
 /**
- * Move a file or directory to a new location.
+ * Move a file or obstquiz to a new location.
  *
  * @param parent
- *            {DirectoryEntry} the directory to which to move this entry
+ *            {DirectoryEntry} the obstquiz to which to move this entry
  * @param newName
  *            {DOMString} new name of the entry, defaults to the current name
  * @param successCallback
@@ -1942,10 +1942,10 @@ Entry.prototype.moveTo = function(parent, newName, successCallback, errorCallbac
 };
 
 /**
- * Copy a directory to a different location.
+ * Copy a obstquiz to a different location.
  *
  * @param parent
- *            {DirectoryEntry} the directory to which to copy the entry
+ *            {DirectoryEntry} the obstquiz to which to copy the entry
  * @param newName
  *            {DOMString} new name of the entry, defaults to the current name
  * @param successCallback
@@ -2015,9 +2015,9 @@ Entry.prototype.toURI = function(mimeType) {
 };
 
 /**
- * Remove a file or directory. It is an error to attempt to delete a
- * directory that is not empty. It is an error to attempt to delete a
- * root directory of a file system.
+ * Remove a file or obstquiz. It is an error to attempt to delete a
+ * obstquiz that is not empty. It is an error to attempt to delete a
+ * root obstquiz of a file system.
  *
  * @param successCallback {Function} called with no parameters
  * @param errorCallback {Function} called with a FileError
@@ -2178,7 +2178,7 @@ var exec = require('cordova/exec'),
  * This class reads the mobile device file system.
  *
  * For Android:
- *      The root directory is the root of the file system.
+ *      The root obstquiz is the root of the file system.
  *      To read from the SD card, the file name is "sdcard/my_file.txt"
  * @constructor
  */
@@ -2430,7 +2430,7 @@ var DirectoryEntry = require('cordova/plugin/DirectoryEntry');
  *
  * @constructor
  * {DOMString} name the unique name of the file system (readonly)
- * {DirectoryEntry} root directory of the file system (readonly)
+ * {DirectoryEntry} root obstquiz of the file system (readonly)
  */
 var FileSystem = function(name, root) {
     this.name = name || null;
@@ -2488,7 +2488,7 @@ FileTransfer.prototype.upload = function(filePath, server, successCallback, erro
 };
 
 /**
- * Downloads a file form a given URL and saves it to the specified directory.
+ * Downloads a file form a given URL and saves it to the specified obstquiz.
  * @param source {String}          URL of the server to receive the file
  * @param target {String}         Full path of the file on the device
  * @param successCallback (Function}  Callback to be invoked when upload has completed
@@ -2578,7 +2578,7 @@ var exec = require('cordova/exec'),
  * This class writes to the mobile device file system.
  *
  * For Android:
- *      The root directory is the root of the file system.
+ *      The root obstquiz is the root of the file system.
  *      To write to the SD card, the file name is "sdcard/my_file.txt"
  *
  * @constructor
@@ -2832,7 +2832,7 @@ define("cordova/plugin/Flags", function(require, exports, module) {
  * Supplies arguments to methods that lookup or create files and directories.
  *
  * @param create
- *            {boolean} file or directory if it doesn't exist
+ *            {boolean} file or obstquiz if it doesn't exist
  * @param exclusive
  *            {boolean} used with create; if true the command will fail if
  *            target path exists
@@ -3159,7 +3159,7 @@ module.exports = MediaFileData;
 // file: lib/common/plugin/Metadata.js
 define("cordova/plugin/Metadata", function(require, exports, module) {
 /**
- * Information about the state of the file or directory
+ * Information about the state of the file or obstquiz
  *
  * {Date} modificationTime (readonly)
  */
@@ -4277,7 +4277,7 @@ var DirectoryEntry = require('cordova/plugin/DirectoryEntry'),
 
 /**
  * Look up file system Entry referred to by local URI.
- * @param {DOMString} uri  URI referring to a local file or directory
+ * @param {DOMString} uri  URI referring to a local file or obstquiz
  * @param successCallback  invoked with Entry object corresponding to URI
  * @param errorCallback    invoked if error occurs retrieving file system entry
  */
@@ -4288,7 +4288,7 @@ module.exports = function(uri, successCallback, errorCallback) {
             errorCallback(new FileError(error));
         }
     };
-    // if successful, return either a file or directory entry
+    // if successful, return either a file or obstquiz entry
     var success = function(entry) {
         var result;
 

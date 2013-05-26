@@ -1,9 +1,61 @@
 // The Employee Data Access Object (DAO). Encapsulates logic (in this case SQL statements) to access employee data.
-directory.dao.QuizDao = function(db) {
+obstquiz.dao.QuizDao = function(db) {
     this.db = db;
 };
 
-_.extend(directory.dao.QuizDao.prototype, {
+_.extend(obstquiz.dao.QuizDao.prototype,
+{
+    findOptionsByQuestion: function(questionId,callback)
+    {
+        this.db.transaction(
+            function(tx) {
+                var sql = "SELECT * FROM QuestionOption WHERE question_id = ?";
+
+                tx.executeSql(sql, [questionId],
+                    function(tx, results) {
+                        var len = results.rows.length;
+                        var options = [];
+                        var i = 0;
+
+                        for (; i < len; i = i + 1) {
+                            options[i] = results.rows.item(i);
+                        }
+
+                        console.log("findOptionsByQuestion: %s %o",questionId,options)  ;
+
+                        callback(options);
+                    },
+                    this.txErrorHandler);
+            },
+            this.txErrorHandler
+        );
+    },
+
+    findAnswersByQuestion: function(questionId,callback)
+    {
+        this.db.transaction(
+            function(tx) {
+                var sql = "SELECT * FROM QuestionAnswer WHERE question_id = ?";
+
+                tx.executeSql(sql, [questionId],
+                    function(tx, results) {
+                        var len = results.rows.length;
+                        var options = [];
+                        var i = 0;
+
+                        for (; i < len; i = i + 1) {
+                            options[i] = results.rows.item(i);
+                        }
+
+                        console.log("findAnswersByQuestion: %s %o",questionId,options)  ;
+
+                        callback(options);
+                    },
+                    this.txErrorHandler);
+            },
+            this.txErrorHandler
+        );
+    },
 
     findByAvailable: function(callback) {
         this.db.transaction(
@@ -217,12 +269,12 @@ _.extend(directory.dao.QuizDao.prototype, {
 // with a simple local database approach.
 Backbone.sync = function(method, model, options) {
 
-var dao = new model.dao(directory.db);
+var dao = new model.dao(obstquiz.db);
 
-    console.log("Backbone.sync: %o instanceof: %s", model, model instanceof directory.models.QuizState);
+    console.log("Backbone.sync: %o instanceof: %s", model, model instanceof obstquiz.models.QuizState);
     console.log("Backbone.sync");
 
-    if(model instanceof directory.models.Quiz)
+    if(model instanceof obstquiz.models.Quiz)
     {
         if(method === "read")
         {
@@ -246,7 +298,7 @@ var dao = new model.dao(directory.db);
             }
         }
     }
-    else if(model instanceof directory.models.Question)
+    else if(model instanceof obstquiz.models.Question)
     {
         if(method === "read")
         {
@@ -263,7 +315,7 @@ var dao = new model.dao(directory.db);
             options.success(null);
         }
     }
-    else if(model instanceof directory.models.QuizState)
+    else if(model instanceof obstquiz.models.QuizState)
     {
         console.log("Backbone.sync: in QuizState: %s", method);
 

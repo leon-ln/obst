@@ -4,11 +4,11 @@
  * Time: 01:02
  */
 // Creating the application namespace
-var directory = {
+var obstquiz = {
     models: {},
     views: {},
     utils: {},
     dao: {}
 };
 
-directory.db = window.openDatabase("ObstquizDb", "1.0", "Obstquiz Database", 5*1024*1024);
+obstquiz.db = window.openDatabase("ObstquizDb", "1.0", "Obstquiz Database", 5*1024*1024);

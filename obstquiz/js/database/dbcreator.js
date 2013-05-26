@@ -134,7 +134,7 @@ function DbCreator(db)
 
                 t.executeSql("insert into Question(quiz_id,question_id,cindex,qtext,explanation) values(1,1,1,'P0, grav adipositas. Det er full åpning, og du tilkalles for å vurdere fosterhodets stilling. Du klarer ikke å kjenne hvor ryggen ligger ved abdominal palpasjon. Det er også vanskelig å vurdere 5/5, men du synes du kjenner ⅗ av hodet. Du palperer en fontanelle kl 1, vanskelig å kjenne om det er store eller lille.\n Hva er det første du bør gjøre her for å øke treffsikkerheten palpatorisk?','Det er (nesten) alltid lettest å vurdere baktil, fordi det er mer plass. Det er i tillegg som regel mindre ubehagelig for kvinnen. Det beste er derfor å ha som hovedregel at man etter å ha identifisert pilsøm (eller konkludert med at man ikke finner pilsømmen), går baktil og leter etter landemerker der.')");
                 t.executeSql("insert into QuestionOption(question_id,option_id,otext) values(1,0,'Følge sømmene ut fra fontanellen')");
-                t.executeSql("insert into QuestionOption(question_id,option_id,otext) values(1,1,'Følge pilsømmen posteriort for å finne den andre fontanellen')");
+                t.executeSql("insert into QuestionOption(question_id,option_id,otext) values(1,1,'Følge pilsømmen posteriort for \"å finne den andre fontanellen')");
                 t.executeSql("insert into QuestionOption(question_id,option_id,otext) values(1,2,'Kjenner etter øyne')");
                 t.executeSql("insert into QuestionOption(question_id,option_id,otext) values(1,3,'Kjenner etter ører')");
                 t.executeSql("insert into QuestionAnswer(question_id, answer_id) values(1,1)");

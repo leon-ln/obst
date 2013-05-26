@@ -1,8 +1,8 @@
 // -------------------------------------------------- The Models ---------------------------------------------------- //
 
-directory.models.QuizState = Backbone.Model.extend({
+obstquiz.models.QuizState = Backbone.Model.extend({
 
-    dao: directory.dao.QuizDao,
+    dao: obstquiz.dao.QuizDao,
 
     currentQuestionId: function() { return this.get("currentquestion_id")} ,
     userGuid: function() { return this.get("user_guid")},
@@ -24,9 +24,9 @@ directory.models.QuizState = Backbone.Model.extend({
     }
 });
 
-directory.models.Question = Backbone.Model.extend({
+obstquiz.models.Question = Backbone.Model.extend({
 
-    dao: directory.dao.QuizDao,
+    dao: obstquiz.dao.QuizDao,
 
     questionId: function() { return this.get("question_id")},
 
@@ -35,12 +35,108 @@ directory.models.Question = Backbone.Model.extend({
     defaults: {}
 });
 
-directory.models.Quiz = Backbone.Model.extend({
+obstquiz.models.QuestionSelectedOption = Backbone.Model.extend({
 
-    dao: directory.dao.QuizDao,
+    dao: obstquiz.dao.QuizDao,
 
     initialize: function() {
-        this.quizState = new directory.models.QuizState({quiz_id: parseInt(this.id), user_guid: "123"});
+        if(this.get("correct") === true)
+        {
+            this.set({img: "greencheck.png"});
+        }
+        else
+        {
+            this.set({img: "redcross.png"});
+        }
+    },
+
+    defaults: {
+        correct: false,
+        option_id: 0,
+        otext: "Noxin",
+        img: "greencheck.png"
+    }
+});
+
+obstquiz.models.QuestionSelectedOptions =  Backbone.Collection.extend({
+
+    dao: obstquiz.dao.QuizDao,
+
+    model: obstquiz.models.QuestionOption,
+
+    initialize: function() {},
+
+    defaults: {}
+});
+
+obstquiz.models.QuestionAnswer = Backbone.Model.extend({
+
+    dao: obstquiz.dao.QuizDao,
+
+    initialize: function() {},
+
+    defaults: {}
+});
+
+obstquiz.models.QuestionAnswers =  Backbone.Collection.extend({
+
+    dao: obstquiz.dao.QuizDao,
+
+    model: obstquiz.models.QuestionAnswer,
+
+    initialize: function() {},
+
+    defaults: {},
+
+    findAnswersByQuestion: function(questionId, callback)
+    {
+        var dao = new obstquiz.dao.QuizDao(obstquiz.db);
+        var self = this;
+
+        dao.findAnswersByQuestion(questionId,function(data) {
+            self.reset(data);
+            callback();
+        });
+    }
+});
+
+obstquiz.models.QuestionOption = Backbone.Model.extend({
+
+    dao: obstquiz.dao.QuizDao,
+
+    initialize: function() {},
+
+    defaults: {}
+});
+
+obstquiz.models.QuestionOptions =  Backbone.Collection.extend({
+
+    dao: obstquiz.dao.QuizDao,
+
+    model: obstquiz.models.QuestionOption,
+
+    initialize: function() {},
+
+    defaults: {},
+
+    findOptionsByQuestion: function(questionId, callback)
+    {
+        var dao = new obstquiz.dao.QuizDao(obstquiz.db);
+        var self = this;
+
+        dao.findOptionsByQuestion(questionId,function(data) {
+            self.reset(data);
+            callback();
+        });
+    }
+});
+
+obstquiz.models.Quiz = Backbone.Model.extend({
+
+    dao: obstquiz.dao.QuizDao,
+
+    initialize: function() {
+        this.quizState = new obstquiz.models.QuizState({quiz_id: parseInt(this.id), user_guid: "123"});
     },
 
     lastQuizState: function(callback)
@@ -65,7 +161,7 @@ directory.models.Quiz = Backbone.Model.extend({
         this.lastQuizState(function(quizState) {
            console.log("Quiz.currentQuestion: " + quizState.currentQuestionId());
 
-            var q = new directory.models.Question({question_id: quizState.currentQuestionId()});
+            var q = new obstquiz.models.Question({question_id: quizState.currentQuestionId()});
 
             q.fetch({
                 success: function(data)
@@ -84,14 +180,14 @@ directory.models.Quiz = Backbone.Model.extend({
 });
 
 // The QuizCollection Model
-directory.models.Quizzes = Backbone.Collection.extend({
+obstquiz.models.Quizzes = Backbone.Collection.extend({
 
-    dao: directory.dao.QuizDao,
+    dao: obstquiz.dao.QuizDao,
 
-    model: directory.models.Quiz,
+    model: obstquiz.models.Quiz,
 
     findByAvailable: function(callback) {
-        var employeeDAO = new directory.dao.QuizDao(directory.db),
+        var employeeDAO = new obstquiz.dao.QuizDao(obstquiz.db),
             self = this;
         employeeDAO.findByAvailable(function(data) {
             console.log("Quizzes findByAvailable: %o", data);

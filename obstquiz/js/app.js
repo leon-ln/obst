@@ -1,58 +1,184 @@
-directory.renderDetail=function(type, match, ui, page)
+
+obstquiz.getOptionsFromForm = function()
 {
-    console.log("renderQuestion: %o", directory.getId(match));
-    var quiz = new directory.models.Quiz({id: 1}),
+    var $inputs = $('#check-question :input');
+
+    // not sure if you wanted this, but I thought I'd add it.
+    // get an associative array of just the values.
+    var checked = new Array();
+    var text = new Array();
+    $inputs.each(function() {
+        checked.push($(this).is(':checked'));
+        text.push($(this).attr('value'));
+    });
+
+    return [checked, text];
+}
+
+obstquiz.extractAnswerIds = function(answersModel)
+{
+    var answerIds = new Array();
+
+    answersModel.each(function(am){
+
+        answerIds.push(am.get("answer_id"));
+    });
+
+    return answerIds;
+}
+
+obstquiz.renderQuestionAnswer=function(type, match, ui, page)
+{
+    console.log("renderQuestionAnswer: %o", obstquiz.getId(match));
+
+    /* Get the stored current question */
+    var questionObj = JSON.parse(window.localStorage.getItem("currentQuestion"));
+    var questionModel = new obstquiz.models.Question();
+    questionModel.set(questionObj);
+
+    /* Render the explanation (and thus copying in the fileds used for answers */
+    var qaContainer = $('#answer').find(":jqmData(role='content')");
+
+    var questionView = new obstquiz.views.QuestionAnswer({model: questionModel, viewContainer: qaContainer});
+    questionView.render();
+
+    /* Find the answers for the question */
+    var answerOptionsModel = new obstquiz.models.QuestionAnswers();
+
+    answerOptionsModel.findAnswersByQuestion(questionModel.questionId(), function() {
+
+        var options = obstquiz.getOptionsFromForm();
+        var selectedOptionsModel = new obstquiz.models.QuestionSelectedOptions();
+        var selectedAnswerModel = new obstquiz.models.QuestionSelectedOptions();
+
+        var answerIds = obstquiz.extractAnswerIds(answerOptionsModel);
+        var numCorrect = 0;
+        var numSelected = 0;
+
+        /* Find which options the user has selected, and which are the correct ones */
+        options[0].forEach(function(opt, index) {
+
+            if(opt == true)
+            {
+                numSelected += 1;
+                var correct = false;
+
+                if(answerIds.indexOf(index) !== -1)
+                {
+                    correct = true;
+                    numCorrect += 1;
+                }
+
+                selectedOptionsModel.add(new obstquiz.models.QuestionSelectedOption({correct: correct, otext: options[1][index], option_id:index}));
+            }
+
+            if(answerIds.indexOf(index) !== -1)
+            {
+                selectedAnswerModel.add(new obstquiz.models.QuestionSelectedOption({correct: true, otext: options[1][index], option_id:index}));
+            }
+
+
+        });
+
+        /* All correct answers must be selected and no wrong answers may be selected */
+        if(numCorrect === answerIds.length && numSelected === answerIds.length)
+        {
+            console.log("CORRECT ANSWER!!!!!");
+        }
+
+        var qoCont = $('#question-answer-options-content');
+        var questionOptionsView = new obstquiz.views.QuestionAnswerOptions({ model: selectedOptionsModel, question_id: questionModel.questionId(), viewContainer:qoCont});
+
+        var qaCont = $('#question-answer-answers-content');
+        var questionOptionsView = new obstquiz.views.QuestionAnswerOptions({ model: selectedAnswerModel, question_id: questionModel.questionId(), viewContainer:qaCont});
+    });
+};
+
+obstquiz.renderQuestion=function(type, match, ui, page)
+{
+    console.log("renderQuestion: %o", obstquiz.getId(match));
+    var quiz = new obstquiz.models.Quiz({id: 1}),
         self = this;
     quiz.fetch({
-        success: function(data)
+        success: function(quizModel)
         {
-            quiz.currentQuestion(function(question) {
+            quizModel.currentQuestion(function(question) {
 
+                var quizzesDetailsContainer = $('#question').find(":jqmData(role='content')");
 
-                var activitiesDetailsContainer = $('#activity-details').find(":jqmData(role='content')");
-                var activityId = $('#activity-details').jqmData('activityId');
+                var questionView = new obstquiz.views.QuestionPage({model: question, viewContainer: quizzesDetailsContainer});
+                questionView.render();
 
-                console.log("activityId: %s", activityId);
+                var questionOptionsContainer = $('#question-content-checkbox');
 
-                activityDetailsView = new directory.views.QuestionPage({model: question, viewContainer: activitiesDetailsContainer});
-                activityDetailsView.render();
+                var questionOptionsView = new obstquiz.views.QuestionPageOptions({ model: new obstquiz.models.QuestionOptions(), question_id: question.questionId(), viewContainer:questionOptionsContainer});
+
+                window.localStorage.setItem("currentQuestion",JSON.stringify(question));
             });
+
+            window.localStorage.setItem("currentQuiz",quizModel);
         }
     });
 };
 
-directory.getId = function(match)
+obstquiz.getId = function(match)
 {
+    console.log("Router.getId: %o", match);
+
     if(match && match.length > 0)
     {
-        var params = directory.router.getParams(match[1]);
-        return params.id;
+        var params = obstquiz.router.getParams(match[1]);
+
+        if(params)
+        {
+            return params.id;
+        }
     }
 
     return null;
 }
 
-directory.renderQuizzes=function(type, match, ui, page)
+obstquiz.renderQuizzes=function(type, match, ui, page)
 {
-    var dbc = new DbCreator(directory.db);
+    var dbc = new DbCreator(obstquiz.db);
     dbc.ensureDb(function() {
-        var activitiesListContainer = $('#activities').find(":jqmData(role='content')");
-        var activitiesListView = new directory.views.QuizListView({model: new directory.models.Quizzes(), viewContainer: activitiesListContainer});
+        var quizzesListContainer = $('#quizzes').find(":jqmData(role='content')");
+        var quizzesListView = new obstquiz.views.QuizListView({model: new obstquiz.models.Quizzes(), viewContainer: quizzesListContainer});
     });
 };
 
-directory.renderPage = function (type, match, ui) {
+obstquiz.renderPage = function (type, match, ui) {
     console.log('render Page - ' + type, 'match: ' + match);
 };
 
-directory.router=new $.mobile.Router({
-    "#activities": {
-        handler: directory.renderQuizzes, events: "s"
+obstquiz.router=new $.mobile.Router({
+    "#quizzes": {
+        handler: obstquiz.renderQuizzes, events: "s"
     },
-    "#activity-details([?].*)?": {
-        handler: directory.renderDetail, events: "bs"
+    "#answer([?].*)?": {
+        handler: obstquiz.renderQuestionAnswer, events: "bs"
+    },
+    "#question([?].*)?": {
+        handler: obstquiz.renderQuestion, events: "bs"
     },
     ".": {
-        handler: directory.renderPage, events: "bc"
+        handler: obstquiz.renderPage, events: "bc"
     }
 });
+
+//$('#check-question-submit').live('click', function(){
+//    var $inputs = $('#check-question :input');
+//
+//    // not sure if you wanted this, but I thought I'd add it.
+//    // get an associative array of just the values.
+//    var values = {};
+//    $inputs.each(function() {
+//        values[this.name] = $(this).is(':checked');
+//    });
+//
+//    console.log("Bonzzzaiiii: %o",values);
+//    console.log("Bonzzzaiiii: %o",JSON.parse(window.localStorage.getItem("currentQuestion")));
+//
+//    obstquiz.renderQuestionAnswer();
+//
+//});
