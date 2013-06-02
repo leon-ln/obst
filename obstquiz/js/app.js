@@ -3,8 +3,6 @@ obstquiz.getOptionsFromForm = function()
 {
     var $inputs = $('#check-question :input');
 
-    // not sure if you wanted this, but I thought I'd add it.
-    // get an associative array of just the values.
     var checked = new Array();
     var text = new Array();
     $inputs.each(function() {
@@ -35,6 +33,10 @@ obstquiz.renderQuestionAnswer=function(type, match, ui, page)
     var questionObj = JSON.parse(window.localStorage.getItem("currentQuestion"));
     var questionModel = new obstquiz.models.Question();
     questionModel.set(questionObj);
+
+    var quizObj = JSON.parse(window.localStorage.getItem("currentQuiz"));
+    var quizModel = new obstquiz.models.Quiz();
+    quizModel.set(quizObj);
 
     /* Render the explanation (and thus copying in the fileds used for answers */
     var qaContainer = $('#answer').find(":jqmData(role='content')");
@@ -80,24 +82,49 @@ obstquiz.renderQuestionAnswer=function(type, match, ui, page)
 
         });
 
-        /* All correct answers must be selected and no wrong answers may be selected */
-        if(numCorrect === answerIds.length && numSelected === answerIds.length)
+        console.log("Getting last quiz state: %o", quizModel);
+
+        quizModel.lastQuizState(function(quizState)
         {
-            console.log("CORRECT ANSWER!!!!!");
-        }
+            var incScore = 0;
 
-        var qoCont = $('#question-answer-options-content');
-        var questionOptionsView = new obstquiz.views.QuestionAnswerOptions({ model: selectedOptionsModel, question_id: questionModel.questionId(), viewContainer:qoCont});
+            /* All correct answers must be selected and no wrong answers may be selected */
+            if(numCorrect === answerIds.length && numSelected === answerIds.length)
+            {
+                console.log("CORRECT ANSWER!!!!!");
+                incScore = 1;
+            }
 
-        var qaCont = $('#question-answer-answers-content');
-        var questionOptionsView = new obstquiz.views.QuestionAnswerOptions({ model: selectedAnswerModel, question_id: questionModel.questionId(), viewContainer:qaCont});
+            console.log("Quizstate before update: %s", quizState.get("started"));
+
+            quizState.update(true, incScore, quizModel.numQuestions());
+
+            console.log("Quizstate before save: %s", quizState.get("started"));
+
+            quizState.save(null, { success:function(model, response) {
+                console.log('Successfully saved!');
+            },
+                error: function(model, error) {
+                    console.log(model.toJSON());
+                    console.log('error.responseText');
+                }});
+
+            console.log("Quizstate after update: %s", quizState.get("started"));
+
+            var qoCont = $('#question-answer-options-content');
+            var questionOptionsView = new obstquiz.views.QuestionAnswerOptions({ model: selectedOptionsModel, question_id: questionModel.questionId(), viewContainer:qoCont});
+
+            var qaCont = $('#question-answer-answers-content');
+            var questionOptionsView = new obstquiz.views.QuestionAnswerOptions({ model: selectedAnswerModel, question_id: questionModel.questionId(), viewContainer:qaCont});
+
+        });
     });
 };
 
 obstquiz.renderQuestion=function(type, match, ui, page)
 {
     console.log("renderQuestion: %o", obstquiz.getId(match));
-    var quiz = new obstquiz.models.Quiz({id: 1}),
+    var quiz = new obstquiz.models.Quiz({id: obstquiz.getId(match)}),
         self = this;
     quiz.fetch({
         success: function(quizModel)
@@ -116,7 +143,7 @@ obstquiz.renderQuestion=function(type, match, ui, page)
                 window.localStorage.setItem("currentQuestion",JSON.stringify(question));
             });
 
-            window.localStorage.setItem("currentQuiz",quizModel);
+            window.localStorage.setItem("currentQuiz",JSON.stringify(quizModel));
         }
     });
 };

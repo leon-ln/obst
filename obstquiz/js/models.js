@@ -12,6 +12,19 @@ obstquiz.models.QuizState = Backbone.Model.extend({
 
     },
 
+    update: function(isFinished, incScore, numQuestions)
+    {
+        if(isFinished)
+        {
+            this.set("finished", Date.now());
+        }
+
+        this.set("lastactive", Date.now());
+        this.set("score", this.get("score")+incScore);
+        this.set("numquestions", numQuestions);
+        this.set("currentquestion_id", this.get("currentquestion_id")+1);
+    },
+
     defaults: {
         quizstate_guid: guid(),
         currentquestion_id: 0,
@@ -135,17 +148,19 @@ obstquiz.models.Quiz = Backbone.Model.extend({
 
     dao: obstquiz.dao.QuizDao,
 
-    initialize: function() {
-        this.quizState = new obstquiz.models.QuizState({quiz_id: parseInt(this.id), user_guid: "123"});
-    },
+    numQuestions: function() { return this.get("numquestions")} ,
+
+    initialize: function() {},
 
     lastQuizState: function(callback)
     {
-        this.quizState.fetch({
+        var quizState = new obstquiz.models.QuizState({quiz_id: parseInt(this.id), user_guid: "123"});
+
+        quizState.fetch({
             success: function(data)
             {
-                console.log("Quiz.lastQuizState in success: quizState=%o", data);
-                callback(data);
+                console.log("Quiz.lastQuizState in success: quizState=%s", quizState.get('started'));
+                callback(quizState);
             },
             error: function(resp)
             {

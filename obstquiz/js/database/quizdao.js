@@ -127,16 +127,26 @@ _.extend(obstquiz.dao.QuizDao.prototype,
         );
     },
 
-    insertQuizState: function(quiz_id, user_guid, callback) {
+    insertModel: function(tableName, model, callback) {
         this.db.transaction(
-            function(tx) {
-                var sql = "SELECT quiz_id, user_guid, currentquestion_id, started, lastactive, finished, score, numquestions, synced, quizstate_guid " +
-                    "FROM QuizState WHERE quiz_id = ? AND user_guid = ? AND started = (SELECT max(started) FROM QuizState WHERE quiz_id = ? AND user_guid = ?)";
-                tx.executeSql(sql, [quiz_id,user_guid,quiz_id,user_guid],
-                    function(tx, results) {
-                        callback(results.rows.length === 1 ? results.rows.item(0) : null);
-                    }
-                );
+            function(tx)
+            {
+                var colNames = [];
+                var placeholders = [];
+                var params = [];
+
+                Object.keys(model.attributes).forEach(function(key) {
+                    colNames.push(key);
+                    placeholders.push(['?']);
+                    params.push(model.attributes[key]);
+                });
+
+                var sql = "INSERT OR REPLACE INTO `" + tableName + "`(" + colNames.join(",") + ") VALUES(" + placeholders.join(",") + ");"
+
+                console.log("insertModel: %o",model.attributes);
+                console.log("insertModel: %s",sql);
+                console.log("insertModel: %o",params);
+                tx.executeSql(sql, params, function(tx,results) { callback(null); });
             },
             this.txErrorHandler
         );
@@ -329,11 +339,15 @@ var dao = new model.dao(obstquiz.db);
                     options.success(data);
                 });
             }
+            else
+            {
+                console.log("Not a correct quizid for QuizState read")
+            }
         }
         else if(method === "create")
         {
             console.log("Backbone.sync: in QuizState.save");
-            options.success(null);
+            dao.insertModel("QuizState",model,function() { console.log("Success save"); options.success(null); });
         }
     }
 
