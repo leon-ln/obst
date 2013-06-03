@@ -41,7 +41,9 @@ obstquiz.models.Question = Backbone.Model.extend({
 
     dao: obstquiz.dao.QuizDao,
 
-    questionId: function() { return this.get("question_id")},
+    questionId: function() { return this.get("question_id"); },
+    quizId: function() { return this.get("quiz_id"); },
+    cindex: function () { return this.get("cindex"); },
 
     initialize: function() {},
 
@@ -176,7 +178,7 @@ obstquiz.models.Quiz = Backbone.Model.extend({
         this.lastQuizState(function(quizState) {
            console.log("Quiz.currentQuestion: " + quizState.currentQuestionId());
 
-            var q = new obstquiz.models.Question({question_id: quizState.currentQuestionId()});
+            var q = new obstquiz.models.Question({quiz_id: quizState.quizId(), cindex: quizState.currentQuestionId()});
 
             q.fetch({
                 success: function(data)

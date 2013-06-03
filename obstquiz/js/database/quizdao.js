@@ -109,6 +109,22 @@ _.extend(obstquiz.dao.QuizDao.prototype,
         );
     },
 
+    findQuestionByIndex: function(quizId, cindex, callback) {
+        this.db.transaction(
+            function(tx) {
+                var sql = "SELECT * FROM Question WHERE quiz_id = ? AND cindex = ?";
+
+                console.log("QuizDao.findQuestionByIndex: %o", [quizId, cindex]);
+                tx.executeSql(sql, [quizId, cindex],
+                    function(tx, results) {
+                        callback(results.rows.length === 1 ? results.rows.item(0) : null);
+                    },
+                    this.txErrorHandler);
+            },
+            this.txErrorHandler
+        );
+    },
+
     findLatestQuizState: function(quiz_id, user_guid, callback) {
         this.db.transaction(
             function(tx) {
@@ -312,16 +328,17 @@ var dao = new model.dao(obstquiz.db);
     {
         if(method === "read")
         {
-            if(model.questionId())
+            console.log("Backbone.sync: in Question.read: %s %s",model.quizId(),model.cindex());
+            if(model.quizId() !== undefined && model.cindex() !== undefined)
             {
-                dao.findQuestion(model.questionId(),function(data) {
+                dao.findQuestionByIndex(model.quizId(), model.cindex(),function(data) {
                     options.success(data);
                 });
             }
         }
         else if(method === "create")
         {
-            console.log("Backbone.sync: in QuizState.save");
+            console.log("Backbone.sync: in Quistion.save");
             options.success(null);
         }
     }

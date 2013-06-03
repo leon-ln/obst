@@ -123,27 +123,42 @@ obstquiz.renderQuestionAnswer=function(type, match, ui, page)
 
 obstquiz.renderQuestion=function(type, match, ui, page)
 {
-    console.log("renderQuestion: %o", obstquiz.getId(match));
+    var quizObj = JSON.parse(window.localStorage.getItem("currentQuiz"));
+    var quizModel = new obstquiz.models.Quiz();
+    quizModel.set(quizObj);
+
+    quizModel.currentQuestion(function(question) {
+
+        var quizzesDetailsContainer = $('#question').find(":jqmData(role='content')");
+
+        var questionView = new obstquiz.views.QuestionPage({model: question, viewContainer: quizzesDetailsContainer});
+        questionView.render();
+
+        var questionOptionsContainer = $('#question-content-checkbox');
+
+        var questionOptionsView = new obstquiz.views.QuestionPageOptions({ model: new obstquiz.models.QuestionOptions(), question_id: question.questionId(), viewContainer:questionOptionsContainer});
+
+        window.localStorage.setItem("currentQuestion",JSON.stringify(question));
+    });
+};
+
+obstquiz.startQuiz=function(type, match, ui, page, e)
+{
+    // Prevent the translation to happen
+    e.preventDefault();
+
+    // Load the selected quiz and save it to local storage, then redirect to the question page
+    console.log("startQuiz: %o", obstquiz.getId(match));
     var quiz = new obstquiz.models.Quiz({id: obstquiz.getId(match)}),
         self = this;
     quiz.fetch({
         success: function(quizModel)
         {
-            quizModel.currentQuestion(function(question) {
-
-                var quizzesDetailsContainer = $('#question').find(":jqmData(role='content')");
-
-                var questionView = new obstquiz.views.QuestionPage({model: question, viewContainer: quizzesDetailsContainer});
-                questionView.render();
-
-                var questionOptionsContainer = $('#question-content-checkbox');
-
-                var questionOptionsView = new obstquiz.views.QuestionPageOptions({ model: new obstquiz.models.QuestionOptions(), question_id: question.questionId(), viewContainer:questionOptionsContainer});
-
-                window.localStorage.setItem("currentQuestion",JSON.stringify(question));
-            });
-
             window.localStorage.setItem("currentQuiz",JSON.stringify(quizModel));
+
+            // Apparently you should not use this to re-route, but it seems to work
+            // and nothing else I did did work.
+            $.mobile.changePage("#question");
         }
     });
 };
@@ -185,7 +200,10 @@ obstquiz.router=new $.mobile.Router({
     "#answer([?].*)?": {
         handler: obstquiz.renderQuestionAnswer, events: "bs"
     },
-    "#question([?].*)?": {
+    "#startquiz([?].*)?": {
+        handler: obstquiz.startQuiz, events: "bC"
+    },
+    "#question": {
         handler: obstquiz.renderQuestion, events: "bs"
     },
     ".": {
