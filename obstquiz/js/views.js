@@ -109,6 +109,26 @@ obstquiz.views.QuestionPage = Backbone.View.extend({
     }
 });
 
+obstquiz.views.ReportPage = Backbone.View.extend({
+    //since this template will render inside a div, we don't need to specify a tagname
+    initialize: function() {
+        this.template = _.template($('#report-template').html());
+    },
+
+    render: function()
+    {
+        var container = this.options.viewContainer;
+
+        console.log("ReportPage.render: %o", this.model);
+
+        var renderedContent = this.template(this.model.toJSON());
+
+        container.html(renderedContent);
+        container.trigger('create');
+        return this;
+    }
+});
+
 obstquiz.views.QuestionPageOptions  = Backbone.View.extend({
     tagName: 'fieldset',
     id: 'question-options',

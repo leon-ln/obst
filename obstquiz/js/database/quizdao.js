@@ -60,7 +60,7 @@ _.extend(obstquiz.dao.QuizDao.prototype,
     findByAvailable: function(callback) {
         this.db.transaction(
             function(tx) {
-                var sql = "SELECT q.quiz_id, qa.dateavailable, q.cindex " +
+                var sql = "SELECT q.quiz_id, qa.dateavailable, q.cindex, q.numquestions " +
                             "FROM QuizAvailable as qa, Quiz as q WHERE qa.quiz_id = q.quiz_id";
 //                tx.executeSql(sql, ['%' + key + '%'],
                 tx.executeSql(sql, null,
@@ -82,7 +82,7 @@ _.extend(obstquiz.dao.QuizDao.prototype,
     findById: function(id, callback) {
         this.db.transaction(
             function(tx) {
-                var sql = "SELECT q.quiz_id, qa.dateavailable, q.cindex " +
+                var sql = "SELECT q.quiz_id, qa.dateavailable, q.cindex, q.numquestions " +
                     "FROM QuizAvailable as qa, Quiz as q WHERE qa.quiz_id = q.quiz_id AND q.quiz_id = ?";
                 tx.executeSql(sql, [id],
                     function(tx, results) {

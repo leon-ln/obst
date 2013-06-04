@@ -86,6 +86,13 @@ obstquiz.renderQuestionAnswer=function(type, match, ui, page)
 
         quizModel.lastQuizState(function(quizState)
         {
+            var curQuizState = quizState;
+
+            if(quizState.currentQuestionId() >= quizState.numQuestions())
+            {
+                curQuizState =  new obstquiz.models.QuizState({quiz_id: quizState.quizId(), user_guid: "123", numquestions: quizState.numQuestions()});
+            }
+
             var incScore = 0;
 
             /* All correct answers must be selected and no wrong answers may be selected */
@@ -97,19 +104,20 @@ obstquiz.renderQuestionAnswer=function(type, match, ui, page)
 
             console.log("Quizstate before update: %s", quizState.get("started"));
 
-            quizState.update(true, incScore, quizModel.numQuestions());
+            curQuizState.update(true, incScore, quizModel.numQuestions());
 
             console.log("Quizstate before save: %s", quizState.get("started"));
 
-            quizState.save(null, { success:function(model, response) {
-                console.log('Successfully saved!');
-            },
+            curQuizState.save(null, {
+                success:function(model, response) {
+                    console.log('Successfully saved!');
+                },
                 error: function(model, error) {
                     console.log(model.toJSON());
                     console.log('error.responseText');
                 }});
 
-            console.log("Quizstate after update: %s", quizState.get("started"));
+            console.log("Quizstate after update: %s", curQuizState.get("started"));
 
             var qoCont = $('#question-answer-options-content');
             var questionOptionsView = new obstquiz.views.QuestionAnswerOptions({ model: selectedOptionsModel, question_id: questionModel.questionId(), viewContainer:qoCont});
@@ -163,6 +171,42 @@ obstquiz.startQuiz=function(type, match, ui, page, e)
     });
 };
 
+obstquiz.checkEnd=function(type, match, ui, page, e)
+{
+    // Prevent the translation to happen
+    e.preventDefault();
+
+    var quizObj = JSON.parse(window.localStorage.getItem("currentQuiz"));
+    var quizModel = new obstquiz.models.Quiz();
+    quizModel.set(quizObj);
+
+    quizModel.lastQuizState(function (quizState) {
+        console.log("CheckEnd: %s >= %s", quizState.currentQuestionId(), quizModel.numQuestions());
+        if(quizState.currentQuestionId() >= quizModel.numQuestions())
+        {
+            $.mobile.changePage("#report");
+        }
+        else
+        {
+            $.mobile.changePage("#question");
+        }
+    });
+};
+
+obstquiz.report=function(type, match, ui, page, e)
+{
+    var quizObj = JSON.parse(window.localStorage.getItem("currentQuiz"));
+    var quizModel = new obstquiz.models.Quiz();
+    quizModel.set(quizObj);
+
+    quizModel.lastQuizState(function (quizState) {
+        var reportContainer = $('#report').find(":jqmData(role='content')");
+
+        var reportView = new obstquiz.views.ReportPage({model: quizState, viewContainer: reportContainer});
+        reportView.render();
+    });
+};
+
 obstquiz.getId = function(match)
 {
     console.log("Router.getId: %o", match);
@@ -193,6 +237,13 @@ obstquiz.renderPage = function (type, match, ui) {
     console.log('render Page - ' + type, 'match: ' + match);
 };
 
+
+$('div').live('pagehide', function(event, ui)
+{
+    // Reset history to the main page (pressing back in browser brings up main page)
+    history.replaceState(null, null, "");
+});
+
 obstquiz.router=new $.mobile.Router({
     "#quizzes": {
         handler: obstquiz.renderQuizzes, events: "s"
@@ -202,6 +253,12 @@ obstquiz.router=new $.mobile.Router({
     },
     "#startquiz([?].*)?": {
         handler: obstquiz.startQuiz, events: "bC"
+    },
+    "#checkend": {
+        handler: obstquiz.checkEnd, events: "bC"
+    },
+    "#report": {
+        handler: obstquiz.report, events: "bC"
     },
     "#question": {
         handler: obstquiz.renderQuestion, events: "bs"
