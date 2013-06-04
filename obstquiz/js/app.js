@@ -131,23 +131,44 @@ obstquiz.renderQuestionAnswer=function(type, match, ui, page)
 
 obstquiz.renderQuestion=function(type, match, ui, page)
 {
-    var quizObj = JSON.parse(window.localStorage.getItem("currentQuiz"));
-    var quizModel = new obstquiz.models.Quiz();
-    quizModel.set(quizObj);
+    console.log("renderQuestion: event=%s", type);
 
-    quizModel.currentQuestion(function(question) {
+    if(type === "pagebeforeshow")
+    {
+        var quizObj = JSON.parse(window.localStorage.getItem("currentQuiz"));
+        var quizModel = new obstquiz.models.Quiz();
+        quizModel.set(quizObj);
 
-        var quizzesDetailsContainer = $('#question').find(":jqmData(role='content')");
+        quizModel.currentQuestion(function(question) {
 
-        var questionView = new obstquiz.views.QuestionPage({model: question, viewContainer: quizzesDetailsContainer});
-        questionView.render();
+            var quizzesDetailsContainer = $('#question').find(":jqmData(role='content')");
 
-        var questionOptionsContainer = $('#question-content-checkbox');
+            var questionView = new obstquiz.views.QuestionPage({model: question, viewContainer: quizzesDetailsContainer});
+            questionView.render();
 
-        var questionOptionsView = new obstquiz.views.QuestionPageOptions({ model: new obstquiz.models.QuestionOptions(), question_id: question.questionId(), viewContainer:questionOptionsContainer});
+            var questionOptionsContainer = $('#question-content-checkbox');
 
-        window.localStorage.setItem("currentQuestion",JSON.stringify(question));
-    });
+            var questionOptionsView = new obstquiz.views.QuestionPageOptions({ model: new obstquiz.models.QuestionOptions(), question_id: question.questionId(), viewContainer:questionOptionsContainer});
+
+            window.localStorage.setItem("currentQuestion",JSON.stringify(question));
+
+            var
+                currentPage = $(ui.target),
+                options = {},
+                photoSwipeInstance = $("ul.gallery a", ui.target).photoSwipe(options,  currentPage.attr('id'));
+        });
+    }
+    else if(type === "pagehide")
+    {
+        console.log("renderQuestion: in pagehide event=%s", type);
+        var currentPage = $(e.target);
+        var photoSwipeInstance = PhotoSwipe.getInstance(currentPage.attr('id'));
+
+        if (typeof photoSwipeInstance != "undefined" && photoSwipeInstance != null) {
+            PhotoSwipe.detatch(photoSwipeInstance);
+        }
+    }
+
 };
 
 obstquiz.startQuiz=function(type, match, ui, page, e)
@@ -244,6 +265,15 @@ $('div').live('pagehide', function(event, ui)
     history.replaceState(null, null, "");
 });
 
+obstquiz.psGallery = function (type, match, ui) {
+    var
+        currentPage = $(ui.target),
+        options = {},
+        photoSwipeInstance = $("ul.gallery a", ui.target).photoSwipe(options,  currentPage.attr('id'));
+
+    return true;
+};
+
 obstquiz.router=new $.mobile.Router({
     "#quizzes": {
         handler: obstquiz.renderQuizzes, events: "s"
@@ -263,10 +293,47 @@ obstquiz.router=new $.mobile.Router({
     "#question": {
         handler: obstquiz.renderQuestion, events: "bs"
     },
+    "#gallery": {
+        handler: obstquiz.psGallery, events: "bs"
+    },
     ".": {
         handler: obstquiz.renderPage, events: "bc"
     }
 });
+
+//(function(window, $, PhotoSwipe){
+//
+//    $(document).ready(function(){
+//
+//        $('div.gallery-page')
+//            .live('pageshow', function(e){
+//
+//                var
+//                    currentPage = $(e.target),
+//                    options = {},
+//                    photoSwipeInstance = $("ul.gallery a", e.target).photoSwipe(options,  currentPage.attr('id'));
+//
+//                return true;
+//
+//            })
+//
+//            .live('pagehide', function(e){
+//
+//                var
+//                    currentPage = $(e.target),
+//                    photoSwipeInstance = PhotoSwipe.getInstance(currentPage.attr('id'));
+//
+//                if (typeof photoSwipeInstance != "undefined" && photoSwipeInstance != null) {
+//                    PhotoSwipe.detatch(photoSwipeInstance);
+//                }
+//
+//                return true;
+//
+//            });
+//
+//    });
+//
+//}(window, window.jQuery, window.Code.PhotoSwipe));
 
 //$('#check-question-submit').live('click', function(){
 //    var $inputs = $('#check-question :input');
