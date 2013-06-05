@@ -77,15 +77,49 @@
     </script>
 
     <!-- maximum scale added to stop zoom on select controls -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+    <meta name="viewport" content="width=320.1,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="author" content="Leon Ljunggren - 2L Development" />
+    <link rel="apple-touch-icon-precomposed" href="icons/obstquiz_icon.png" />
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="icons/obstquiz_icon_ipad.png" />
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="icons/obstquiz_icon_retina.png" />
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="icons/obstquiz_icon_ipad_retina.png" />
+
+    <link href="icons/apple-touch-startup-image-320x460.png"
+          media="(device-width: 320px) and (device-height: 480px) and (-webkit-device-pixel-ratio: 1)"
+          rel="apple-touch-startup-image">
+
+    <!-- iPhone (Retina) -->
+    <link href="icons/apple-touch-startup-image-640x920.png"
+          media="(device-width: 320px) and (device-height: 480px) and (-webkit-device-pixel-ratio: 2)"
+          rel="apple-touch-startup-image">
+
+    <!-- iPhone 5 -->
+    <link href="icons/apple-touch-startup-image-640x1096.png"
+          media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)"
+          rel="apple-touch-startup-image">
+
+    <!-- iPad -->
+    <link href="icons/apple-touch-startup-image-768x1004.png"
+          media="(device-width: 768px) and (device-height: 1024px) and (orientation: portrait) and (-webkit-device-pixel-ratio: 1)"
+          rel="apple-touch-startup-image">
+    <link href="icons/apple-touch-startup-image-748x1024.png"
+          media="(device-width: 768px) and (device-height: 1024px) and (orientation: landscape) and (-webkit-device-pixel-ratio: 1)"
+          rel="apple-touch-startup-image">
+
+    <!-- iPad (Retina) -->
+    <link href="icons/apple-touch-startup-image-1536x2008.png"
+          media="(device-width: 768px) and (device-height: 1024px) and (orientation: portrait) and (-webkit-device-pixel-ratio: 2)"
+          rel="apple-touch-startup-image">
+    <link href="icons/apple-touch-startup-image-1496x2048.png"
+          media="(device-width: 768px) and (device-height: 1024px) and (orientation: landscape) and (-webkit-device-pixel-ratio: 2)"
+          rel="apple-touch-startup-image">
 </head>
 <body>
 
 <div data-role="page" id="quizzes">
     <div data-role="header" data-position="fixed">
-        <h1>Quizzes</h1>
+        <h1>Obstquiz</h1>
     </div>
     <div data-role="content">
         <!-- the contents of the list view will be rendered via the backbone view -->
@@ -100,28 +134,6 @@
     <div data-role="content" id="report-content">
         <!-- the contents of the list view will be rendered via the backbone view -->
     </div>
-</div>
-
-<div data-role="page" data-add-back-btn="true" id="gallery" class="gallery-page">
-
-    <div data-role="header">
-        <h1>Second Gallery</h1>
-    </div>
-
-    <div data-role="content">
-
-        <ul class="gallery">
-
-            <li><a href="img/ctg_full.jpg" rel="external"><img src="img/ctg_min.jpg" alt="CTG Example" /></a></li>
-            <li><a href="img/ctg_full.jpg" rel="external"><img src="img/ctg_min.jpg" alt="CTG Example" /></a></li>
-        </ul>
-
-    </div>
-
-    <div data-role="footer">
-        <h4>&copy; 2012 Code Computerlove</h4>
-    </div>
-
 </div>
 
 <div data-role="page" id="question" data-add-back-btn="false">

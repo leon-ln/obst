@@ -152,10 +152,11 @@ obstquiz.renderQuestion=function(type, match, ui, page)
 
             window.localStorage.setItem("currentQuestion",JSON.stringify(question));
 
-            var
-                currentPage = $(ui.target),
-                options = {},
-                photoSwipeInstance = $("ul.gallery a", ui.target).photoSwipe(options,  currentPage.attr('id'));
+            var currentPage = $(ui.target);
+
+            // Disable the backbunton hide or safari devices will just go back to the home screen on hide.
+            var options = {preventSlideshow: true, backButtonHideEnabled: false, enableDrag: false};
+            var photoSwipeInstance = $("ul.gallery a", ui.target).photoSwipe(options,  currentPage.attr('id'));
         });
     }
     else if(type === "pagehide")
@@ -261,6 +262,7 @@ obstquiz.renderPage = function (type, match, ui) {
 
 $('div').live('pagehide', function(event, ui)
 {
+    console.log("Destroying history: %s", ui.nextPage[0].id);
     // Reset history to the main page (pressing back in browser brings up main page)
     history.replaceState(null, null, "");
 });
