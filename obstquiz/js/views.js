@@ -140,7 +140,7 @@ obstquiz.views.QuestionPageOptions  = Backbone.View.extend({
         console.log("QuestionPageOptions: %o",this);
         var ko = this;
 
-        this.model.findOptionsByQuestion(this.options.question_id, function() {
+        this.model.findOptionsByQuestion(this.options.questionid, function() {
             ko.render();
         });
     },

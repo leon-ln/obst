@@ -13,17 +13,155 @@ obstquiz.getOptionsFromForm = function()
     return [checked, text];
 }
 
+obstquiz.lastSync = function()
+{
+    var lastSync = window.localStorage.getItem("lastSync");
+
+    console.log("Last synced: %s", lastSync);
+
+    if(lastSync === undefined || lastSync === null)
+    {
+        lastSync = 0;
+    }
+
+    return lastSync;
+}
+
+obstquiz.setLastSync = function()
+{
+    var modified = Date.now();
+
+    console.log("Setting last synced to: %s", modified);
+
+    window.localStorage.setItem("lastSync", modified);
+}
+
+obstquiz.doAsync = function(action,modified,session,callback)
+{
+    $.ajax({
+        type: "GET",
+        url: obstquiz.remoteUrl + "?action="+action+"&time="+modified+"&session="+session,
+        async: true,
+        success : callback
+    });
+}
+
+obstquiz.syncWholeQuestions = function(callback)
+{
+    var dao = new obstquiz.dao.QuizDao(obstquiz.db);
+    var modifed = obstquiz.lastSync();
+
+    // First get the question options
+    obstquiz.doAsync("pullquestionoptions",modifed,obstquiz.currentSession(),function(questionoptions) {
+        dao.insertObjects("QuestionOption",questionoptions, function() {
+
+            // Now the questions answers
+            obstquiz.doAsync("pullquestionanswers",modifed,obstquiz.currentSession(), function(questionanswers) {
+                dao.insertObjects("QuestionAnswer",questionanswers, function() {
+
+                    // Finally the questions
+                    obstquiz.doAsync("pullquestions",modifed,obstquiz.currentSession(), function(questions) {
+                        dao.insertObjects("Question",questions, function() {
+                            obstquiz.setLastSync();
+                            callback();
+                        });
+                    });
+                });
+            });
+        });
+    });
+}
+
 obstquiz.extractAnswerIds = function(answersModel)
 {
     var answerIds = new Array();
 
     answersModel.each(function(am){
 
-        answerIds.push(am.get("answer_id"));
+        answerIds.push(am.get("answerid"));
     });
 
     return answerIds;
 }
+
+obstquiz.currentUser = function()
+{
+    var userObj = JSON.parse(window.localStorage.getItem("currentUser"));
+    var userModel = new obstquiz.models.CurrentUser();
+    userModel.set(userObj);
+
+    return userModel;
+}
+
+obstquiz.currentGuid = function()
+{
+    return obstquiz.currentUser().guid();
+}
+
+obstquiz.currentSession = function()
+{
+    return obstquiz.currentUser().session();
+}
+
+obstquiz.isLoggedIn = function()
+{
+    var userModel = obstquiz.currentUser();
+
+    if(userModel.session() !== undefined)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+}
+
+obstquiz.doLogin = function(username,password)
+{
+    console.log("Logging in using username=%s, password=%s", username, password);
+
+    var userObj = JSON.parse($.ajax({
+        type: "GET",
+        url: obstquiz.remoteUrl + "?action=login&username="+username+"&password="+password,
+        async: false
+    }).responseText);
+
+    console.log("Login response %s", userObj);
+
+    var userModel = new obstquiz.models.CurrentUser();
+    userModel.set(userObj);
+
+    window.localStorage.setItem("currentUser",JSON.stringify(userModel));
+}
+
+obstquiz.login=function(type, match, ui, page, e)
+{
+    // Clear the current logged in person
+    window.localStorage.setItem("currentUser",null);
+};
+
+$('#login-submit').live('click', function(){
+    var $inputs = $('#login-form :input');
+
+    // not sure if you wanted this, but I thought I'd add it.
+    // get an associative array of just the values.
+    var values = {};
+    $inputs.each(function() {
+        values[this.name] = $(this).val();
+    });
+
+    obstquiz.doLogin(values["username"],values["password"]);
+
+    if(obstquiz.isLoggedIn())
+    {
+        $.mobile.changePage("#quizzes");
+    }
+    else
+    {
+        $.mobile.changePage("#login");
+    }
+});
 
 obstquiz.renderQuestionAnswer=function(type, match, ui, page)
 {
@@ -71,12 +209,12 @@ obstquiz.renderQuestionAnswer=function(type, match, ui, page)
                     numCorrect += 1;
                 }
 
-                selectedOptionsModel.add(new obstquiz.models.QuestionSelectedOption({correct: correct, otext: options[1][index], option_id:index}));
+                selectedOptionsModel.add(new obstquiz.models.QuestionSelectedOption({correct: correct, otext: options[1][index], optionid:index}));
             }
 
             if(answerIds.indexOf(index) !== -1)
             {
-                selectedAnswerModel.add(new obstquiz.models.QuestionSelectedOption({correct: true, otext: options[1][index], option_id:index}));
+                selectedAnswerModel.add(new obstquiz.models.QuestionSelectedOption({correct: true, otext: options[1][index], optionid:index}));
             }
 
 
@@ -88,9 +226,9 @@ obstquiz.renderQuestionAnswer=function(type, match, ui, page)
         {
             var curQuizState = quizState;
 
-            if(quizState.currentQuestionId() >= quizState.numQuestions())
+            if(quizState.currentQuestionId() > quizState.numQuestions())
             {
-                curQuizState =  new obstquiz.models.QuizState({quiz_id: quizState.quizId(), user_guid: "123", numquestions: quizState.numQuestions()});
+                curQuizState =  new obstquiz.models.QuizState({quizid: quizState.quizId(), userguid: obstquiz.currentGuid(), numquestions: quizState.numQuestions()});
             }
 
             var incScore = 0;
@@ -120,10 +258,10 @@ obstquiz.renderQuestionAnswer=function(type, match, ui, page)
             console.log("Quizstate after update: %s", curQuizState.get("started"));
 
             var qoCont = $('#question-answer-options-content');
-            var questionOptionsView = new obstquiz.views.QuestionAnswerOptions({ model: selectedOptionsModel, question_id: questionModel.questionId(), viewContainer:qoCont});
+            var questionOptionsView = new obstquiz.views.QuestionAnswerOptions({ model: selectedOptionsModel, questionid: questionModel.questionId(), viewContainer:qoCont});
 
             var qaCont = $('#question-answer-answers-content');
-            var questionOptionsView = new obstquiz.views.QuestionAnswerOptions({ model: selectedAnswerModel, question_id: questionModel.questionId(), viewContainer:qaCont});
+            var questionOptionsView = new obstquiz.views.QuestionAnswerOptions({ model: selectedAnswerModel, questionid: questionModel.questionId(), viewContainer:qaCont});
 
         });
     });
@@ -148,7 +286,7 @@ obstquiz.renderQuestion=function(type, match, ui, page)
 
             var questionOptionsContainer = $('#question-content-checkbox');
 
-            var questionOptionsView = new obstquiz.views.QuestionPageOptions({ model: new obstquiz.models.QuestionOptions(), question_id: question.questionId(), viewContainer:questionOptionsContainer});
+            var questionOptionsView = new obstquiz.views.QuestionPageOptions({ model: new obstquiz.models.QuestionOptions(), questionid: question.questionId(), viewContainer:questionOptionsContainer});
 
             window.localStorage.setItem("currentQuestion",JSON.stringify(question));
 
@@ -203,8 +341,8 @@ obstquiz.checkEnd=function(type, match, ui, page, e)
     quizModel.set(quizObj);
 
     quizModel.lastQuizState(function (quizState) {
-        console.log("CheckEnd: %s >= %s", quizState.currentQuestionId(), quizModel.numQuestions());
-        if(quizState.currentQuestionId() >= quizModel.numQuestions())
+        console.log("CheckEnd: %s > %s", quizState.currentQuestionId(), quizModel.numQuestions());
+        if(quizState.currentQuestionId() > quizModel.numQuestions())
         {
             $.mobile.changePage("#report");
         }
@@ -250,8 +388,20 @@ obstquiz.renderQuizzes=function(type, match, ui, page)
 {
     var dbc = new DbCreator(obstquiz.db);
     dbc.ensureDb(function() {
-        var quizzesListContainer = $('#quizzes').find(":jqmData(role='content')");
-        var quizzesListView = new obstquiz.views.QuizListView({model: new obstquiz.models.Quizzes(), viewContainer: quizzesListContainer});
+
+        if(obstquiz.isLoggedIn())
+        {
+            obstquiz.syncWholeQuestions(function() {
+                console.log("Done syncing questions!");
+            });
+
+            var quizzesListContainer = $('#quizzes').find(":jqmData(role='content')");
+            var quizzesListView = new obstquiz.views.QuizListView({model: new obstquiz.models.Quizzes(), viewContainer: quizzesListContainer});
+        }
+        else
+        {
+            $.mobile.changePage("#login");
+        }
     });
 };
 
@@ -291,6 +441,9 @@ obstquiz.router=new $.mobile.Router({
     },
     "#report": {
         handler: obstquiz.report, events: "bC"
+    },
+    "#login": {
+        handler: obstquiz.login, events: "bs"
     },
     "#question": {
         handler: obstquiz.renderQuestion, events: "bs"

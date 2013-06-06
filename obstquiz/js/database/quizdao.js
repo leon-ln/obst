@@ -9,7 +9,7 @@ _.extend(obstquiz.dao.QuizDao.prototype,
     {
         this.db.transaction(
             function(tx) {
-                var sql = "SELECT * FROM QuestionOption WHERE question_id = ?";
+                var sql = "SELECT * FROM QuestionOption WHERE questionid = ?";
 
                 tx.executeSql(sql, [questionId],
                     function(tx, results) {
@@ -35,7 +35,7 @@ _.extend(obstquiz.dao.QuizDao.prototype,
     {
         this.db.transaction(
             function(tx) {
-                var sql = "SELECT * FROM QuestionAnswer WHERE question_id = ?";
+                var sql = "SELECT * FROM QuestionAnswer WHERE questionid = ?";
 
                 tx.executeSql(sql, [questionId],
                     function(tx, results) {
@@ -60,8 +60,8 @@ _.extend(obstquiz.dao.QuizDao.prototype,
     findByAvailable: function(callback) {
         this.db.transaction(
             function(tx) {
-                var sql = "SELECT q.quiz_id, qa.dateavailable, q.cindex, q.numquestions " +
-                            "FROM QuizAvailable as qa, Quiz as q WHERE qa.quiz_id = q.quiz_id";
+                var sql = "SELECT q.quizid, qa.dateavailable, q.cindex, q.numquestions " +
+                            "FROM QuizAvailable as qa, Quiz as q WHERE qa.quizid = q.quizid";
 //                tx.executeSql(sql, ['%' + key + '%'],
                 tx.executeSql(sql, null,
                     function(tx, results) {
@@ -82,8 +82,8 @@ _.extend(obstquiz.dao.QuizDao.prototype,
     findById: function(id, callback) {
         this.db.transaction(
             function(tx) {
-                var sql = "SELECT q.quiz_id, qa.dateavailable, q.cindex, q.numquestions " +
-                    "FROM QuizAvailable as qa, Quiz as q WHERE qa.quiz_id = q.quiz_id AND q.quiz_id = ?";
+                var sql = "SELECT q.quizid, qa.dateavailable, q.cindex, q.numquestions " +
+                    "FROM QuizAvailable as qa, Quiz as q WHERE qa.quizid = q.quizid AND q.quizid = ?";
                 tx.executeSql(sql, [id],
                     function(tx, results) {
                         callback(results.rows.length === 1 ? results.rows.item(0) : null);
@@ -97,7 +97,7 @@ _.extend(obstquiz.dao.QuizDao.prototype,
     findQuestion: function(questionId, callback) {
         this.db.transaction(
             function(tx) {
-                var sql = "SELECT * FROM Question WHERE question_id = ?";
+                var sql = "SELECT * FROM Question WHERE questionid = ?";
 
                 tx.executeSql(sql, [questionId],
                     function(tx, results) {
@@ -112,7 +112,7 @@ _.extend(obstquiz.dao.QuizDao.prototype,
     findQuestionByIndex: function(quizId, cindex, callback) {
         this.db.transaction(
             function(tx) {
-                var sql = "SELECT * FROM Question WHERE quiz_id = ? AND cindex = ?";
+                var sql = "SELECT * FROM Question WHERE quizid = ? AND cindex = ?";
 
                 console.log("QuizDao.findQuestionByIndex: %o", [quizId, cindex]);
                 tx.executeSql(sql, [quizId, cindex],
@@ -125,14 +125,14 @@ _.extend(obstquiz.dao.QuizDao.prototype,
         );
     },
 
-    findLatestQuizState: function(quiz_id, user_guid, callback) {
+    findLatestQuizState: function(quizid, userguid, callback) {
         this.db.transaction(
             function(tx) {
-                var sql = "SELECT quiz_id, user_guid, currentquestion_id, started, lastactive, finished, score, numquestions, synced, quizstate_guid " +
-                    "FROM QuizState WHERE quiz_id = ? AND user_guid = ? AND started in (SELECT max(started) FROM QuizState WHERE quiz_id = ? AND user_guid = ?)";
+                var sql = "SELECT quizid, userguid, currentquestionid, started, lastactive, finished, score, numquestions, synced, quizstateguid " +
+                    "FROM QuizState WHERE quizid = ? AND userguid = ? AND started in (SELECT max(started) FROM QuizState WHERE quizid = ? AND userguid = ?)";
 
-                console.log("QuizDao.findLatestQuizState: %o", [quiz_id,user_guid,quiz_id,user_guid]);
-                tx.executeSql(sql, [quiz_id,user_guid,quiz_id,user_guid],
+                console.log("QuizDao.findLatestQuizState: %o", [quizid,userguid,quizid,userguid]);
+                tx.executeSql(sql, [quizid,userguid,quizid,userguid],
                     function(tx, results) {
                         console.log("QuizDao.findLatestQuizState: %o", results.rows);
                         callback(results.rows.length === 1 ? results.rows.item(0) : null);
@@ -143,7 +143,24 @@ _.extend(obstquiz.dao.QuizDao.prototype,
         );
     },
 
-    insertModel: function(tableName, model, callback) {
+    insertObjects: function(tableName, objects, callback) {
+
+        var count = 0;
+        var self = this;
+        objects.forEach(function(qo) {
+            self.insertObject(tableName,qo,function() {
+                count++;
+
+                if(count === objects.length)
+                {
+                    callback();
+                }
+            });
+        });
+
+    },
+
+    insertObject: function(tableName, object, callback) {
         this.db.transaction(
             function(tx)
             {
@@ -151,21 +168,25 @@ _.extend(obstquiz.dao.QuizDao.prototype,
                 var placeholders = [];
                 var params = [];
 
-                Object.keys(model.attributes).forEach(function(key) {
+                Object.keys(object).forEach(function(key) {
                     colNames.push(key);
                     placeholders.push(['?']);
-                    params.push(model.attributes[key]);
+                    params.push(object[key]);
                 });
 
                 var sql = "INSERT OR REPLACE INTO `" + tableName + "`(" + colNames.join(",") + ") VALUES(" + placeholders.join(",") + ");"
 
-                console.log("insertModel: %o",model.attributes);
-                console.log("insertModel: %s",sql);
-                console.log("insertModel: %o",params);
+//                console.log("insertModel: %o",object);
+//                console.log("insertModel: %s",sql);
+//                console.log("insertModel: %o",params);
                 tx.executeSql(sql, params, function(tx,results) { callback(null); });
             },
             this.txErrorHandler
         );
+    },
+
+    insertModel: function(tableName, model, callback) {
+        this.insertObject(tableName,model.attributes, callback);
     },
 
     initialize: function(callback)

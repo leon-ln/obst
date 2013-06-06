@@ -4,13 +4,13 @@ obstquiz.models.QuizState = Backbone.Model.extend({
 
     dao: obstquiz.dao.QuizDao,
 
-    currentQuestionId: function() { return this.get("currentquestion_id")} ,
-    userGuid: function() { return this.get("user_guid")},
-    quizId: function() { return this.get("quiz_id")},
+    currentQuestionId: function() { return this.get("currentquestionid")} ,
+    userGuid: function() { return this.get("userguid")},
+    quizId: function() { return this.get("quizid")},
     numQuestions: function() { return this.get("numquestions")} ,
 
     initialize: function() {
-        this.set("quizstate_guid", guid());
+        this.set("quizstateguid", guid());
         this.set("started", Date.now());
         this.set("lastactive", Date.now());
     },
@@ -25,12 +25,12 @@ obstquiz.models.QuizState = Backbone.Model.extend({
         this.set("lastactive", Date.now());
         this.set("score", this.get("score")+incScore);
         this.set("numquestions", numQuestions);
-        this.set("currentquestion_id", this.get("currentquestion_id")+1);
+        this.set("currentquestionid", this.get("currentquestionid")+1);
     },
 
     defaults: {
-        quizstate_guid: null,
-        currentquestion_id: 0,
+        quizstateguid: null,
+        currentquestionid: 1,
         started: 0,
         lastactive: 0,
         finished: null,
@@ -44,8 +44,8 @@ obstquiz.models.Question = Backbone.Model.extend({
 
     dao: obstquiz.dao.QuizDao,
 
-    questionId: function() { return this.get("question_id"); },
-    quizId: function() { return this.get("quiz_id"); },
+    questionId: function() { return this.get("questionid"); },
+    quizId: function() { return this.get("quizid"); },
     cindex: function () { return this.get("cindex"); },
 
     initialize: function() {},
@@ -70,7 +70,7 @@ obstquiz.models.QuestionSelectedOption = Backbone.Model.extend({
 
     defaults: {
         correct: false,
-        option_id: 0,
+        optionid: 0,
         otext: "Noxin",
         img: "greencheck.png"
     }
@@ -149,6 +149,16 @@ obstquiz.models.QuestionOptions =  Backbone.Collection.extend({
     }
 });
 
+obstquiz.models.CurrentUser = Backbone.Model.extend({
+
+    dao: obstquiz.dao.QuizDao,
+
+    guid: function() { return this.get("userguid"); },
+    session: function() { return this.get("session"); },
+
+    initialize: function() {}
+});
+
 obstquiz.models.Quiz = Backbone.Model.extend({
 
     dao: obstquiz.dao.QuizDao,
@@ -160,7 +170,7 @@ obstquiz.models.Quiz = Backbone.Model.extend({
 
     lastQuizState: function(callback)
     {
-        var quizState = new obstquiz.models.QuizState({quiz_id: parseInt(this.id), user_guid: "123", numquestions: this.numQuestions()});
+        var quizState = new obstquiz.models.QuizState({quizid: parseInt(this.id), userguid: obstquiz.currentGuid(), numquestions: this.numQuestions()});
 
         quizState.fetch({
             success: function(data)
@@ -184,15 +194,15 @@ obstquiz.models.Quiz = Backbone.Model.extend({
 
             var curQuizState = quizState;
 
-            console.log("Quiz.lastQuizState in success: %s >= %s", quizState.currentQuestionId(), quizState.numQuestions());
-            if(quizState.currentQuestionId() >= quizState.numQuestions())
+            console.log("Quiz.lastQuizState in success: %s > %s", quizState.currentQuestionId(), quizState.numQuestions());
+            if(quizState.currentQuestionId() > quizState.numQuestions())
             {
-                console.log("Quiz.lastQuizState in success: %s >= %s", curQuizState.currentQuestionId(), curQuizState.numQuestions());
-                curQuizState =  new obstquiz.models.QuizState({quiz_id: quizState.quizId(), user_guid: "123", numquestions: quizState.numQuestions()});
+                console.log("Quiz.lastQuizState in success: %s > %s", curQuizState.currentQuestionId(), curQuizState.numQuestions());
+                curQuizState =  new obstquiz.models.QuizState({quizid: quizState.quizId(), userguid: obstquiz.currentGuid(), numquestions: quizState.numQuestions()});
             }
-            console.log("Quiz.lastQuizState in success: %s >= %s", curQuizState.currentQuestionId(), curQuizState.numQuestions());
+            console.log("Quiz.lastQuizState in success: %s > %s", curQuizState.currentQuestionId(), curQuizState.numQuestions());
 
-            var q = new obstquiz.models.Question({quiz_id: curQuizState.quizId(), cindex: curQuizState.currentQuestionId()});
+            var q = new obstquiz.models.Question({quizid: curQuizState.quizId(), cindex: curQuizState.currentQuestionId()});
 
             q.fetch({
                 success: function(data)
