@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
+    <wb-module deploy-name="ProObstquizWebClientTest">
+        <wb-resource deploy-path="/" source-path="/WebContent" tag="defaultRootSource"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src"/>
+        <dependent-module archiveName="ProObstquizWebClient.jar" deploy-path="/WEB-INF/lib" handle="module:/resource/ProObstquizWebClient/ProObstquizWebClient">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="jstl-1.2.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib//home/lars/workspace/gitspace/lars/KikoraExternalLibs/kwas/jstl-1.2.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="ProObstquizLib.jar" deploy-path="/WEB-INF/lib" handle="module:/resource/ProObstquizLib/ProObstquizLib">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="commons-codec-1.4.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib//home/lars/workspace/gitspace/lars/KikoraExternalLibs/kwas/commons-codec-1.4.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="gson-2.1.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib//home/lars/workspace/gitspace/lars/KikoraExternalLibs/kwas/gson-2.1.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="mysql-connector-java-5.1.13-bin.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib//home/lars/workspace/gitspace/lars/KikoraExternalLibs/kwas/mysql-connector-java-5.1.13-bin.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <property name="context-root" value="ProObstquizWebClientTest"/>
+        <property name="java-output-path" value="/ProObstquizWebClientTest/build/classes"/>
+    </wb-module>
+</project-modules>

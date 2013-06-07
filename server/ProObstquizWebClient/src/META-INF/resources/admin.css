@@ -1,0 +1,265 @@
+*{
+	margin: 0px;
+	padding: 0px;
+}
+
+a { cursor: pointer; color: white; }
+a:hover,a.hover { text-decoration: underline; color: #A7C942;}
+
+h1{
+	font: bold 25px Tahoma;
+}
+h2{
+	font: bold 14px Tahoma;
+}
+
+header, section, footer, aside, nav, article, hgroup{
+	display: block;
+}
+
+body{
+	text-align: center;
+	background: black;
+	background-image:url('tile.jpg');
+
+}
+
+aside{
+	float: left;
+}
+
+#outer{
+	/*border: 1px solid black;*/
+	width: 1100px;
+	margin: 10px auto;
+	text-align: left;
+}
+
+#top_header{
+	margin: -25px;
+	
+	width: 170px;
+	color: white;
+	padding: 10px;
+	position:relative;
+	left:-93px;
+	top: 95px;
+	
+	transform:rotate(270deg);
+	-ms-transform:rotate(270deg); /* IE 9 */
+	-moz-transform:rotate(270deg); /* Firefox */
+	-webkit-transform:rotate(270deg); /* Safari and Chrome */
+	-o-transform:rotate(207deg); /* Opera */
+}
+
+#top_menu{
+	
+	color: white;
+}
+
+#top_menu li{
+	display: inline-block;
+	list-style:none;
+	padding: 5px;
+	margin-left: 20px;
+	font: bold 14px Tahoma;
+	
+}
+
+section{
+
+}
+
+#artlogin{
+	text-align: center;		
+}
+
+#art table
+{
+	border-collapse: collapse;
+    	font-family: "Trebuchet MS",Arial,Helvetica,sans-serif;
+    	width: 100%;
+}
+
+#art table th {
+    background-color: #A7C942;
+    color: #FFFFFF;
+    font-size: 18px;
+    padding-bottom: 4px;
+    padding-top: 5px;
+    text-align: left;
+}
+
+#art table td
+{
+	padding-bottom: 2px;
+    	padding-top: 2px;
+}
+
+#art table th, table td
+{
+	border: 1px solid #98BF21;
+	padding-left: 5px;
+}
+
+.liq {
+    background-color: #98BF21;
+    border: 2px solid #A7C942;
+    border-radius: 5px 5px 5px 5px;
+    color: black;
+    padding: 3px 3px 3px 15px;
+}
+
+.liqselected {
+    background-color: #789F21;
+    border: 2px solid #577521;
+    border-radius: 5px 5px 5px 5px;
+    color: white;
+    padding: 3px 3px 3px 15px;
+}
+
+#art table tr.alt td 
+{
+color:#000000;
+background-color:#EAF2D3;
+}
+
+#quizname{
+	margin: -25px;
+	font: bold 20px Tahoma;
+	background-color: black;
+	border: 2px solid #EAF2D3;
+	border-radius:5px;
+	width: 200px;
+	color: white;
+	padding: 4px;
+	position:relative;
+	left:855px;
+	top: -5px;
+}
+#save{
+	margin: -25px;
+	font: bold 15px Tahoma;
+	/*	
+	background-color: black;
+	border: 2px solid #EAF2D3;
+	border-radius:5px;
+	width: 200px;
+	color: white;
+	padding: 4px;
+	*/
+	position:relative;
+	left:710px;
+	top: 110px;
+}
+/*
+#save:hover{
+	font: bold 40px Tahoma;
+}
+*/
+tr:hover {
+  background-color: white;
+  cursor: hand; cursor: pointer;
+}
+
+li:hover {
+   background-color: white;
+  cursor: hand; cursor: pointer;
+}
+
+
+article{
+	float: left;
+	width: 800px; 
+	margin: 10px;
+	background: #FFFBCC;
+	border: 2px solid black;
+	border-radius:5px;
+	padding: 10px;
+	margin-bottom: 15px;
+}
+
+#quizquestion
+{
+	position:relative;
+	top: -90px;
+}
+
+#question_list{
+	
+	width: 210px;
+	margin: 20px 0px;
+	border: 2px solid black;
+	border-radius:5px;
+	padding:15px 20px 10px 20px;
+	background:#EAF2D3;
+}
+
+#controller{
+	width: 210px;
+	height: 100px;
+	margin: 20px 0px;
+	border: 2px solid black;
+	border-radius:5px;
+	padding:35px 20px 10px 20px;
+	background:#EAF2D3;
+}
+
+#status{
+	
+ 	width: 245px;
+	font: normal 12px Tahoma;
+/*
+	margin: -25px;
+	font: bold 20px Tahoma;
+	background-color: black;
+	border: 2px solid #EAF2D3;
+	border-radius:5px;
+	width: 200px;
+	color: white;
+	padding: 4px;
+*/
+	position:relative;
+	left:825px;
+	top: 15px;
+}
+
+#box
+{
+
+	padding-top: 5px;
+	padding-bottom: 5px;
+	background-color:  #FFFBCC;
+	border: 2px solid #FFFBCC;
+	border-radius:5px;
+}
+#box table td
+{
+	padding-left:15px;
+    	padding-right: 15px;
+	
+}
+
+#status table{
+	
+}
+
+#art #status table  th, #art #status table  td{
+    border:none;
+    
+}
+
+
+
+#question_list li{
+	list-style: none;
+	padding: 3px;
+}
+
+#foot{
+	clear: both;
+	text-align: right;
+	padding: 20px;
+
+	color: white;
+}

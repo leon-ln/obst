@@ -1,0 +1,238 @@
+package com.ll.obsquiz.value;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+import com.ll.obstquiz.setting.DataBaseSettings;
+
+public class Quiz {
+	/*
+	+----------+------------+------+-----+---------+----------------+
+	| Field    | Type       | Null | Key | Default | Extra          |
+	+----------+------------+------+-----+---------+----------------+
+	| quiz_id  | int(11)    | NO   | PRI | NULL    | auto_increment |
+	| deployed | tinyint(1) | YES  |     | 0       |                |
+	| enabled  | tinyint(1) | YES  |     | 0       |                |
+	+----------+------------+------+-----+---------+----------------+
+	 */
+
+	private int quizid = 0;
+	private String name;
+	private Timestamp modified;
+	private boolean deployed = false;
+	private boolean enabled = false;
+
+
+	public static void save(Quiz quiz) throws SQLException
+	{
+		Connection con = null;
+		PreparedStatement st = null;
+		ResultSet rs = null;
+
+		try {
+			con = DriverManager.getConnection(DataBaseSettings.url, DataBaseSettings.user, DataBaseSettings.pwd);
+
+			if(quiz.quizid > 0)
+			{
+				st = con.prepareStatement("UPDATE Quiz set deployed=?, enabled=?, name=? WHERE quiz_id=?");
+				st.setInt(4, quiz.quizid);
+
+			}
+			else
+			{
+				st = con.prepareStatement("INSERT INTO Quiz(deployed,enabled,name) values(?,?,?)", Statement.RETURN_GENERATED_KEYS);
+			}
+			st.setBoolean(1, quiz.deployed);
+			st.setBoolean(2, quiz.enabled);
+			st.setString(3, quiz.name);
+
+
+			st.execute();
+
+			if(quiz.quizid < 1)
+			{
+				rs = st.getGeneratedKeys();
+				if(rs.next())
+				{
+					quiz.quizid = rs.getInt(1);
+				}
+			}
+
+
+		} 
+		finally {
+			try {
+				if (rs != null)
+				{
+					rs.close();
+				}
+				if (st != null) {
+					st.close();
+				}
+				if (con != null) {
+					con.close();
+				}
+
+			} catch (SQLException ex) {
+				Logger lgr = Logger.getLogger("");
+				lgr.log(Level.WARNING, ex.getMessage(), ex);
+			}
+		}
+	}
+
+	public static ArrayList<Quiz> getQuizes(boolean superuser) throws SQLException
+	{
+		ArrayList<Quiz> quizes = new ArrayList<Quiz>();
+
+		Connection con = null;
+		PreparedStatement st = null;
+		ResultSet rs = null;
+
+
+		try {
+			con = DriverManager.getConnection(DataBaseSettings.url, DataBaseSettings.user, DataBaseSettings.pwd);
+
+			if(superuser)
+			{
+				st = con.prepareStatement("SELECT * FROM Quiz");
+			}
+			else
+			{
+				st = con.prepareStatement("SELECT * FROM Quiz WHERE  deployed = ?");
+				st.setBoolean(1, true);
+			}
+			rs = st.executeQuery();
+
+			while (rs.next()) 
+			{
+				Quiz q = new Quiz();
+				q.deployed = rs.getBoolean("deployed");
+				q.enabled = rs.getBoolean("enabled");
+				q.modified = rs.getTimestamp("modified");
+				q.name = rs.getString("name");
+				q.quizid = rs.getInt("quiz_id");
+
+				quizes.add(q);
+			}
+		} finally {
+			try {
+				if (rs != null) {
+					rs.close();
+				}
+				if (st != null) {
+					st.close();
+				}
+				if (con != null) {
+					con.close();
+				}
+
+			} catch (SQLException ex) {
+				Logger lgr = Logger.getLogger("");
+				lgr.log(Level.WARNING, ex.getMessage(), ex);
+			}
+		}
+
+		return quizes;    
+	}
+
+	public static ArrayList<Quiz> getQuiz(int quizid) throws SQLException
+	{
+		ArrayList<Quiz> quizes = new ArrayList<Quiz>();
+
+		Connection con = null;
+		PreparedStatement st = null;
+		ResultSet rs = null;
+
+
+
+		try {
+			con = DriverManager.getConnection(DataBaseSettings.url, DataBaseSettings.user, DataBaseSettings.pwd);
+
+			st = con.prepareStatement("SELECT * FROM Quiz WHERE quiz_id = ?");
+
+			st.setInt(1, quizid);
+
+			rs = st.executeQuery();
+
+			while (rs.next()) 
+			{
+				Quiz q = new Quiz();
+				q.deployed = rs.getBoolean("deployed");
+				q.enabled = rs.getBoolean("enabled");
+				q.modified = rs.getTimestamp("modified");
+				q.name = rs.getString("name");
+				q.quizid = rs.getInt("quiz_id");
+
+				quizes.add(q);
+			}
+		} finally {
+			try {
+				if (rs != null) {
+					rs.close();
+				}
+				if (st != null) {
+					st.close();
+				}
+				if (con != null) {
+					con.close();
+				}
+
+			} catch (SQLException ex) {
+				Logger lgr = Logger.getLogger("");
+				lgr.log(Level.WARNING, ex.getMessage(), ex);
+			}
+		}
+
+		return quizes;    
+	}
+
+	public int getQuizid() {
+		return quizid;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public Timestamp getModified() {
+		return modified;
+	}
+
+	public boolean isDeployed() {
+		return deployed;
+	}
+
+	public boolean isEnabled() {
+		return enabled;
+	}
+
+	public void setQuizid(int quizid) {
+		this.quizid = quizid;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public void setModified(Timestamp modified) {
+		this.modified = modified;
+	}
+
+	public void setDeployed(boolean deployed) {
+		this.deployed = deployed;
+	}
+
+	public void setEnabled(boolean enabled) {
+		this.enabled = enabled;
+	}
+
+
+}
