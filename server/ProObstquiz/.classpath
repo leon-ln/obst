@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="src" path="src"/>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-1.6"/>
+	<classpathentry kind="lib" path="bcprov-jdk15-146.jar"/>
+	<classpathentry kind="lib" path="JavaPNS_2.2.jar"/>
+	<classpathentry kind="lib" path="log4j-1.2.15.jar"/>
+	<classpathentry kind="con" path="org.eclipse.jst.server.core.container/org.eclipse.jst.server.tomcat.runtimeTarget/Apache Tomcat v7.0"/>
+	<classpathentry combineaccessrules="false" kind="src" path="/ProObstquizLib"/>
+	<classpathentry kind="lib" path="/ExternalLibs/commons-codec-1.4.jar"/>
+	<classpathentry kind="lib" path="/ExternalLibs/jstl-1.2.jar"/>
+	<classpathentry kind="lib" path="/ExternalLibs/mysql-connector-java-5.1.13-bin.jar"/>
+	<classpathentry kind="lib" path="/ExternalLibs/gson-2.2.2.jar"/>
+	<classpathentry kind="output" path="bin"/>
+</classpath>
