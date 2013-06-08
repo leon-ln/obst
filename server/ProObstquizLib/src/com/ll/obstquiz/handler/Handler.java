@@ -9,6 +9,7 @@ import javax.servlet.http.HttpServletResponse;
 
 public interface Handler {
 	
+	public static final String VERSION = "version";
 	public static final String DATA = "data";
 	public static final String MAXINDEX = "maxindex";
 	public static final String QUESTIONID ="questionid";

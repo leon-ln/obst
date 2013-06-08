@@ -6,7 +6,7 @@ LOG=$(pwd)/log.txt
 
 FULLPATH=$(pwd)
 REMOVEPATH1=/login
-REMOVEPATH2=/DistScripts/scripts
+REMOVEPATH2=/Distscripts/scripts
 
 FULLPATH=${FULLPATH%%$REMOVEPATH1}
 FULLPATH=${FULLPATH%%$REMOVEPATH2}

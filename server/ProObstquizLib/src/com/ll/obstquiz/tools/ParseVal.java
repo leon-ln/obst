@@ -1,12 +1,19 @@
 package com.ll.obstquiz.tools;
 
-import java.sql.SQLException;
-
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 
-public class ParseVal {
+import org.apache.commons.lang.time.FastDateFormat;
 
+public class ParseVal 
+{
+	static final FastDateFormat formater = FastDateFormat.getInstance("yyyy-MM-dd HH:mm:ss");
+
+	public static String longToDateString(long time)
+	{
+		return formater.format(time);
+	}
+	
 	public static int resolveInt(HttpServletRequest req, String name) throws ServletException
 	{
 		String maxindex = req.getParameter(name);

@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Map.Entry;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
@@ -46,8 +45,9 @@ public class QuizHandler implements Handler
 		else if(ACTION_PULLQUIZES.equals(action))
 		{
 			CurrentUser cu = DeviceSession.instance.getSession((String)re.getAttribute(SESSION));
+			long lastSync = ParseVal.resolveLong(re, TIME);
 			
-			ArrayList<Quiz> questions = Quiz.getQuizes(cu.isSuper());
+			ArrayList<Quiz> questions = Quiz.getQuizes(cu.isSuper(), lastSync);
 
 			Gson gson = new Gson();
 			String result = gson.toJson(questions);

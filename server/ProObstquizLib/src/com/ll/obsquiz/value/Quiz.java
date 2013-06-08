@@ -6,12 +6,12 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import com.ll.obstquiz.setting.DataBaseSettings;
+import com.ll.obstquiz.tools.ParseVal;
 
 public class Quiz {
 	/*
@@ -25,8 +25,10 @@ public class Quiz {
 	 */
 
 	private int quizid = 0;
+	private int cindex;
+	private int numquestions;
 	private String name;
-	private Timestamp modified;
+	private long modified;
 	private boolean deployed = false;
 	private boolean enabled = false;
 
@@ -88,7 +90,7 @@ public class Quiz {
 		}
 	}
 
-	public static ArrayList<Quiz> getQuizes(boolean superuser) throws SQLException
+	public static ArrayList<Quiz> getQuizes(boolean superuser, long lastSync) throws SQLException
 	{
 		ArrayList<Quiz> quizes = new ArrayList<Quiz>();
 
@@ -106,8 +108,9 @@ public class Quiz {
 			}
 			else
 			{
-				st = con.prepareStatement("SELECT * FROM Quiz WHERE  deployed = ?");
+				st = con.prepareStatement("SELECT * FROM Quiz WHERE  deployed = ? AND modified > ?");
 				st.setBoolean(1, true);
+				st.setString(2, ParseVal.longToDateString(lastSync));
 			}
 			rs = st.executeQuery();
 
@@ -116,9 +119,11 @@ public class Quiz {
 				Quiz q = new Quiz();
 				q.deployed = rs.getBoolean("deployed");
 				q.enabled = rs.getBoolean("enabled");
-				q.modified = rs.getTimestamp("modified");
+				q.modified = rs.getTimestamp("modified").getTime();
 				q.name = rs.getString("name");
 				q.quizid = rs.getInt("quiz_id");
+				q.cindex = rs.getInt("cindex");
+				q.numquestions = rs.getInt("numquestions");
 
 				quizes.add(q);
 			}
@@ -167,7 +172,7 @@ public class Quiz {
 				Quiz q = new Quiz();
 				q.deployed = rs.getBoolean("deployed");
 				q.enabled = rs.getBoolean("enabled");
-				q.modified = rs.getTimestamp("modified");
+				q.modified = rs.getTimestamp("modified").getTime();
 				q.name = rs.getString("name");
 				q.quizid = rs.getInt("quiz_id");
 
@@ -202,7 +207,7 @@ public class Quiz {
 		return name;
 	}
 
-	public Timestamp getModified() {
+	public long getModified() {
 		return modified;
 	}
 
@@ -222,7 +227,7 @@ public class Quiz {
 		this.name = name;
 	}
 
-	public void setModified(Timestamp modified) {
+	public void setModified(long modified) {
 		this.modified = modified;
 	}
 
@@ -234,5 +239,19 @@ public class Quiz {
 		this.enabled = enabled;
 	}
 
+	public int getCindex() {
+		return cindex;
+	}
 
+	public void setCindex(int cindex) {
+		this.cindex = cindex;
+	}
+
+	public int getNumquestions() {
+		return numquestions;
+	}
+
+	public void setNumquestions(int numquestions) {
+		this.numquestions = numquestions;
+	}
 }

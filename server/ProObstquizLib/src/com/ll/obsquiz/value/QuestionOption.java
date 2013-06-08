@@ -10,6 +10,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import com.ll.obstquiz.setting.DataBaseSettings;
+import com.ll.obstquiz.tools.ParseVal;
 
 public class QuestionOption {
 
@@ -47,7 +48,7 @@ public class QuestionOption {
             		" ORDER BY option_id");
            
 //            st.setInt(1, mazindex);
-            st.setLong(1, lastsync);
+            st.setString(1, ParseVal.longToDateString(lastsync));
             
             rs = st.executeQuery();
 

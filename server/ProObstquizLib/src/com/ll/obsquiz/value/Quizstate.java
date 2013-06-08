@@ -10,6 +10,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import com.ll.obstquiz.setting.DataBaseSettings;
+import com.ll.obstquiz.tools.ParseVal;
 
 public class Quizstate {
 
@@ -33,8 +34,9 @@ public class Quizstate {
 	private long finished;
 	private int score;
 	private int numquestions;
+	private long synced;
 
-	public static void addQuizstates(Quizstate qs) throws SQLException
+	public static void addQuizstates(Quizstate qs, int version) throws SQLException
 	{
 //		System.err.println("Got Quizstates");
 
@@ -47,13 +49,14 @@ public class Quizstate {
 			
 //			System.err.println("SCORE: " + qs.score);
 			
-			st = con.prepareStatement(	"INSERT INTO QuizState(quizstate_guid, quiz_id, user_guid, currentquestion_id, started, lastactive, finished, score, numquestions, synced) values(?,?,?,?,?,?,?,?,?,?) " +
+			st = con.prepareStatement(	"INSERT INTO QuizState(quizstate_guid, quiz_id, user_guid, currentquestion_id, started, lastactive, finished, score, numquestions, synced, version) values(?,?,?,?,?,?,?,?,?,?,?) " +
 										"ON DUPLICATE KEY UPDATE " +
 										"currentquestion_id=VALUES(currentquestion_id), " +
 										"lastactive=VALUES(lastactive), " +
 										"finished=VALUES(finished), " +
 										"score=VALUES(score), " +
-										"numquestions=VALUES(numquestions), " +
+										"numquestions=VALUES(numquestions)," +
+										"version=VALUES(version), " +
 										"synced=?");
 			
 			st.setString(1, qs.quizstateguid);
@@ -93,7 +96,7 @@ public class Quizstate {
 
 	}
 	
-	public static ArrayList<Quizstate> getQuizstates(String userguid, long lastsync) throws SQLException
+	public static ArrayList<Quizstate> getQuizstates(String userguid, long lastsync, int reqVersion) throws SQLException
 	{
 		ArrayList<Quizstate> qss = new ArrayList<Quizstate>();
 		
@@ -118,7 +121,7 @@ public class Quizstate {
 			st = con.prepareStatement("SELECT * FROM QuizState WHERE user_guid = ? AND lastactive > ? ORDER BY started");
 			
 			st.setString(1, userguid);
-			st.setLong(2, lastsync);
+			st.setString(2, ParseVal.longToDateString(lastsync));
 
 			rs = st.executeQuery();
 			
@@ -134,6 +137,29 @@ public class Quizstate {
 				qs.score = rs.getInt("score");
 				qs.started = rs.getLong("started");
 				qs.userguid = rs.getString("user_guid");
+				qs.synced = rs.getLong("synced");
+				
+				/* Check version requested, new version has currentquestionid from 1 to 10 and does not allow
+				 * 0 valued. Old version had from 0 to 9 and allowed for -1 values.
+				 */
+				int dbVersion = rs.getInt("version");
+				
+				if(dbVersion != reqVersion)
+				{
+					if(reqVersion == 1)
+					{
+						if(qs.currentquestionid < 0)
+						{
+							continue;
+						}
+						
+						qs.currentquestionid += 1;
+					}
+					else
+					{
+						qs.currentquestionid -= 1;
+					}
+				}
 				
 				qss.add(qs);
 			}
@@ -173,6 +199,6 @@ public class Quizstate {
 		qs.started=1000;
 		qs.userguid="BJARNE";
 	
-		Quizstate.addQuizstates(qs);
+		Quizstate.addQuizstates(qs,0);
 	}
 }

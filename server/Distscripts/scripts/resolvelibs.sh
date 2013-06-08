@@ -332,7 +332,7 @@ echo "WAR created, located in $DIR/distro/$CONTEXT.war, size=$RESULTS_SIZE"
 
 if [[ $OPT_DEPLOY != "no" ]]
 then
-	scp $DIR/distro/$CONTEXT.war lars@obstrep.2ldev.com:/var/lib/tomcat7/webapps/
+	scp $DIR/distro/$CONTEXT.war obstrep.2ldev.com:/var/lib/tomcat7/webapps/
 fi
 
 

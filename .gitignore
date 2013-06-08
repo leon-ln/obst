@@ -2,3 +2,4 @@
 */bin/*
 .metadata
 *.ucls
+DistScripts/scripts/distro/*

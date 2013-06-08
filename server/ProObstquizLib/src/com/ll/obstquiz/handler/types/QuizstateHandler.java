@@ -1,7 +1,6 @@
 package com.ll.obstquiz.handler.types;
 
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.lang.reflect.Type;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -9,14 +8,12 @@ import java.util.ArrayList;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
 import com.ll.obsquiz.value.CurrentUser;
 import com.ll.obsquiz.value.DeviceSession;
-import com.ll.obsquiz.value.QuizAvailable;
 import com.ll.obsquiz.value.Quizstate;
 import com.ll.obstquiz.handler.Handler;
 import com.ll.obstquiz.tools.ParseVal;
@@ -35,6 +32,7 @@ public class QuizstateHandler implements Handler
 			try
 			{
 				String data = ParseVal.assertAndGet(re, DATA);
+				int version = ParseVal.resolveInt(re, VERSION);
 
 				Gson gson = new Gson();
 
@@ -43,7 +41,7 @@ public class QuizstateHandler implements Handler
 
 				for(Quizstate quizstate : quizstates)
 				{
-					Quizstate.addQuizstates(quizstate);
+					Quizstate.addQuizstates(quizstate,version);
 				}
 			}
 			catch(JsonSyntaxException ex)
@@ -58,10 +56,11 @@ public class QuizstateHandler implements Handler
 			try
 			{
 				long time = ParseVal.resolveLong(re, TIME);
-
+				int version = ParseVal.resolveInt(re, VERSION);
+				
 				CurrentUser cu = DeviceSession.instance.getSession((String)re.getAttribute(SESSION));
 				
-				ArrayList<Quizstate> questions = Quizstate.getQuizstates(cu.getUserguid(), time);
+				ArrayList<Quizstate> questions = Quizstate.getQuizstates(cu.getUserguid(), time, version);
 
 				ResultFlush.data(resp, questions);
 

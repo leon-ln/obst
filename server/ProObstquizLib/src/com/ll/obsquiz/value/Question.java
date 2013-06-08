@@ -11,6 +11,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import com.ll.obstquiz.setting.DataBaseSettings;
+import com.ll.obstquiz.tools.ParseVal;
 
 public class Question {
 
@@ -48,7 +49,7 @@ public class Question {
 			st = con.prepareStatement("SELECT qu.* FROM Question as qu, Quiz as q WHERE qu.quiz_id = q.quiz_id AND q.deployed = 1 AND q.modified > ?");
 
 //			st.setInt(1, mazindex);
-			st.setLong(1, lastsync);
+			st.setString(1, ParseVal.longToDateString(lastsync));
 
 			rs = st.executeQuery();
 

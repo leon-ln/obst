@@ -10,6 +10,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import com.ll.obstquiz.setting.DataBaseSettings;
+import com.ll.obstquiz.tools.ParseVal;
 
 public class QuizAvailable {
 /*
@@ -88,7 +89,7 @@ public class QuizAvailable {
 			st = con.prepareStatement("SELECT * FROM QuizAvailable WHERE user_guid = ? AND dateavailable > ? ORDER BY dateavailable");
 			
 			st.setString(1, userguid);
-			st.setLong(2, lastsync);
+			st.setString(2, ParseVal.longToDateString(lastsync));
 			
 			rs = st.executeQuery();
 			
