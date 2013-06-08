@@ -3,15 +3,15 @@ obstquiz.getOptionsFromForm = function()
 {
     var $inputs = $('#check-question :input');
 
-    var checked = new Array();
-    var text = new Array();
+    var checked = [];
+    var text = [];
     $inputs.each(function() {
         checked.push($(this).is(':checked'));
         text.push($(this).attr('value'));
     });
 
     return [checked, text];
-}
+};
 
 obstquiz.lastSync = function()
 {
@@ -25,7 +25,7 @@ obstquiz.lastSync = function()
     }
 
     return lastSync;
-}
+};
 
 obstquiz.setLastSync = function()
 {
@@ -34,7 +34,7 @@ obstquiz.setLastSync = function()
     console.log("Setting last synced to: %s", modified);
 
     window.localStorage.setItem("lastSync", modified);
-}
+};
 
 obstquiz.doAsync = function(action,modified,session,callback)
 {
@@ -46,7 +46,7 @@ obstquiz.doAsync = function(action,modified,session,callback)
         async: true,
         success : callback
     });
-}
+};
 
 obstquiz.syncQuizzes = function(callback)
 {
@@ -90,11 +90,11 @@ obstquiz.syncQuizzes = function(callback)
             });
         });
     });
-}
+};
 
 obstquiz.extractAnswerIds = function(answersModel)
 {
-    var answerIds = new Array();
+    var answerIds = [];
 
     answersModel.each(function(am){
 
@@ -102,7 +102,7 @@ obstquiz.extractAnswerIds = function(answersModel)
     });
 
     return answerIds;
-}
+};
 
 obstquiz.currentUser = function()
 {
@@ -111,31 +111,24 @@ obstquiz.currentUser = function()
     userModel.set(userObj);
 
     return userModel;
-}
+};
 
 obstquiz.currentGuid = function()
 {
     return obstquiz.currentUser().guid();
-}
+};
 
 obstquiz.currentSession = function()
 {
     return obstquiz.currentUser().session();
-}
+};
 
 obstquiz.isLoggedIn = function()
 {
     var userModel = obstquiz.currentUser();
 
-    if(userModel.session() !== undefined)
-    {
-        return true;
-    }
-    else
-    {
-        return false;
-    }
-}
+    return userModel.session() !== undefined;
+};
 
 obstquiz.doLogin = function(username,password)
 {
@@ -153,7 +146,7 @@ obstquiz.doLogin = function(username,password)
     userModel.set(userObj);
 
     window.localStorage.setItem("currentUser",JSON.stringify(userModel));
-}
+};
 
 obstquiz.login=function(type, match, ui, page, e)
 {
@@ -162,7 +155,7 @@ obstquiz.login=function(type, match, ui, page, e)
 };
 
 $('#login-submit').live('click', function(){
-    var $inputs = $('#login-form :input');
+    var $inputs = $('#login-form').find(':input');
 
     // not sure if you wanted this, but I thought I'd add it.
     // get an associative array of just the values.
@@ -278,10 +271,10 @@ obstquiz.renderQuestionAnswer=function(type, match, ui, page)
             console.log("Quizstate after update: %s", curQuizState.get("started"));
 
             var qoCont = $('#question-answer-options-content');
-            var questionOptionsView = new obstquiz.views.QuestionAnswerOptions({ model: selectedOptionsModel, questionid: questionModel.questionId(), viewContainer:qoCont});
+            new obstquiz.views.QuestionAnswerOptions({ model: selectedOptionsModel, questionid: questionModel.questionId(), viewContainer:qoCont});
 
             var qaCont = $('#question-answer-answers-content');
-            var questionOptionsView = new obstquiz.views.QuestionAnswerOptions({ model: selectedAnswerModel, questionid: questionModel.questionId(), viewContainer:qaCont});
+            new obstquiz.views.QuestionAnswerOptions({ model: selectedAnswerModel, questionid: questionModel.questionId(), viewContainer:qaCont});
 
         });
     });
@@ -402,7 +395,7 @@ obstquiz.getId = function(match)
     }
 
     return null;
-}
+};
 
 obstquiz.renderQuizzes=function(type, match, ui, page)
 {
