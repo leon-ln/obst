@@ -91,6 +91,10 @@ function DbCreator(db)
         var sql = "CREATE TABLE IF NOT EXISTS Quiz (" +
                     "quizid INTEGER PRIMARY KEY, " +
                     "cindex INTEGER NOT NULL," +
+                    "name text NOT NULL," +
+                    "modified INTEGER NOT NULL," +
+                    "deployed INTEGER NOT NULL," +
+                    "enabled INTEGER NOT NULL," +
                     "numquestions INTEGER NOT NULL)";
 
         console.log('Creating Quiz table');
@@ -123,29 +127,29 @@ function DbCreator(db)
                 createTableQuestionAnswer(t);
                 createTableQuizState(t);
             });
-            M.migration(2, function(t){
-                t.executeSql("INSERT INTO Quiz(quizid,cindex,numquestions) values(1,1,10)");
-                t.executeSql("INSERT INTO Quiz(quizid,cindex,numquestions) values(2,2,10)");
-                t.executeSql("INSERT INTO Quiz(quizid,cindex,numquestions) values(3,3,10)");
-                t.executeSql("INSERT INTO QuizAvailable(quizid,userguid,dateavailable,synced) values(1,'123','2013-03-01',0)");
-                t.executeSql("INSERT INTO QuizAvailable(quizid,userguid,dateavailable,synced) values(2,'123','2013-03-02',0)");
-                t.executeSql("INSERT INTO QuizAvailable(quizid,userguid,dateavailable,synced) values(3,'123','2013-03-03',0)");
-
-//                t.executeSql("INSERT INTO QuizState(quizstate_guid, quiz_id, user_guid, currentquestion_id, started, lastactive, finished, score, numquestions, synced) values('3131313131',1,'123',1,0,0,0,0,1,0)");
-//
-//                t.executeSql("insert into Question(quizid,questionid,cindex,qtext,explanation) values(1,1,0,'P0, grav adipositas. Det er full åpning, og du tilkalles for å vurdere fosterhodets stilling. Du klarer ikke å kjenne hvor ryggen ligger ved abdominal palpasjon. Det er også vanskelig å vurdere 5/5, men du synes du kjenner ⅗ av hodet. Du palperer en fontanelle kl 1, vanskelig å kjenne om det er store eller lille.\n Hva er det første du bør gjøre her for å øke treffsikkerheten palpatorisk?','Det er (nesten) alltid lettest å vurdere baktil, fordi det er mer plass. Det er i tillegg som regel mindre ubehagelig for kvinnen. Det beste er derfor å ha som hovedregel at man etter å ha identifisert pilsøm (eller konkludert med at man ikke finner pilsømmen), går baktil og leter etter landemerker der.')");
-//                t.executeSql("insert into QuestionOption(questionid,optionid,otext) values(1,0,'Følge sømmene ut fra fontanellen')");
-//                t.executeSql("insert into QuestionOption(questionid,optionid,otext) values(1,1,'Følge pilsømmen posteriort for \"å finne den andre fontanellen')");
-//                t.executeSql("insert into QuestionOption(questionid,optionid,otext) values(1,2,'Kjenner etter øyne')");
-//                t.executeSql("insert into QuestionOption(questionid,optionid,otext) values(1,3,'Kjenner etter ører')");
-//                t.executeSql("insert into QuestionAnswer(questionid, answerid) values(1,1)");
-//
-//                t.executeSql("insert into Question(quizid,questionid,cindex,qtext,explanation) values(1,2,1,'Du palperer pilsømmen baktil, som et smilefjes. Hva betyr det?','En god huskeregel er at fremre asynklitisme er et blidt smilefjes, forenelig med “happy ending” (vaginal fødsel). Bakre asynklitisme er et surt fjes, ikke forenelig med vaginal forløsning.')");
-//                t.executeSql("insert into QuestionOption(questionid,optionid,otext) values(2,0,'Fremre asynklitisme')");
-//                t.executeSql("insert into QuestionOption(questionid,optionid,otext) values(2,1,'Bakre asynklitisme')");
-//                t.executeSql("insert into QuestionOption(questionid,optionid,otext) values(2,2,'Dyp tverrstand')");
-//                t.executeSql("insert into QuestionAnswer(questionid, answerid) values(2,0)");
-            });
+//            M.migration(2, function(t){
+//                t.executeSql("INSERT INTO Quiz(quizid,cindex,numquestions) values(1,1,10)");
+//                t.executeSql("INSERT INTO Quiz(quizid,cindex,numquestions) values(2,2,10)");
+//                t.executeSql("INSERT INTO Quiz(quizid,cindex,numquestions) values(3,3,10)");
+//                t.executeSql("INSERT INTO QuizAvailable(quizid,userguid,dateavailable,synced) values(1,'123','2013-03-01',0)");
+//                t.executeSql("INSERT INTO QuizAvailable(quizid,userguid,dateavailable,synced) values(2,'123','2013-03-02',0)");
+//                t.executeSql("INSERT INTO QuizAvailable(quizid,userguid,dateavailable,synced) values(3,'123','2013-03-03',0)");
+////
+////                t.executeSql("INSERT INTO QuizState(quizstate_guid, quiz_id, user_guid, currentquestion_id, started, lastactive, finished, score, numquestions, synced) values('3131313131',1,'123',1,0,0,0,0,1,0)");
+////
+////                t.executeSql("insert into Question(quizid,questionid,cindex,qtext,explanation) values(1,1,0,'P0, grav adipositas. Det er full åpning, og du tilkalles for å vurdere fosterhodets stilling. Du klarer ikke å kjenne hvor ryggen ligger ved abdominal palpasjon. Det er også vanskelig å vurdere 5/5, men du synes du kjenner ⅗ av hodet. Du palperer en fontanelle kl 1, vanskelig å kjenne om det er store eller lille.\n Hva er det første du bør gjøre her for å øke treffsikkerheten palpatorisk?','Det er (nesten) alltid lettest å vurdere baktil, fordi det er mer plass. Det er i tillegg som regel mindre ubehagelig for kvinnen. Det beste er derfor å ha som hovedregel at man etter å ha identifisert pilsøm (eller konkludert med at man ikke finner pilsømmen), går baktil og leter etter landemerker der.')");
+////                t.executeSql("insert into QuestionOption(questionid,optionid,otext) values(1,0,'Følge sømmene ut fra fontanellen')");
+////                t.executeSql("insert into QuestionOption(questionid,optionid,otext) values(1,1,'Følge pilsømmen posteriort for \"å finne den andre fontanellen')");
+////                t.executeSql("insert into QuestionOption(questionid,optionid,otext) values(1,2,'Kjenner etter øyne')");
+////                t.executeSql("insert into QuestionOption(questionid,optionid,otext) values(1,3,'Kjenner etter ører')");
+////                t.executeSql("insert into QuestionAnswer(questionid, answerid) values(1,1)");
+////
+////                t.executeSql("insert into Question(quizid,questionid,cindex,qtext,explanation) values(1,2,1,'Du palperer pilsømmen baktil, som et smilefjes. Hva betyr det?','En god huskeregel er at fremre asynklitisme er et blidt smilefjes, forenelig med “happy ending” (vaginal fødsel). Bakre asynklitisme er et surt fjes, ikke forenelig med vaginal forløsning.')");
+////                t.executeSql("insert into QuestionOption(questionid,optionid,otext) values(2,0,'Fremre asynklitisme')");
+////                t.executeSql("insert into QuestionOption(questionid,optionid,otext) values(2,1,'Bakre asynklitisme')");
+////                t.executeSql("insert into QuestionOption(questionid,optionid,otext) values(2,2,'Dyp tverrstand')");
+////                t.executeSql("insert into QuestionAnswer(questionid, answerid) values(2,0)");
+//            });
 //        M.migration(3, function(t){
 //            t.executeSql("insert into user(name, phone) values('jeremy', '555-1234')");
 //            t.executeSql("update user set phone = '555-5556' where name == 'max'");

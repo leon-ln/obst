@@ -61,7 +61,7 @@ _.extend(obstquiz.dao.QuizDao.prototype,
         this.db.transaction(
             function(tx) {
                 var sql = "SELECT q.quizid, qa.dateavailable, q.cindex, q.numquestions " +
-                            "FROM QuizAvailable as qa, Quiz as q WHERE qa.quizid = q.quizid";
+                            "FROM QuizAvailable as qa, Quiz as q WHERE qa.quizid = q.quizid order by qa.dateavailable";
 //                tx.executeSql(sql, ['%' + key + '%'],
                 tx.executeSql(sql, null,
                     function(tx, results) {

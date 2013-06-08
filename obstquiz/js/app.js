@@ -1,4 +1,4 @@
-// Testing new repo
+
 obstquiz.getOptionsFromForm = function()
 {
     var $inputs = $('#check-question :input');
@@ -38,32 +38,52 @@ obstquiz.setLastSync = function()
 
 obstquiz.doAsync = function(action,modified,session,callback)
 {
+    console.log("doing async call to: %s", obstquiz.remoteUrl + "?action="+action+"&time="+modified+"&session="+session+"&version=1");
+
     $.ajax({
         type: "GET",
-        url: obstquiz.remoteUrl + "?action="+action+"&time="+modified+"&session="+session,
+        url: obstquiz.remoteUrl + "?action="+action+"&time="+modified+"&session="+session+"&version=1",
         async: true,
         success : callback
     });
 }
 
-obstquiz.syncWholeQuestions = function(callback)
+obstquiz.syncQuizzes = function(callback)
 {
     var dao = new obstquiz.dao.QuizDao(obstquiz.db);
-    var modifed = obstquiz.lastSync();
+    var modified = obstquiz.lastSync();
 
     // First get the question options
-    obstquiz.doAsync("pullquestionoptions",modifed,obstquiz.currentSession(),function(questionoptions) {
+    obstquiz.doAsync("pullquestionoptions",modified,obstquiz.currentSession(),function(questionoptions) {
         dao.insertObjects("QuestionOption",questionoptions, function() {
 
             // Now the questions answers
-            obstquiz.doAsync("pullquestionanswers",modifed,obstquiz.currentSession(), function(questionanswers) {
+            obstquiz.doAsync("pullquestionanswers",modified,obstquiz.currentSession(), function(questionanswers) {
                 dao.insertObjects("QuestionAnswer",questionanswers, function() {
 
-                    // Finally the questions
-                    obstquiz.doAsync("pullquestions",modifed,obstquiz.currentSession(), function(questions) {
+                    // Now the questions
+                    obstquiz.doAsync("pullquestions",modified,obstquiz.currentSession(), function(questions) {
                         dao.insertObjects("Question",questions, function() {
-                            obstquiz.setLastSync();
-                            callback();
+
+                            // Now the quiz states
+                            obstquiz.doAsync("pullquizstate",modified,obstquiz.currentSession(), function(quizstates) {
+                                dao.insertObjects("QuizState",quizstates, function() {
+
+                                    // Now the available quizzes
+                                    obstquiz.doAsync("pullquizavailable",modified,obstquiz.currentSession(), function(quizavailables) {
+                                        dao.insertObjects("QuizAvailable",quizavailables, function() {
+
+                                            // Finally the quizzes
+                                            obstquiz.doAsync("pullquizes",modified,obstquiz.currentSession(), function(quizzes) {
+                                                dao.insertObjects("Quiz",quizzes, function() {
+                                                    obstquiz.setLastSync();
+                                                    callback();
+                                                });
+                                            });
+                                        });
+                                    });
+                                });
+                            });
                         });
                     });
                 });
@@ -391,7 +411,7 @@ obstquiz.renderQuizzes=function(type, match, ui, page)
 
         if(obstquiz.isLoggedIn())
         {
-            obstquiz.syncWholeQuestions(function() {
+            obstquiz.syncQuizzes(function() {
                 console.log("Done syncing questions!");
             });
 
