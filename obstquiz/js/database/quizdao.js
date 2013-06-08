@@ -147,17 +147,23 @@ _.extend(obstquiz.dao.QuizDao.prototype,
 
         var count = 0;
         var self = this;
-        objects.forEach(function(qo) {
-            self.insertObject(tableName,qo,function() {
-                count++;
+        if(objects.length > 0)
+        {
+            objects.forEach(function(qo) {
+                self.insertObject(tableName,qo,function() {
+                    count++;
 
-                if(count === objects.length)
-                {
-                    callback();
-                }
+                    if(count === objects.length)
+                    {
+                        callback();
+                    }
+                });
             });
-        });
-
+        }
+        else
+        {
+            callback();
+        }
     },
 
     insertObject: function(tableName, object, callback) {

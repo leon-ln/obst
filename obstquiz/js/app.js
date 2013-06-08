@@ -411,12 +411,14 @@ obstquiz.renderQuizzes=function(type, match, ui, page)
 
         if(obstquiz.isLoggedIn())
         {
+            $.mobile.showPageLoadingMsg();
             obstquiz.syncQuizzes(function() {
                 console.log("Done syncing questions!");
-            });
+                $.mobile.hidePageLoadingMsg();
 
-            var quizzesListContainer = $('#quizzes').find(":jqmData(role='content')");
-            var quizzesListView = new obstquiz.views.QuizListView({model: new obstquiz.models.Quizzes(), viewContainer: quizzesListContainer});
+                var quizzesListContainer = $('#quizzes').find(":jqmData(role='content')");
+                var quizzesListView = new obstquiz.views.QuizListView({model: new obstquiz.models.Quizzes(), viewContainer: quizzesListContainer});
+            });
         }
         else
         {
