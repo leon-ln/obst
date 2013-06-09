@@ -10,7 +10,7 @@ obstquiz.views.QuizListView  = Backbone.View.extend({
 
         var ko = this;
 
-        this.model.findByAvailable(function() {
+        this.model.findByAvailable(obstquiz.currentGuid(), function() {
             ko.render();
         });
     },

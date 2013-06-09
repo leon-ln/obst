@@ -395,7 +395,7 @@ obstquiz.saveQuestionAnswer=function(quizState,userAnswers,userAnswerSum,callbac
     dao.insertObjects("QuestionUserAnswer",userAnswers, function() {
         dao.insertObject("QuestionUserAnswerSum",userAnswerSum, function() {
             dao.insertObject("QuizState",quizState.attributes, function() {
-                obstquiz.doPushSync(function() { callback(); });
+                obstquiz.doPushSync(false, function() { callback(); });
             });
         });
     });

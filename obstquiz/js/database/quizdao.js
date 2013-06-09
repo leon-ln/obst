@@ -127,21 +127,23 @@ _.extend(obstquiz.dao.QuizDao.prototype,
         );
     },
 
-    findByAvailable: function(callback) {
+    findByAvailable: function(userguid, callback) {
         this.db.transaction(
             function(tx) {
-                var sql = "SELECT q.quizid, qa.dateavailable, q.cindex, q.numquestions " +
-                            "FROM QuizAvailable as qa, Quiz as q WHERE qa.quizid = q.quizid order by qa.dateavailable";
-//                tx.executeSql(sql, ['%' + key + '%'],
-                tx.executeSql(sql, null,
+
+                var sql = "SELECT q.quizid, q.cindex, q.numquestions, qa.dateavailable, max(qs.score) as score, max(qs.finished) as finished " +
+                    "FROM Quiz AS q INNER JOIN QuizAvailable AS qa ON qa.quizid = q.quizid AND qa.userguid = ? " +
+                    "LEFT OUTER JOIN QuizState AS qs ON q.quizid = qs.quizid GROUP BY q.quizid ORDER BY q.cindex";
+
+                tx.executeSql(sql, [userguid],
                     function(tx, results) {
                         var len = results.rows.length,
-                            employees = [],
+                            quizzes = [],
                             i = 0;
                         for (; i < len; i = i + 1) {
-                            employees[i] = results.rows.item(i);
+                            quizzes[i] = results.rows.item(i);
                         }
-                        callback(employees);
+                        callback(quizzes);
                     },
                     this.txErrorHandler);
             },

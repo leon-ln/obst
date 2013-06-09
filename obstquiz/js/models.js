@@ -197,9 +197,26 @@ obstquiz.models.Quiz = Backbone.Model.extend({
     dao: obstquiz.dao.QuizDao,
     slef: this,
 
+    defaults: {
+        icon: "arrow-r",
+        score: 0,
+        finished: 0
+    },
+
     numQuestions: function() { return this.get("numquestions")} ,
 
-    initialize: function() {},
+    initialize: function() {
+
+        if(this.get("score") === null)
+        {
+            this.set("score", 0);
+        }
+
+        if(this.get("finished") > 0)
+        {
+            this.set("icon","custom");
+        }
+    },
 
     lastQuizState: function(callback)
     {
@@ -260,10 +277,10 @@ obstquiz.models.Quizzes = Backbone.Collection.extend({
 
     model: obstquiz.models.Quiz,
 
-    findByAvailable: function(callback) {
+    findByAvailable: function(userguid, callback) {
         var employeeDAO = new obstquiz.dao.QuizDao(obstquiz.db),
             self = this;
-        employeeDAO.findByAvailable(function(data) {
+        employeeDAO.findByAvailable(userguid, function(data) {
             console.log("Quizzes findByAvailable: %o", data);
             self.reset(data);
             callback();

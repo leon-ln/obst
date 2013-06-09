@@ -46,6 +46,15 @@
     <link href="css/photoswipe.css" type="text/css" rel="stylesheet" />
     <link href="css/obstquiz.css" type="text/css" rel="stylesheet" />
 
+    <style id="custom-icon">
+        .ui-icon-custom {
+            background-image: url("icons/greencheck.png");
+            background-position: 3px 3px;
+            background-size: 70%;
+            background-color: #FFFFFF;
+        }
+    </style>
+
     <script type="text/javascript" src="js/database/migrator.js"></script>
     <script type="text/javascript" src="js/database/dbcreator.js"></script>
     <script type="text/javascript" src="js/obstquiz.js"></script>
@@ -66,7 +75,7 @@
 
     <!-- templates -->
     <script type="text/template" id="activity-list-item-template">
-        <li><a href="#startquiz?id=<%= quizid %>" identifier="<%= quizid %>">Quiz <%= cindex %></a></li>
+        <li data-icon="<%- icon %>"><a href="#startquiz?id=<%- quizid %>" identifier="<%- quizid %>">Quiz <%- cindex %> - <%- score %>/<%- numquestions %></a></li>
     </script>
 
     <script type="text/template" id="question-template-image">
@@ -138,7 +147,7 @@
         <h1>Obstquiz</h1>
         <a href="#" data-role="button" data-icon="refresh" data-iconpos="notext" id="go-refresh" class="ui-btn-right">Refresh</a>
     </div>
-    <div data-role="content">
+    <div data-role="content" >
         <!-- the contents of the list view will be rendered via the backbone view -->
     </div>
 </div>
