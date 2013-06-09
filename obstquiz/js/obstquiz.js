@@ -12,4 +12,4 @@ var obstquiz = {
 };
 
 obstquiz.db = window.openDatabase("ObstquizDb", "1.0", "Obstquiz Database", 5*1024*1024);
-obstquiz.remoteUrl = "http://obstrep.2ldev.com/obstquiz/obstquiz.ap";
+obstquiz.remoteUrl = "http://obstquiz.2ldev.com/k/obstquiz2/obstquiz.ap";

@@ -46,6 +46,15 @@
     <link href="css/photoswipe.css" type="text/css" rel="stylesheet" />
     <link href="css/obstquiz.css" type="text/css" rel="stylesheet" />
 
+    <style id="custom-icon">
+        .ui-icon-custom {
+            background-image: url("icons/greencheck.png");
+            background-position: 3px 3px;
+            background-size: 70%;
+            background-color: #FFFFFF;
+        }
+    </style>
+
     <script type="text/javascript" src="js/database/migrator.js"></script>
     <script type="text/javascript" src="js/database/dbcreator.js"></script>
     <script type="text/javascript" src="js/obstquiz.js"></script>
@@ -66,23 +75,32 @@
 
     <!-- templates -->
     <script type="text/template" id="activity-list-item-template">
-        <li><a href="#startquiz?id=<%= quizid %>" identifier="<%= quizid %>">Quiz <%= cindex %></a></li>
+        <li data-icon="<%- icon %>"><a href="#startquiz?id=<%- quizid %>" identifier="<%- quizid %>">Quiz <%- cindex %> - <%- score %>/<%- numquestions %></a></li>
+    </script>
+
+    <script type="text/template" id="question-template-image">
+        <li><a href="<%- url %>" rel="external"><img src="<%- urlthumb %>" alt="<%- title %>" /></a></li>
     </script>
 
     <script type="text/template" id="question-template">
-        <h3><%- qtext %></h3>
+        <div data-role="header" data-position="fixed" data-tap-toggle="false">
+            <a href="#quizzes" class="ui-btn-left" data-icon="home" data-iconpos="notext" data-direction="reverse">Home</a>
+            <a href="#answer" data-role="button" data-icon="arrow-r" data-iconpos="right" data-theme="b" id="check-question-submit" class="ui-btn-right">Submit</a>
+            <h1>Question <%- cindex %></h1>
+        </div>
+        <div data-role="content">
+            <h3><%= qtext %></h3>
 
-            <ul class="gallery">
-                <li><a href="img/ctg_full.jpg" rel="external"><img src="img/ctg_min.jpg" alt="CTG Example" /></a></li>
-            </ul>
+            <div id="question-images"></div>
 
-        <form id="check-question" class="ui-body ui-corner-all" data-ajax="false">
-            <div data-role="fieldcontain">
-                <div data-role="content" id="question-content-checkbox">
-                    <!-- the contents of the list view will be rendered via the backbone view -->
+            <form id="check-question" class="ui-body ui-corner-all" data-ajax="false">
+                <div data-role="fieldcontain">
+                    <div id="question-content-checkbox">
+                        <!-- the contents of the list view will be rendered via the backbone view -->
+                    </div>
                 </div>
-            </div>
-        </form>
+            </form>
+        </div>
     </script>
 
     <script type="text/template" id="report-template">
@@ -94,25 +112,31 @@
 
     <script type="text/template" id="question-template-checkbox">
         <input type="checkbox" name="checkbox-<%= optionid %>" id="checkbox-<%= optionid %>" class="custom" value="<%- otext %>"/>
-        <label for="checkbox-<%= optionid %>"><%- otext %></label>
+        <label for="checkbox-<%= optionid %>"><%= otext %></label>
     </script>
 
     <script type="text/template" id="question-answer-option-template">
-        <li><img src="icons/<%-img%>" class="ui-li-icon"><%- otext %></li>
+        <li><img src="icons/<%-img%>" class="ui-li-icon"><%= otext %></li>
     </script>
 
     <script type="text/template" id="question-answer-template">
-
-        <h3>Your answers</h3>
-        <div data-role="content" id="question-answer-options-content">
-            <!-- the contents of the list view will be rendered via the backbone view -->
+        <div data-role="header" data-position="fixed">
+            <a href="#quizzes" class="ui-btn-left" data-icon="home" data-iconpos="notext" data-direction="reverse">Home</a>
+            <a href="#checkend" data-role="button" data-icon="arrow-r" data-iconpos="right" data-theme="b" id="next-question" class="ui-btn-right">Next</a>
+            <h1>Answer <%- cindex %></h1>
         </div>
-        <h3>Correct answers</h3>
-        <div data-role="content" id="question-answer-answers-content">
-            <!-- the contents of the list view will be rendered via the backbone view -->
-        </div>
+        <div id="question-answer-content">
+            <h3>Your answers</h3>
+            <div id="question-answer-options-content">
+                <!-- the contents of the list view will be rendered via the backbone view -->
+            </div>
+            <h3>Correct answers</h3>
+            <div id="question-answer-answers-content">
+                <!-- the contents of the list view will be rendered via the backbone view -->
+            </div>
 
-        <h3><%- explanation %></h3>
+            <h3><%= explanation %></h3>
+        </div>
     </script>
 </head>
 <body>
@@ -121,9 +145,9 @@
     <div data-role="header" data-position="fixed">
         <a href="#login" data-role="button" data-icon="plus" data-iconpos="left" id="go-login" class="ui-btn-left">Login</a>
         <h1>Obstquiz</h1>
-        <a href="#refresh" data-role="button" data-icon="refresh" data-iconpos="notext" id="go-refresh" class="ui-btn-right">Refresh</a>
+        <a href="#" data-role="button" data-icon="refresh" data-iconpos="notext" id="go-refresh" class="ui-btn-right">Refresh</a>
     </div>
-    <div data-role="content">
+    <div data-role="content" >
         <!-- the contents of the list view will be rendered via the backbone view -->
     </div>
 </div>
@@ -139,14 +163,6 @@
 </div>
 
 <div data-role="page" id="question" data-add-back-btn="false">
-    <div data-role="header" data-position="fixed">
-        <a href="#quizzes" class="ui-btn-left" data-icon="home" data-iconpos="notext" data-direction="reverse">Home</a>
-        <a href="#answer" data-role="button" data-icon="arrow-r" data-iconpos="right" id="check-question-submit" class="ui-btn-right">Submit</a>
-        <h1>Question</h1>
-    </div>
-    <div data-role="content" id="question-content">
-        <!-- the contents of the list view will be rendered via the backbone view -->
-    </div>
 </div>
 
 <div data-role="page" id="login" data-add-back-btn="false">
@@ -167,14 +183,6 @@
 </div>
 
 <div data-role="page" id="answer" data-add-back-btn="false">
-    <div data-role="header" data-position="fixed">
-        <a href="#quizzes" class="ui-btn-left" data-icon="home" data-iconpos="notext" data-direction="reverse">Home</a>
-        <a href="#checkend" data-role="button" data-icon="arrow-r" data-iconpos="right" id="next-question" class="ui-btn-right">Next</a>
-        <h1>Answer</h1>
-    </div>
-    <div data-role="content" id="question-answer-content">
-        <!-- the contents of the list view will be rendered via the backbone view -->
-    </div>
 </div>
 
 </body>

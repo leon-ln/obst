@@ -1,10 +1,80 @@
-// The Employee Data Access Object (DAO). Encapsulates logic (in this case SQL statements) to access employee data.
+
 obstquiz.dao.QuizDao = function(db) {
     this.db = db;
 };
 
 _.extend(obstquiz.dao.QuizDao.prototype,
 {
+    findNewQuizIds: function(num,userguid,callback)
+    {
+        this.db.transaction(
+            function(tx) {
+                var sql = "SELECT quizid from Quiz WHERE quizid NOT IN (SELECT quizid from QuizAvailable where userguid = ?) ORDER BY cindex LIMIT ?";
+
+                tx.executeSql(sql, [userguid,num],
+                    function(tx, results) {
+                        var len = results.rows.length;
+                        var quizIds = [];
+                        var i = 0;
+
+                        for (; i < len; i = i + 1) {
+                            quizIds[i] = results.rows.item(i)['quizid'];
+                        }
+
+                        console.log("findImagesByQuestion: %s %o",num,quizIds)  ;
+
+                        callback(quizIds);
+                    },
+                    this.txErrorHandler);
+            },
+            this.txErrorHandler
+        );
+    },
+
+    numberAvailableQuizzes: function(callback)
+    {
+        this.db.transaction(
+            function(tx) {
+                var sql = "SELECT count(*) as num FROM QuizAvailable";
+
+                tx.executeSql(sql, null,
+                    function(tx, results) {
+                        console.log("numberAvailableQuizzes: %s ",results.rows.item(0)['num']);
+
+                        callback(results.rows.item(0)['num']);
+                    },
+                    this.txErrorHandler);
+            },
+            this.txErrorHandler
+        );
+    },
+
+    findImagesByQuestion: function(questionId,callback)
+    {
+        this.db.transaction(
+            function(tx) {
+                var sql = "SELECT * FROM QuestionImage WHERE questionid = ? order by cindex";
+
+                tx.executeSql(sql, [questionId],
+                    function(tx, results) {
+                        var len = results.rows.length;
+                        var options = [];
+                        var i = 0;
+
+                        for (; i < len; i = i + 1) {
+                            options[i] = results.rows.item(i);
+                        }
+
+                        console.log("findImagesByQuestion: %s %o",questionId,options)  ;
+
+                        callback(options);
+                    },
+                    this.txErrorHandler);
+            },
+            this.txErrorHandler
+        );
+    },
+
     findOptionsByQuestion: function(questionId,callback)
     {
         this.db.transaction(
@@ -57,21 +127,23 @@ _.extend(obstquiz.dao.QuizDao.prototype,
         );
     },
 
-    findByAvailable: function(callback) {
+    findByAvailable: function(userguid, callback) {
         this.db.transaction(
             function(tx) {
-                var sql = "SELECT q.quizid, qa.dateavailable, q.cindex, q.numquestions " +
-                            "FROM QuizAvailable as qa, Quiz as q WHERE qa.quizid = q.quizid";
-//                tx.executeSql(sql, ['%' + key + '%'],
-                tx.executeSql(sql, null,
+
+                var sql = "SELECT q.quizid, q.cindex, q.numquestions, qa.dateavailable, max(qs.score) as score, max(qs.finished) as finished " +
+                    "FROM Quiz AS q INNER JOIN QuizAvailable AS qa ON qa.quizid = q.quizid AND qa.userguid = ? " +
+                    "LEFT OUTER JOIN QuizState AS qs ON q.quizid = qs.quizid GROUP BY q.quizid ORDER BY q.cindex";
+
+                tx.executeSql(sql, [userguid],
                     function(tx, results) {
                         var len = results.rows.length,
-                            employees = [],
+                            quizzes = [],
                             i = 0;
                         for (; i < len; i = i + 1) {
-                            employees[i] = results.rows.item(i);
+                            quizzes[i] = results.rows.item(i);
                         }
-                        callback(employees);
+                        callback(quizzes);
                     },
                     this.txErrorHandler);
             },
@@ -143,21 +215,66 @@ _.extend(obstquiz.dao.QuizDao.prototype,
         );
     },
 
+    updateUnsynced: function(tablename, callback) {
+        this.db.transaction(
+            function(tx) {
+                var sql = "UPDATE " + tablename + " SET synced = 1 WHERE synced = 0";
+                tx.executeSql(sql, null,
+                    function(tx, results) { callback(); },
+                    this.txErrorHandler);
+            },
+            this.txErrorHandler
+        );
+    },
+
+    getUnsynced: function(tablename, fullRefresh, userguid, callback) {
+        this.db.transaction(
+            function(tx) {
+
+                var sql = "SELECT * FROM " + tablename + " WHERE synced = 0 AND userguid = ?";
+
+                if(fullRefresh === true)
+                {
+                    sql =  "SELECT * FROM " + tablename + " WHERE userguid = ?";
+                }
+
+                tx.executeSql(sql, [userguid],
+                    function(tx, results) {
+                        var len = results.rows.length,
+                            obs = [],
+                            i = 0;
+                        for (; i < len; i = i + 1) {
+                            obs[i] = results.rows.item(i);
+                        }
+                        callback(obs);
+                    },
+                    this.txErrorHandler);
+            },
+            this.txErrorHandler
+        );
+    },
+
     insertObjects: function(tableName, objects, callback) {
 
         var count = 0;
         var self = this;
-        objects.forEach(function(qo) {
-            self.insertObject(tableName,qo,function() {
-                count++;
+        if(objects.length > 0)
+        {
+            objects.forEach(function(qo) {
+                self.insertObject(tableName,qo,function() {
+                    count++;
 
-                if(count === objects.length)
-                {
-                    callback();
-                }
+                    if(count === objects.length)
+                    {
+                        callback();
+                    }
+                });
             });
-        });
-
+        }
+        else
+        {
+            callback();
+        }
     },
 
     insertObject: function(tableName, object, callback) {
@@ -195,109 +312,6 @@ _.extend(obstquiz.dao.QuizDao.prototype,
 
         callback();
     },
-
-    getLastSync: function(callback) {
-        this.db.transaction(
-            function(tx) {
-                var sql = "SELECT MAX(lastModified) as lastSync FROM employee";
-                tx.executeSql(sql, this.txErrorHandler,
-                    function(tx, results) {
-                        var lastSync = results.rows.item(0).lastSync;
-                        console.log('Last local timestamp is ' + lastSync);
-                        callback(lastSync);
-                    }
-                );
-            }
-        );
-    },
-
-    sync: function(cbSuccess, cbError) {
-
-        var self = this;
-        console.log('Starting synchronization...');
-        this.getLastSync(function(lastSync){
-            var syncURL = window.localStorage.getItem("syncURL");
-            self.getChanges(syncURL, lastSync,
-                function (changes) {
-                    if (changes.length > 0) {
-                        self.applyChanges(changes, cbSuccess, cbError);
-                    } else {
-                        console.log('Nothing to synchronize');
-                        cbSuccess(0);
-                    }
-                },
-                cbError
-            );
-        });
-
-    },
-
-    getChanges: function(syncURL, modifiedSince, cbSuccess, cbError) {
-        console.log("Getting server changes since  " + modifiedSince + " at " + syncURL);
-        $.ajax({
-            url: syncURL,
-            data: {modifiedSince: modifiedSince},
-            dataType:"json",
-            success:function (data) {
-                console.log("The server returned " + data.length + " changes that occurred after " + modifiedSince);
-                cbSuccess(data);
-            },
-            error: function(model, response) {
-                cbError("Can't get changes from the server. Make sure you the synchronization endpoint is available.");
-            }
-        });
-
-    },
-
-    applyChanges: function(employees, cbSuccess, cbError) {
-        this.db.transaction(
-            function(tx) {
-                var l = employees.length;
-                var sql =
-                    "INSERT OR REPLACE INTO employee " +
-                    "(id, firstName, lastName, managerId, title, department, officePhone, cellPhone, email, city, picture, twitterId, blogURL, deleted, lastModified) " +
-                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-                console.log('Inserting or Updating in local database:');
-                var e;
-                for (var i = 0; i < l; i++) {
-                    $('#count').html(i);
-                    e = employees[i];
-                    console.log(e.id + ' ' + e.firstName + ' ' + e.lastName + ' ' + e.title + ' ' + e.officePhone + ' ' + e.deleted + ' ' + e.lastModified);
-                    var params = [e.id, e.firstName, e.lastName, e.managerId, e.title, e.department, e.officePhone, e.cellPhone, e.email, e.city, e.picture, e.twitterId, e.blogURL, e.deleted, e.lastModified];
-                    tx.executeSql(sql, params);
-                }
-                console.log('Synchronization complete (' + l + ' items synchronized)');
-                cbSuccess(l);
-            },
-            function(tx) {
-                cbError(tx.message);
-            }
-        );
-    },
-
-
-//    dropTable: function(callback) {
-//        this.db.transaction(
-//            function(tx) {
-//                console.log('Dropping EMPLOYEE table');
-//                tx.executeSql('DROP TABLE IF EXISTS employee');
-//            },
-//            this.txErrorHandler,
-//            function() {
-//                console.log('Table employee successfully DROPPED in local SQLite database');
-//                callback();
-//            }
-//        );
-//    },
-//
-//    reset: function(callback) {
-//        var self = this;
-//        this.dropTable(function() {
-//           self.createTable(function(){
-//               callback();
-//           });
-//        });
-//    },
 
     txResultHandler: function(tx, result)
     {
