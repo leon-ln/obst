@@ -99,16 +99,17 @@ public class Quiz {
 		ResultSet rs = null;
 
 
-		try {
+		try 
+		{
 			con = DriverManager.getConnection(DataBaseSettings.url, DataBaseSettings.user, DataBaseSettings.pwd);
 
 			if(superuser)
 			{
-				st = con.prepareStatement("SELECT * FROM Quiz");
+				st = con.prepareStatement("SELECT q.*, count(qu.quiz_id) as realnumquestions FROM Quiz as q, Question as qu WHERE q.quiz_id = qu.quiz_id group by qu.quiz_id");
 			}
 			else
 			{
-				st = con.prepareStatement("SELECT * FROM Quiz WHERE  deployed = ? AND modified > ?");
+				st = con.prepareStatement("SELECT q.*, count(qu.quiz_id) as realnumquestions FROM Quiz as q, Question as qu WHERE  q.deployed = ? AND q.modified > ? AND q.quiz_id = qu.quiz_id group by qu.quiz_id");
 				st.setBoolean(1, true);
 				st.setString(2, ParseVal.longToDateString(lastSync));
 			}
@@ -123,23 +124,21 @@ public class Quiz {
 				q.name = rs.getString("name");
 				q.quizid = rs.getInt("quiz_id");
 				q.cindex = rs.getInt("cindex");
-				q.numquestions = rs.getInt("numquestions");
+				q.numquestions = rs.getInt("realnumquestions");
 
 				quizes.add(q);
 			}
-		} finally {
-			try {
-				if (rs != null) {
-					rs.close();
-				}
-				if (st != null) {
-					st.close();
-				}
-				if (con != null) {
-					con.close();
-				}
+		} 
+		finally 
+		{
+			try 
+			{
+				if (rs != null) {  rs.close(); }
+				if (st != null) {  st.close(); }
+				if (con != null) { con.close();}
 
-			} catch (SQLException ex) {
+			} 
+			catch (SQLException ex) {
 				Logger lgr = Logger.getLogger("");
 				lgr.log(Level.WARNING, ex.getMessage(), ex);
 			}
