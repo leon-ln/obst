@@ -17,13 +17,11 @@ obstquiz.views.QuizListView  = Backbone.View.extend({
 
     render: function()
     {
-        console.log('QuizzesListView render');
         var container = this.options.viewContainer,
             quizzes = this.model,
             template = this.template,
             listView = $(this.el);
 
-        console.log('QuizzesListView render: %s', quizzes.length);
         $(this.el).empty();
         quizzes.each(function(quiz){
             var renderedItem = template(quiz.toJSON()),
@@ -46,12 +44,11 @@ obstquiz.views.QuestionAnswer = Backbone.View.extend({
     {
         var container = this.options.viewContainer;
 
-        console.log("QuestionAnswer.render: %o", this.model.get("explanation"));
-
         var renderedContent = this.template(this.model.toJSON());
 
         container.html(renderedContent);
-        container.trigger('create');
+        container.trigger('pagecreate');
+
         return this;
     }
 });
@@ -71,7 +68,6 @@ obstquiz.views.QuestionAnswerOptions  = Backbone.View.extend({
 
     render: function()
     {
-        console.log('QuestionAnswerOptions render');
         var container = this.options.viewContainer,
             qOptions = this.model,
             template = this.template,
@@ -104,7 +100,8 @@ obstquiz.views.QuestionPage = Backbone.View.extend({
         var renderedContent = this.template(this.model.toJSON());
 
         container.html(renderedContent);
-        container.trigger('create');
+        container.trigger('pagecreate');
+
         return this;
     }
 });
@@ -118,8 +115,6 @@ obstquiz.views.ReportPage = Backbone.View.extend({
     render: function()
     {
         var container = this.options.viewContainer;
-
-        console.log("ReportPage.render: %o", this.model);
 
         var renderedContent = this.template(this.model.toJSON());
 
@@ -137,7 +132,6 @@ obstquiz.views.QuestionPageOptions  = Backbone.View.extend({
     initialize: function() {
         this.template = _.template($('#question-template-checkbox').html());
 
-        console.log("QuestionPageOptions: %o",this);
         var ko = this;
 
         this.model.findOptionsByQuestion(this.options.questionid, function() {
@@ -147,16 +141,13 @@ obstquiz.views.QuestionPageOptions  = Backbone.View.extend({
 
     render: function()
     {
-        console.log('QuestionPageOptions render');
         var container = this.options.viewContainer,
             qOptions = this.model,
             template = this.template,
             listView = $(this.el);
 
-        console.log('QuestionPageOptions render: %s %o', quizzes.length, container);
         $(this.el).empty();
         qOptions.each(function(qopt){
-            console.log('QuestionPageOptions render: %o', qopt);
             var renderedItem = template(qopt.toJSON()),
                 $renderedItem = $(renderedItem);  //convert the html into an jQuery object
             listView.append($renderedItem);
@@ -164,5 +155,40 @@ obstquiz.views.QuestionPageOptions  = Backbone.View.extend({
         container.html($(this.el));
         container.trigger('create');
         return this;
+    }
+});
+
+obstquiz.views.QuestionPageImages  = Backbone.View.extend({
+    tagName: 'ul',
+    id: 'question-images-real',
+    attributes: {"class": 'gallery'},
+
+    initialize: function() {
+        this.template = _.template($('#question-template-image').html());
+    },
+
+    render: function(callback)
+    {
+        var self = this;
+
+        this.model.findImagesByQuestion(this.options.questionid, function(numQuestions) {
+            var container = self.options.viewContainer,
+                qOptions = self.model,
+                template = self.template,
+                listView = $(self.el);
+
+            $(self.el).empty();
+            qOptions.each(function(qopt){
+                var renderedItem = template(qopt.toJSON()),
+                    $renderedItem = $(renderedItem);  //convert the html into an jQuery object
+                listView.append($renderedItem);
+            });
+            container.html($(self.el));
+            container.trigger('create');
+
+            callback(numQuestions);
+
+            return self;
+        });
     }
 });

@@ -5,7 +5,37 @@
  */
 function DbCreator(db)
 {
+    var createTableQuestionUserAnswerSum = function(t)
+    {
+        var sql = "CREATE TABLE IF NOT EXISTS QuestionUserAnswerSum(  " +
+            "quizstateguid varchar(32) NOT NULL, " +
+            "quizid INTEGER NOT NULL,  " +
+            "questionid INTEGER NOT NULL,  " +
+            "userguid varchar(32) NOT NULL,  " +
+            "answer INTEGER NOT NULL,  " +
+            "stamp INTEGER NOT NULL, " +
+            "synced INTEGER NOT NULL,  " +
+            "UNIQUE (`quizid`,`questionid`,`userguid`,`stamp`,`answer`)  )";
 
+        console.log('Creating QuestionUserAnswerSum table');
+        t.executeSql(sql,null,txResultHandler,txErrorHandler);
+    };
+
+    var createTableQuestionUserAnswer = function(t)
+    {
+        var sql = "CREATE TABLE IF NOT EXISTS QuestionUserAnswer(  " +
+            "quizstateguid varchar(32) NOT NULL, " +
+            "quizid INTEGER NOT NULL,  " +
+            "questionid INTEGER NOT NULL,  " +
+            "userguid varchar(32) NOT NULL,  " +
+            "answer INTEGER NOT NULL,  " +
+            "stamp INTEGER NOT NULL, " +
+            "synced INTEGER NOT NULL,  " +
+            "UNIQUE (`quizid`,`questionid`,`userguid`,`stamp`,`answer`)  )";
+
+        console.log('Creating QuestionUserAnswer table');
+        t.executeSql(sql,null,txResultHandler,txErrorHandler);
+    };
 
     var createTableQuestionAnswer = function(t)
     {
@@ -16,7 +46,21 @@ function DbCreator(db)
 
         console.log('Creating QuestionAnswer table');
         t.executeSql(sql,null,txResultHandler,txErrorHandler);
-    }
+    };
+
+    var createTableQuestionImage = function(t)
+    {
+        var sql = "CREATE TABLE IF NOT EXISTS QuestionImage(  " +
+            "questionid INTEGER NOT NULL,  " +
+            "url text NOT NULL DEFAULT '',  " +
+            "urlthumb text NOT NULL DEFAULT '',  " +
+            "title text NOT NULL DEFAULT '',  " +
+            "cindex INTEGER NOT NULL,  " +
+            "UNIQUE (`questionid`,`cindex`)  )";
+
+        console.log('Creating QuestionImage table');
+        t.executeSql(sql,null,txResultHandler,txErrorHandler);
+    };
 
     var createTableQuestionOption = function(t)
     {
@@ -28,7 +72,7 @@ function DbCreator(db)
 
         console.log('Creating QuestionOption table');
         t.executeSql(sql,null,txResultHandler,txErrorHandler);
-    }
+    };
 
     var createTableQuestion = function(t)
     {
@@ -42,7 +86,7 @@ function DbCreator(db)
 
         console.log('Creating Question table');
         t.executeSql(sql,null,txResultHandler,txErrorHandler);
-    }
+    };
 
     var createTableQuizState = function(t)
     {
@@ -61,7 +105,7 @@ function DbCreator(db)
 
         console.log('Creating QuizState table');
         t.executeSql(sql,null,txResultHandler,txErrorHandler);
-    }
+    };
 
     var createTableQuizStart = function(t)
     {
@@ -71,7 +115,7 @@ function DbCreator(db)
 
         console.log('Creating QuizStart table');
         t.executeSql(sql,null,txResultHandler,txErrorHandler);
-    }
+    };
 
     var createTableQuizAvailable = function(t)
     {
@@ -84,7 +128,7 @@ function DbCreator(db)
 
         console.log('Creating QuizAvailable table');
         t.executeSql(sql,null,txResultHandler,txErrorHandler);
-    }
+    };
 
     var createTableQuiz = function(t)
     {
@@ -99,17 +143,17 @@ function DbCreator(db)
 
         console.log('Creating Quiz table');
         t.executeSql(sql,null,txResultHandler,txErrorHandler);
-    }
+    };
 
     var txResultHandler = function(tx, result)
     {
         console.log("Tx result: %o tansaction: %o", result, tx);
-    }
+    };
 
     var txErrorHandler = function(tx, error)
     {
         console.error("Error: %s tansaction: %o", error.message, tx);
-    }
+    };
 
     var M = new Migrator(db);
 
@@ -124,8 +168,11 @@ function DbCreator(db)
                 createTableQuizStart(t);
                 createTableQuestion(t);
                 createTableQuestionOption(t);
+                createTableQuestionImage(t);
                 createTableQuestionAnswer(t);
                 createTableQuizState(t);
+                createTableQuestionUserAnswer(t);
+                createTableQuestionUserAnswerSum(t);
             });
 //            M.migration(2, function(t){
 //                t.executeSql("INSERT INTO Quiz(quizid,cindex,numquestions) values(1,1,10)");
