@@ -386,16 +386,25 @@ obstquiz.extractAnswerIds = function(answersModel)
     return answerIds;
 };
 
+// Save the question answers and try to push them to the server. Calls the callback
+// as soon as the quizstate is safely saved in the database, too speed up rendering.
 obstquiz.saveQuestionAnswer=function(quizState,userAnswers,userAnswerSum,callback)
 {
     var dao = new obstquiz.dao.QuizDao(obstquiz.db);
 
     quizState.set("synced",0);
 
-    dao.insertObjects("QuestionUserAnswer",userAnswers, function() {
-        dao.insertObject("QuestionUserAnswerSum",userAnswerSum, function() {
-            dao.insertObject("QuizState",quizState.attributes, function() {
-                obstquiz.doPushSync(false, function() { callback(); });
+    dao.insertObject("QuizState",quizState.attributes, function() {
+
+        // Quizstate is safe in the database, we can move on, while the rest of the
+        // answer is saved
+        callback();
+
+        // Do the rest of the question answer saving and pushing to the server
+        dao.insertObjects("QuestionUserAnswer",userAnswers, function() {
+            dao.insertObject("QuestionUserAnswerSum",userAnswerSum, function() {
+
+                obstquiz.doPushSync(false, function() {});
             });
         });
     });
