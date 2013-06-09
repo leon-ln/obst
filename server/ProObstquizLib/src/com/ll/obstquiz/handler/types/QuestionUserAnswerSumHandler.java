@@ -11,6 +11,8 @@ import javax.servlet.http.HttpServletResponse;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
+import com.ll.obsquiz.value.CurrentUser;
+import com.ll.obsquiz.value.DeviceSession;
 import com.ll.obsquiz.value.QuestionUserAnswerSum;
 import com.ll.obstquiz.handler.Handler;
 
@@ -32,10 +34,20 @@ public class QuestionUserAnswerSumHandler implements Handler
 
 				Type arrayCcType = new TypeToken<ArrayList<QuestionUserAnswerSum>>(){}.getType();
 				ArrayList<QuestionUserAnswerSum> questionuseranswers = gson.fromJson(data,arrayCcType);
-
+				
+				CurrentUser cu = DeviceSession.instance.getSession((String)re.getAttribute(SESSION));
+				
 				for(QuestionUserAnswerSum questionuseranswer : questionuseranswers)
 				{
-					QuestionUserAnswerSum.addQuestionUserAnswer(questionuseranswer);
+					if(cu.getUserguid().equals(questionuseranswer.getUserguid()))
+					{
+						QuestionUserAnswerSum.addQuestionUserAnswer(cu.getUserguid(), questionuseranswer);
+					}
+					else
+					{
+						System.err.println("Tried to set data with userguid = " + questionuseranswer.getUserguid() + " when userguid on session = " + cu.getUserguid());
+						throw new IOException("Bad boy!");
+					}
 				}
 			}
 			catch(JsonSyntaxException ex)

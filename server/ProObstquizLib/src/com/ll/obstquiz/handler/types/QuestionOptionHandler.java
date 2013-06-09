@@ -26,8 +26,9 @@ public class QuestionOptionHandler implements Handler
 		if(ACTION_PULLQUESTIONOPTIONS.equals(action))
 		{
 			long time = ParseVal.resolveLong(re, TIME);
-
-			ArrayList<QuestionOption> questionoptions = QuestionOption.getQuestionOptions(time);
+			int version = ParseVal.resolveInt(re, VERSION);
+			
+			ArrayList<QuestionOption> questionoptions = QuestionOption.getQuestionOptions(time,version);
 
 			Gson gson = new Gson();
 			String result = gson.toJson(questionoptions);

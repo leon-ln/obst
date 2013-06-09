@@ -28,7 +28,7 @@ public class QuizAvailable {
 	private long dateavailable;
 	private long synced;
 	
-	public static void addQuizAvailable(QuizAvailable qa) throws SQLException
+	public static void addQuizAvailable(String userGuid, QuizAvailable qa) throws SQLException
 	{
 //		System.err.println("Got Quizstates");
 
@@ -46,7 +46,7 @@ public class QuizAvailable {
 										"synced=VALUES(synced)");
 		
 			st.setInt(1, qa.quizid);
-			st.setString(2, qa.userguid);
+			st.setString(2, userGuid);
 			st.setLong(3, qa.dateavailable);
 			st.setLong(4, System.currentTimeMillis());
 			
@@ -125,5 +125,16 @@ public class QuizAvailable {
 		}
 
 		return qas;
+	}
+
+	@Override
+	public String toString() {
+		return "QuizAvailable [quizid=" + quizid + ", userguid=" + userguid
+				+ ", dateavailable=" + dateavailable + ", synced=" + synced
+				+ "]";
+	}
+
+	public String getUserguid() {
+		return userguid;
 	}
 }

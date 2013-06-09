@@ -162,12 +162,6 @@ public class CurrentUser {
 		try {
 			con = DriverManager.getConnection(DataBaseSettings.url, DataBaseSettings.user, DataBaseSettings.pwd);
 			
-			String session;
-			String userguid;
-			String username;
-			String password;
-			String salt;
-			
 			st = con.prepareStatement(	"INSERT INTO CurrentUser(username, user_guid, session, password, salt) VALUES(?,?,?,?,?) " +
 										"ON DUPLICATE KEY UPDATE session=VALUES(session), user_guid=VALUES(user_guid), password=VALUES(password), salt=VALUES(salt)");
 			st.setString(1, cu.username);

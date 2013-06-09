@@ -53,7 +53,7 @@ public class ActionHandler {
 		return h.handle(action, re, resp);
 	}
 
-	private static ArrayList<Class> getAllImplementingSubclasses(Class root)
+	private static ArrayList<Class> getAllImplementingSubclasses(Class<Handler> root)
 	{
 		ArrayList<Class> childs = new ArrayList<Class>();
 
@@ -89,7 +89,7 @@ public class ActionHandler {
 
 						try
 						{
-							Class tmp = Class.forName(className, false, Thread.currentThread().getContextClassLoader());
+							Class<?> tmp = Class.forName(className, false, Thread.currentThread().getContextClassLoader());
 
 							if(!Modifier.isAbstract(tmp.getModifiers()) && !Modifier.isInterface(tmp.getModifiers()) && root.isAssignableFrom(tmp))
 							{

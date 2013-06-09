@@ -1,5 +1,8 @@
 package com.ll.obstquiz.tools;
 
+import java.util.Map;
+import java.util.Map.Entry;
+
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 
@@ -50,6 +53,20 @@ public class ParseVal
 		}
 
 		return 0;
+	}
+	
+	public static String getParamters(HttpServletRequest req)
+	{
+		Map<String,String[]> m = req.getParameterMap();
+		
+		StringBuilder sb = new StringBuilder();
+		
+		for(Entry<String,String[]> e : m.entrySet())
+		{
+			sb.append(e.getKey() + ": " + e.getValue() + "\n");
+		}
+		
+		return sb.toString();
 	}
 	
 	public static String assertAndGet(HttpServletRequest req, String name) throws ServletException

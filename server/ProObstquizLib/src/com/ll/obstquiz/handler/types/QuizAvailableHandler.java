@@ -1,7 +1,6 @@
 package com.ll.obstquiz.handler.types;
 
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.lang.reflect.Type;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -15,9 +14,7 @@ import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
 import com.ll.obsquiz.value.CurrentUser;
 import com.ll.obsquiz.value.DeviceSession;
-import com.ll.obsquiz.value.Question;
 import com.ll.obsquiz.value.QuizAvailable;
-import com.ll.obsquiz.value.Quizstate;
 import com.ll.obstquiz.handler.Handler;
 import com.ll.obstquiz.tools.ParseVal;
 import com.ll.obstquiz.tools.ResultFlush;
@@ -53,9 +50,19 @@ public class QuizAvailableHandler implements Handler
 				Type arrayCcType = new TypeToken<ArrayList<QuizAvailable>>(){}.getType();
 				ArrayList<QuizAvailable> quizstates = gson.fromJson(data,arrayCcType);
 
+				CurrentUser cu = DeviceSession.instance.getSession((String)re.getAttribute(SESSION));
+				
 				for(QuizAvailable quizstate : quizstates)
 				{
-					QuizAvailable.addQuizAvailable(quizstate);
+					if(cu.getUserguid().equals(quizstate.getUserguid()))
+					{
+						QuizAvailable.addQuizAvailable(cu.getUserguid(), quizstate);
+					}
+					else
+					{
+						System.err.println("Tried to set data with userguid = " + quizstate.getUserguid() + " when userguid on session = " + cu.getUserguid());
+						throw new IOException("Bad boy!");
+					}
 				}
 			}
 			catch(JsonSyntaxException ex)

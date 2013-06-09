@@ -33,7 +33,7 @@ public class QuestionUserAnswerSum {
 	private long stamp;
 	private long synced;
 
-	public static void addQuestionUserAnswer(QuestionUserAnswerSum qs) throws SQLException
+	public static void addQuestionUserAnswer(String userGuid, QuestionUserAnswerSum qs) throws SQLException
 	{
 //		System.err.println("Got Quizstates");
 
@@ -50,7 +50,7 @@ public class QuestionUserAnswerSum {
 			st.setString(1, qs.quizstateguid);
 			st.setInt(2, qs.quizid);
 			st.setInt(3, qs.questionid);
-			st.setString(4, qs.userguid);
+			st.setString(4, userGuid);
 			st.setInt(5, qs.answer);
 			st.setLong(6, qs.stamp);
 			st.setLong(7, System.currentTimeMillis());
@@ -76,8 +76,17 @@ public class QuestionUserAnswerSum {
 				lgr.log(Level.WARNING, ex.getMessage(), ex);
 			}
 		}
-
-
 	}
-	
+
+	@Override
+	public String toString() {
+		return "QuestionUserAnswerSum [quizstateguid=" + quizstateguid
+				+ ", quizid=" + quizid + ", questionid=" + questionid
+				+ ", userguid=" + userguid + ", answer=" + answer + ", stamp="
+				+ stamp + ", synced=" + synced + "]";
+	}
+
+	public String getUserguid() {
+		return userguid;
+	}
 }

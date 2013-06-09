@@ -10,6 +10,8 @@ import java.util.ArrayList;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.apache.commons.lang.StringEscapeUtils;
+
 import com.ll.obstquiz.setting.DataBaseSettings;
 import com.ll.obstquiz.tools.ParseVal;
 
@@ -33,7 +35,7 @@ public class Question {
 	private String explanation;
 	private int cindex;
 
-	public static ArrayList<Question> getQuestions(long lastsync) throws SQLException
+	public static ArrayList<Question> getQuestions(long lastsync, int version) throws SQLException
 	{
 		ArrayList<Question> questions = new ArrayList<Question>();
 
@@ -61,6 +63,15 @@ public class Question {
 				qo.qtext = rs.getString("qtext");
 				qo.explanation = rs.getString("explanation");
 				qo.cindex = rs.getInt("cindex");
+				
+				boolean html = rs.getBoolean("html");
+				
+				if(!html && version == 1)
+				{
+					qo.explanation = StringEscapeUtils.escapeHtml(qo.explanation).replaceAll("\\n", "\n<br>");
+					qo.qtext = StringEscapeUtils.escapeHtml(qo.qtext).replaceAll("\\n", "\n<br>");
+				}
+				
 				questions.add(qo);
 			}
 		} finally {

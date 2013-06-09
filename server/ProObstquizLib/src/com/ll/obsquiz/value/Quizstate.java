@@ -36,7 +36,7 @@ public class Quizstate {
 	private int numquestions;
 	private long synced;
 
-	public static void addQuizstates(Quizstate qs, int version) throws SQLException
+	public static void addQuizstates(String userGuid, Quizstate qs, int version) throws SQLException
 	{
 //		System.err.println("Got Quizstates");
 
@@ -61,7 +61,7 @@ public class Quizstate {
 			
 			st.setString(1, qs.quizstateguid);
 			st.setInt(2, qs.quizid);
-			st.setString(3, qs.userguid);
+			st.setString(3, userGuid);
 			st.setInt(4, qs.currentquestionid);
 			st.setLong(5, qs.started);
 			st.setLong(6, qs.lastactive);
@@ -69,7 +69,8 @@ public class Quizstate {
 			st.setInt(8, qs.score);
 			st.setInt(9, qs.numquestions);
 			st.setLong(10, System.currentTimeMillis());
-			st.setLong(11, System.currentTimeMillis());
+			st.setInt(11, version);
+			st.setLong(12, System.currentTimeMillis());
 			
 			st.execute();
 
@@ -139,8 +140,8 @@ public class Quizstate {
 				qs.userguid = rs.getString("user_guid");
 				qs.synced = rs.getLong("synced");
 				
-				/* Check version requested, new version has currentquestionid from 1 to 10 and does not allow
-				 * 0 valued. Old version had from 0 to 9 and allowed for -1 values.
+				/* Check version requested, new version has currentquestionid from 1 to 11 and does not allow
+				 * 0 valued (11 means quiz is finished). Old version had from 0 to 9 and allowed for -1 values.
 				 */
 				int dbVersion = rs.getInt("version");
 				
@@ -154,6 +155,14 @@ public class Quizstate {
 						}
 						
 						qs.currentquestionid += 1;
+						
+						if(qs.currentquestionid == qs.numquestions)
+						{
+							//  New client advances the current question id beyond the
+							// number of questions and uses it to check it a new state should
+							// be created.
+							qs.currentquestionid = qs.numquestions + 1;
+						}
 					}
 					else
 					{
@@ -186,19 +195,17 @@ public class Quizstate {
 
 		return qss;
 	}
-	
-	public static void main(String [] args) throws Exception
-	{
-		Quizstate qs = new Quizstate();
-		qs.currentquestionid=1;
-		qs.finished=0;
-		qs.lastactive=System.currentTimeMillis();
-		qs.numquestions=1;
-		qs.quizid=2;
-		qs.score=5;
-		qs.started=1000;
-		qs.userguid="BJARNE";
-	
-		Quizstate.addQuizstates(qs,0);
+
+	@Override
+	public String toString() {
+		return "Quizstate [quizstateguid=" + quizstateguid + ", quizid="
+				+ quizid + ", userguid=" + userguid + ", currentquestionid="
+				+ currentquestionid + ", started=" + started + ", lastactive="
+				+ lastactive + ", finished=" + finished + ", score=" + score
+				+ ", numquestions=" + numquestions + ", synced=" + synced + "]";
+	}
+
+	public String getUserguid() {
+		return userguid;
 	}
 }

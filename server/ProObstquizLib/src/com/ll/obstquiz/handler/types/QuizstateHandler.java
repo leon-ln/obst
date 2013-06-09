@@ -39,9 +39,19 @@ public class QuizstateHandler implements Handler
 				Type arrayCcType = new TypeToken<ArrayList<Quizstate>>(){}.getType();
 				ArrayList<Quizstate> quizstates = gson.fromJson(data,arrayCcType);
 
+				CurrentUser cu = DeviceSession.instance.getSession((String)re.getAttribute(SESSION));
+				
 				for(Quizstate quizstate : quizstates)
 				{
-					Quizstate.addQuizstates(quizstate,version);
+					if(cu.getUserguid().equals(quizstate.getUserguid()))
+					{
+						Quizstate.addQuizstates(cu.getUserguid(), quizstate,version);
+					}
+					else
+					{
+						System.err.println("Tried to set data with userguid = " + quizstate.getUserguid() + " when userguid on session = " + cu.getUserguid());
+						throw new IOException("Bad boy!");
+					}
 				}
 			}
 			catch(JsonSyntaxException ex)
