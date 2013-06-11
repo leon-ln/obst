@@ -89,7 +89,7 @@
             <h1>Question <%- cindex %></h1>
         </div>
         <div data-role="content">
-            <h3><%= qtext %></h3>
+            <%= qtext %>
 
             <div id="question-images"></div>
 
@@ -125,17 +125,19 @@
             <a href="#checkend" data-role="button" data-icon="arrow-r" data-iconpos="right" data-theme="b" id="next-question" class="ui-btn-right">Next</a>
             <h1>Answer <%- cindex %></h1>
         </div>
-        <div id="question-answer-content">
-            <h3>Your answers</h3>
-            <div id="question-answer-options-content">
-                <!-- the contents of the list view will be rendered via the backbone view -->
-            </div>
-            <h3>Correct answers</h3>
-            <div id="question-answer-answers-content">
-                <!-- the contents of the list view will be rendered via the backbone view -->
-            </div>
+        <div data-role="content">
+            <div id="question-answer-content">
+                <h4>Your answers</h4>
+                <div id="question-answer-options-content">
+                    <!-- the contents of the list view will be rendered via the backbone view -->
+                </div>
+                <h4>Correct answers</h4>
+                <div id="question-answer-answers-content">
+                    <!-- the contents of the list view will be rendered via the backbone view -->
+                </div>
 
-            <h3><%= explanation %></h3>
+                <%= explanation %>
+            </div>
         </div>
     </script>
 </head>

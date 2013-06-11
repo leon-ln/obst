@@ -62,7 +62,7 @@ obstquiz.verifyConnection = function(session,callback,error)
         type: 'GET',
         url: obstquiz.remoteUrl + "?action=validatesession&session="+session+"&version=1",
         timeout: 1000,
-        success: function(data) { callback(); },
+        success: function(data) { callback(data); },
         error: function(XMLHttpRequest, textStatus, errorThrown) { error(XMLHttpRequest, textStatus, errorThrown);}
     });
 };
@@ -116,7 +116,7 @@ obstquiz.createAvailableQuizes = function(quizIds, callback)
 {
     var quizAvailables = [];
 
-    quizIds.forEach(function(qid,index) {
+    quizIds.forEach(function(qid) {
         var qa = { quizid: qid, userguid: obstquiz.currentGuid(), dateavailable: Date.now(),  synced: 0 };
 
         quizAvailables.push(qa);
@@ -334,7 +334,7 @@ obstquiz.doLogin = function(username,password)
     window.localStorage.setItem("currentUser",JSON.stringify(userModel));
 };
 
-obstquiz.login=function(type, match, ui, page, e)
+obstquiz.login=function()
 {
     // Clear the current logged in person
     window.localStorage.setItem("currentUser",null);
