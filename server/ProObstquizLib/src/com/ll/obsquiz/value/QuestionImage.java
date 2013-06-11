@@ -10,6 +10,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import com.ll.obstquiz.setting.DataBaseSettings;
+import com.ll.obstquiz.tools.ParseVal;
 
 public class QuestionImage 
 {
@@ -23,99 +24,99 @@ public class QuestionImage
 	{
 		ArrayList<QuestionImage> questionoptions = new ArrayList<QuestionImage>();
 		
-		QuestionImage qo = new QuestionImage();
-		qo.questionid = 1;
-		qo.url = "http://obstrep.2ldev.com/c/img/ctg_full.jpg";
-		qo.urlthumb = "http://obstrep.2ldev.com/c/img/ctg_min.jpg";
-		qo.title = "CTG Example";
-		qo.cindex = 1;
+//		QuestionImage qo = new QuestionImage();
+//		qo.questionid = 1;
+//		qo.url = "http://obstrep.2ldev.com/c/img/ctg_full.jpg";
+//		qo.urlthumb = "http://obstrep.2ldev.com/c/img/ctg_min.jpg";
+//		qo.title = "CTG Example";
+//		qo.cindex = 1;
+//		
+//		questionoptions.add(qo);
+//		
+//		qo = new QuestionImage();
+//		qo.questionid = 1;
+//		qo.url = "http://obstrep.2ldev.com/c/img/ctg_full.jpg";
+//		qo.urlthumb = "http://obstrep.2ldev.com/c/img/ctg_min.jpg";
+//		qo.title = "CTG Example 2";
+//		qo.cindex = 2;
+//		
+//		questionoptions.add(qo);
+//		
+//		qo = new QuestionImage();
+//		qo.questionid = 1;
+//		qo.url = "http://obstrep.2ldev.com/c/img/ctg_full.jpg";
+//		qo.urlthumb = "http://obstrep.2ldev.com/c/img/ctg_min.jpg";
+//		qo.title = "CTG Example 2";
+//		qo.cindex = 3;
+//		
+//		questionoptions.add(qo);
+//		
+//		qo = new QuestionImage();
+//		qo.questionid = 1;
+//		qo.url = "http://obstrep.2ldev.com/c/img/ctg_full.jpg";
+//		qo.urlthumb = "http://obstrep.2ldev.com/c/img/ctg_min.jpg";
+//		qo.title = "CTG Example 2";
+//		qo.cindex = 4;
+//		
+//		questionoptions.add(qo);
+//		
+//		qo = new QuestionImage();
+//		qo.questionid = 1;
+//		qo.url = "http://obstrep.2ldev.com/c/img/ctg_full.jpg";
+//		qo.urlthumb = "http://obstrep.2ldev.com/c/img/ctg_min.jpg";
+//		qo.title = "CTG Example 2";
+//		qo.cindex = 5;
+//		
+//		questionoptions.add(qo);
 		
-		questionoptions.add(qo);
-		
-		qo = new QuestionImage();
-		qo.questionid = 1;
-		qo.url = "http://obstrep.2ldev.com/c/img/ctg_full.jpg";
-		qo.urlthumb = "http://obstrep.2ldev.com/c/img/ctg_min.jpg";
-		qo.title = "CTG Example 2";
-		qo.cindex = 2;
-		
-		questionoptions.add(qo);
-		
-		qo = new QuestionImage();
-		qo.questionid = 1;
-		qo.url = "http://obstrep.2ldev.com/c/img/ctg_full.jpg";
-		qo.urlthumb = "http://obstrep.2ldev.com/c/img/ctg_min.jpg";
-		qo.title = "CTG Example 2";
-		qo.cindex = 3;
-		
-		questionoptions.add(qo);
-		
-		qo = new QuestionImage();
-		qo.questionid = 1;
-		qo.url = "http://obstrep.2ldev.com/c/img/ctg_full.jpg";
-		qo.urlthumb = "http://obstrep.2ldev.com/c/img/ctg_min.jpg";
-		qo.title = "CTG Example 2";
-		qo.cindex = 4;
-		
-		questionoptions.add(qo);
-		
-		qo = new QuestionImage();
-		qo.questionid = 1;
-		qo.url = "http://obstrep.2ldev.com/c/img/ctg_full.jpg";
-		qo.urlthumb = "http://obstrep.2ldev.com/c/img/ctg_min.jpg";
-		qo.title = "CTG Example 2";
-		qo.cindex = 5;
-		
-		questionoptions.add(qo);
-		
-//		Connection con = null;
-//        PreparedStatement st = null;
-//        ResultSet rs = null;
-//
-//        try 
-//        {
-//            con = DriverManager.getConnection(DataBaseSettings.url, DataBaseSettings.user, DataBaseSettings.pwd);
-//             
-//            st = con.prepareStatement("SELECT qo.* FROM QuestionImage as qo, Question as qu, Quiz as q " +
-//            		"WHERE qo.question_id = qu.question_id AND qu.quiz_id = q.quiz_id " +
-//            		"AND q.deployed = 1 AND q.modified > ?" +
-//            		" ORDER BY qo.cindex");
-//           
-//            st.setString(1, ParseVal.longToDateString(lastsync));
-//            
-//            rs = st.executeQuery();
-//
-//            while (rs.next()) 
-//            {
-//            	QuestionImage qo = new QuestionImage();
-//            	qo.cindex = rs.getInt("cindex");
-//            	qo.questionid = rs.getInt("question_id");
-//                qo.url = rs.getString("url");
-//                qo.urlthumb = rs.getString("urlthumb");
-//                qo.title = rs.getString("title");
-//                
-//                questionoptions.add(qo);
-//            }
-//        } 
-//        finally 
-//        {
-//            try 
-//            {
-//                if (rs != null) {
-//                    rs.close();
-//                }
-//                if (st != null) {
-//                    st.close();
-//                }
-//                if (con != null) {
-//                    con.close();
-//                }
-//
-//            } catch (SQLException ex) {
-//                Logger lgr = Logger.getLogger("");
-//                lgr.log(Level.WARNING, ex.getMessage(), ex);
-//            }
-//        }
+		Connection con = null;
+        PreparedStatement st = null;
+        ResultSet rs = null;
+
+        try 
+        {
+            con = DriverManager.getConnection(DataBaseSettings.url, DataBaseSettings.user, DataBaseSettings.pwd);
+             
+            st = con.prepareStatement("SELECT qo.* FROM QuestionImage as qo, Question as qu, Quiz as q " +
+            		"WHERE qo.question_id = qu.question_id AND qu.quiz_id = q.quiz_id " +
+            		"AND q.deployed = 1 AND q.modified > ?" +
+            		" ORDER BY qo.cindex");
+           
+            st.setString(1, ParseVal.longToDateString(lastsync));
+            
+            rs = st.executeQuery();
+
+            while (rs.next()) 
+            {
+            	QuestionImage qo = new QuestionImage();
+            	qo.cindex = rs.getInt("cindex");
+            	qo.questionid = rs.getInt("question_id");
+                qo.url = rs.getString("url");
+                qo.urlthumb = rs.getString("urlthumb");
+                qo.title = rs.getString("title");
+                
+                questionoptions.add(qo);
+            }
+        } 
+        finally 
+        {
+            try 
+            {
+                if (rs != null) {
+                    rs.close();
+                }
+                if (st != null) {
+                    st.close();
+                }
+                if (con != null) {
+                    con.close();
+                }
+
+            } catch (SQLException ex) {
+                Logger lgr = Logger.getLogger("");
+                lgr.log(Level.WARNING, ex.getMessage(), ex);
+            }
+        }
         
         return questionoptions;    
 	}
