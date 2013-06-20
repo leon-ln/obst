@@ -102,9 +102,9 @@ obstquiz.numNewQuizzes = function(callback)
 
        var totalQuizzes = Math.floor(daysSince / 7);
 
-       console.log("TOTAL QUIZZES: %s", totalQuizzes);
+       console.log("SHOULD HAVE QUIZZES: %s", totalQuizzes);
 
-       dao.numberAvailableQuizzes(function(currentQuizzes) {
+       dao.numberAvailableQuizzes(obstquiz.currentGuid(), function(currentQuizzes) {
            var newQuizzes = totalQuizzes - currentQuizzes;
 
            callback(newQuizzes);
@@ -348,7 +348,14 @@ $('#login-submit').live('click', function(){
         values[this.name] = $(this).val();
     });
 
-    obstquiz.doLogin(values["username"],values["password"]);
+    try
+    {
+        obstquiz.doLogin(values["username"],values["password"]);
+    }
+    catch(e)
+    {
+        // Suppress error
+    }
 
     if(obstquiz.isLoggedIn())
     {
@@ -356,7 +363,9 @@ $('#login-submit').live('click', function(){
     }
     else
     {
-        $.mobile.changePage("#login");
+//        $.mobile.changePage("#login");
+
+        $("#popupBasic").popup("open");
     }
 });
 
@@ -683,9 +692,13 @@ obstquiz.renderPage = function (type, match, ui) {
 
 $('div').live('pagehide', function(event, ui)
 {
-    console.log("Destroying history: %s", ui.nextPage[0].id);
-    // Reset history to the main page (pressing back in browser brings up main page)
-    history.replaceState(null, null, "");
+    console.log("Hiding page: %s", ui.nextPage[0].id);
+    if(ui.nextPage[0].id !== "login")
+    {
+        console.log("Destroying history: %s", ui.nextPage[0].id);
+        // Reset history to the main page (pressing back in browser brings up main page)
+        history.replaceState(null, null, "");
+    }
 });
 
 obstquiz.psGallery = function (type, match, ui) {

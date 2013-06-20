@@ -21,7 +21,7 @@ _.extend(obstquiz.dao.QuizDao.prototype,
                             quizIds[i] = results.rows.item(i)['quizid'];
                         }
 
-                        console.log("findImagesByQuestion: %s %o",num,quizIds)  ;
+                        console.log("findNewQuizIds: %s %o",num,quizIds)  ;
 
                         callback(quizIds);
                     },
@@ -31,13 +31,13 @@ _.extend(obstquiz.dao.QuizDao.prototype,
         );
     },
 
-    numberAvailableQuizzes: function(callback)
+    numberAvailableQuizzes: function(userguid, callback)
     {
         this.db.transaction(
             function(tx) {
-                var sql = "SELECT count(*) as num FROM QuizAvailable";
+                var sql = "SELECT COUNT(DISTINCT quizid) AS num FROM QuizAvailable WHERE userguid = ?";
 
-                tx.executeSql(sql, null,
+                tx.executeSql(sql, [userguid],
                     function(tx, results) {
                         console.log("numberAvailableQuizzes: %s ",results.rows.item(0)['num']);
 
