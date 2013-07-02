@@ -1,0 +1,1616 @@
+<?xml version="1.0"?>
+<CLANG_XML>
+  <TranslationUnit>
+    <Typedef id="_1" context="_2" name="SEL" type="_4"/>
+    <Typedef id="_7" context="_2" name="id" type="_9"/>
+    <Typedef id="_A" context="_2" name="Class" type="_C"/>
+    <Typedef id="_D" file="f1" line="105" col="15" context="_2" name="__builtin_va_list" type="_F"/>
+    <Typedef id="_12" file="f2" line="10" col="22" context="_2" name="BOOL" type="_14"/>
+    <Typedef id="_15" file="f2" line="11" col="16" context="_2" name="bool" type="_17"/>
+    <Typedef id="_18" file="f2" line="41" col="13" context="_2" name="NSInteger" type="_17"/>
+    <Typedef id="_19" file="f2" line="47" col="22" context="_2" name="NSUInteger" type="_1B"/>
+    <Typedef id="_1C" file="f2" line="50" col="20" context="_2" name="NSEnumerationOptions" type="_1E"/>
+    <Typedef id="_1F" file="f2" line="52" col="19" context="_2" name="NSComparisonResult" type="_21"/>
+    <Typedef id="_22" file="f2" line="54" col="30" context="_2" name="NSComparator" type="_24"/>
+    <Typedef id="_29" file="f2" line="56" col="20" context="_2" name="NSSearchPathDirectory" type="_1E"/>
+    <Typedef id="_2A" file="f2" line="58" col="20" context="_2" name="NSSearchPathDomainMask" type="_1E"/>
+    <Typedef id="_2B" file="f2" line="60" col="20" context="_2" name="NSSortOptions" type="_1E"/>
+    <Typedef id="_2C" file="f2" line="62" col="20" context="_2" name="NSStringEncoding" type="_1E"/>
+    <ObjCProtocol_Decl id="_2D" file="f3" line="6" col="1" name="_____super_base">
+      <ObjCMethod id="_2E" file="f3" line="7" col="7" name="tableView" context="_2D" isClassMethod="0" isSynthesized="1" type="_30" num_args="0"/>
+      <ObjCMethod id="_31" file="f3" line="7" col="7" name="setTableView:" context="_2D" isClassMethod="0" isSynthesized="1" type="_33" num_args="1">
+        <ParmVar id="_34" file="f3" line="7" col="7" context="_31" name="tableView" type="_30"/>
+      </ObjCMethod>
+      <ObjCMethod id="_35" file="f3" line="9" col="7" name="clearsSelectionOnViewWillAppear" context="_2D" isClassMethod="0" isSynthesized="1" type="_30" num_args="0"/>
+      <ObjCMethod id="_36" file="f3" line="9" col="7" name="setClearsSelectionOnViewWillAppear:" context="_2D" isClassMethod="0" isSynthesized="1" type="_33" num_args="1">
+        <ParmVar id="_37" file="f3" line="9" col="7" context="_36" name="clearsSelectionOnViewWillAppear" type="_30"/>
+      </ObjCMethod>
+      <ObjCMethod id="_38" file="f3" line="11" col="7" name="contentSizeForViewInPopover" context="_2D" isClassMethod="0" isSynthesized="1" type="_30" num_args="0"/>
+      <ObjCMethod id="_39" file="f3" line="11" col="7" name="setContentSizeForViewInPopover:" context="_2D" isClassMethod="0" isSynthesized="1" type="_33" num_args="1">
+        <ParmVar id="_3A" file="f3" line="11" col="7" context="_39" name="contentSizeForViewInPopover" type="_30"/>
+      </ObjCMethod>
+      <ObjCMethod id="_3B" file="f3" line="13" col="7" name="navigationItem" context="_2D" isClassMethod="0" isSynthesized="1" type="_30" num_args="0"/>
+      <ObjCMethod id="_3C" file="f3" line="13" col="7" name="setNavigationItem:" context="_2D" isClassMethod="0" isSynthesized="1" type="_33" num_args="1">
+        <ParmVar id="_3D" file="f3" line="13" col="7" context="_3C" name="navigationItem" type="_30"/>
+      </ObjCMethod>
+      <ObjCMethod id="_3E" file="f3" line="15" col="7" name="leftBarButtonItem" context="_2D" isClassMethod="0" isSynthesized="1" type="_30" num_args="0"/>
+      <ObjCMethod id="_3F" file="f3" line="15" col="7" name="setLeftBarButtonItem:" context="_2D" isClassMethod="0" isSynthesized="1" type="_33" num_args="1">
+        <ParmVar id="_40" file="f3" line="15" col="7" context="_3F" name="leftBarButtonItem" type="_30"/>
+      </ObjCMethod>
+      <ObjCMethod id="_41" file="f3" line="17" col="7" name="text" context="_2D" isClassMethod="0" isSynthesized="1" type="_30" num_args="0"/>
+      <ObjCMethod id="_42" file="f3" line="17" col="7" name="setText:" context="_2D" isClassMethod="0" isSynthesized="1" type="_33" num_args="1">
+        <ParmVar id="_43" file="f3" line="17" col="7" context="_42" name="text" type="_30"/>
+      </ObjCMethod>
+      <ObjCMethod id="_44" file="f3" line="19" col="7" name="mailComposeDelegate" context="_2D" isClassMethod="0" isSynthesized="1" type="_30" num_args="0"/>
+      <ObjCMethod id="_45" file="f3" line="19" col="7" name="setMailComposeDelegate:" context="_2D" isClassMethod="0" isSynthesized="1" type="_33" num_args="1">
+        <ParmVar id="_46" file="f3" line="19" col="7" context="_45" name="mailComposeDelegate" type="_30"/>
+      </ObjCMethod>
+      <ObjCMethod id="_47" file="f3" line="21" col="7" name="textLabel" context="_2D" isClassMethod="0" isSynthesized="1" type="_30" num_args="0"/>
+      <ObjCMethod id="_48" file="f3" line="21" col="7" name="setTextLabel:" context="_2D" isClassMethod="0" isSynthesized="1" type="_33" num_args="1">
+        <ParmVar id="_49" file="f3" line="21" col="7" context="_48" name="textLabel" type="_30"/>
+      </ObjCMethod>
+      <ObjCMethod id="_4A" file="f3" line="23" col="7" name="row" context="_2D" isClassMethod="0" isSynthesized="1" type="_30" num_args="0"/>
+      <ObjCMethod id="_4B" file="f3" line="23" col="7" name="setRow:" context="_2D" isClassMethod="0" isSynthesized="1" type="_33" num_args="1">
+        <ParmVar id="_4C" file="f3" line="23" col="7" context="_4B" name="row" type="_30"/>
+      </ObjCMethod>
+      <ObjCMethod id="_4D" file="f3" line="25" col="7" name="accessoryView" context="_2D" isClassMethod="0" isSynthesized="1" type="_30" num_args="0"/>
+      <ObjCMethod id="_4E" file="f3" line="25" col="7" name="setAccessoryView:" context="_2D" isClassMethod="0" isSynthesized="1" type="_33" num_args="1">
+        <ParmVar id="_4F" file="f3" line="25" col="7" context="_4E" name="accessoryView" type="_30"/>
+      </ObjCMethod>
+      <ObjCMethod id="_50" file="f3" line="27" col="7" name="accessoryType" context="_2D" isClassMethod="0" isSynthesized="1" type="_30" num_args="0"/>
+      <ObjCMethod id="_51" file="f3" line="27" col="7" name="setAccessoryType:" context="_2D" isClassMethod="0" isSynthesized="1" type="_33" num_args="1">
+        <ParmVar id="_52" file="f3" line="27" col="7" context="_51" name="accessoryType" type="_30"/>
+      </ObjCMethod>
+      <ObjCMethod id="_53" file="f3" line="3" col="20" name="tableView" context="_2D" isClassMethod="1" isSynthesized="0" type="_30" num_args="0"/>
+      <ObjCMethod id="_54" file="f3" line="3" col="20" name="clearsSelectionOnViewWillAppear" context="_2D" isClassMethod="1" isSynthesized="0" type="_30" num_args="0"/>
+      <ObjCMethod id="_55" file="f3" line="3" col="20" name="contentSizeForViewInPopover" context="_2D" isClassMethod="1" isSynthesized="0" type="_30" num_args="0"/>
+      <ObjCMethod id="_56" file="f3" line="3" col="20" name="navigationItem" context="_2D" isClassMethod="1" isSynthesized="0" type="_30" num_args="0"/>
+      <ObjCMethod id="_57" file="f3" line="3" col="20" name="leftBarButtonItem" context="_2D" isClassMethod="1" isSynthesized="0" type="_30" num_args="0"/>
+      <ObjCMethod id="_58" file="f3" line="3" col="20" name="text" context="_2D" isClassMethod="1" isSynthesized="0" type="_30" num_args="0"/>
+      <ObjCMethod id="_59" file="f3" line="3" col="20" name="mailComposeDelegate" context="_2D" isClassMethod="1" isSynthesized="0" type="_30" num_args="0"/>
+      <ObjCMethod id="_5A" file="f3" line="3" col="20" name="textLabel" context="_2D" isClassMethod="1" isSynthesized="0" type="_30" num_args="0"/>
+      <ObjCMethod id="_5B" file="f3" line="3" col="20" name="row" context="_2D" isClassMethod="1" isSynthesized="0" type="_30" num_args="0"/>
+      <ObjCMethod id="_5C" file="f3" line="3" col="20" name="accessoryView" context="_2D" isClassMethod="1" isSynthesized="0" type="_30" num_args="0"/>
+      <ObjCMethod id="_5D" file="f3" line="3" col="20" name="accessoryType" context="_2D" isClassMethod="1" isSynthesized="0" type="_30" num_args="0"/>
+    </ObjCProtocol_Decl>
+    <ObjCInterface_Decl id="_5E" file="f3" line="32" col="1" context="_2" name="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <Typedef id="_5F" file="f3" line="37" col="26" context="_2" name="id" type="_61"/>
+    <ObjCProtocol_Decl id="_62" file="f3" line="38" col="1" name="MFMailComposeViewControllerDelegate">
+      <Implement name="_____super_base"/>
+    </ObjCProtocol_Decl>
+    <ObjCInterface_Decl id="_63" file="f3" line="1" col="19" context="_2" name="UITableViewController" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_64" file="f3" line="1" col="19" context="_2" name="UILabel" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_65" file="f3" line="1" col="19" context="_2" name="UIBarButtonItem" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_66" file="f3" line="1" col="19" context="_2" name="NSCache" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_67" file="f3" line="1" col="19" context="_2" name="NSMutableSet" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_68" file="f3" line="1" col="19" context="_2" name="NSObject" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_69" file="f3" line="1" col="19" context="_2" name="NSDate" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_6A" file="f3" line="1" col="19" context="_2" name="NSString" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_6B" file="f3" line="1" col="19" context="_2" name="NSDictionary" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_6C" file="f3" line="1" col="19" context="_2" name="UILocalNotification" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_6D" file="f3" line="1" col="19" context="_2" name="NSArray" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_6E" file="f3" line="1" col="19" context="_2" name="sqlite3" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <Typedef id="_6F" file="f3" line="52" col="29" context="_2" name="int64_t" type="_30"/>
+    <Typedef id="_70" file="f3" line="53" col="17" context="_2" name="____apt_dummy_type_FD182608_9D26_4c8b_8BEC_EFF1451B9AB4__1957" type="_72"/>
+    <ObjCInterface_Decl id="_73" file="f3" line="1" col="19" context="_2" name="NSMutableDictionary" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_74" file="f3" line="1" col="19" context="_2" name="NSMutableArray" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <Typedef id="_75" file="f3" line="56" col="29" context="_2" name="CGFloat" type="_30"/>
+    <Typedef id="_76" file="f3" line="57" col="17" context="_2" name="____apt_dummy_type_FD182608_9D26_4c8b_8BEC_EFF1451B9AB4__1958" type="_78"/>
+    <ObjCInterface_Decl id="_79" file="f3" line="1" col="19" context="_2" name="UIFont" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_7A" file="f3" line="1" col="19" context="_2" name="UIDevice" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <Var id="_7B" file="f3" line="60" col="21" context="_2" name="UIUserInterfaceIdiomPad" type="_30"/>
+    <Var id="_7C" file="f3" line="61" col="21" context="_2" name="UIBarButtonItemStylePlain" type="_30"/>
+    <ObjCInterface_Decl id="_7D" file="f3" line="1" col="19" context="_2" name="UIAlertView" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <Var id="_7E" file="f3" line="63" col="21" context="_2" name="UIAlertViewStyleLoginAndPasswordInput" type="_30"/>
+    <ObjCInterface_Decl id="_7F" file="f3" line="1" col="19" context="_2" name="UITextField" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <Var id="_80" file="f3" line="65" col="21" context="_2" name="NSOrderedSame" type="_30"/>
+    <ObjCInterface_Decl id="_81" file="f3" line="1" col="19" context="_2" name="MFMailComposeViewController" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_82" file="f3" line="1" col="19" context="_2" name="NSData" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <Var id="_83" file="f3" line="68" col="21" context="_2" name="NSUTF8StringEncoding" type="_30"/>
+    <Typedef id="_84" file="f3" line="69" col="29" context="_2" name="MFMailComposeResult" type="_30"/>
+    <Typedef id="_85" file="f3" line="70" col="29" context="_2" name="____apt_dummy_type_FD182608_9D26_4c8b_8BEC_EFF1451B9AB4__1959" type="_87"/>
+    <ObjCInterface_Decl id="_88" file="f3" line="1" col="19" context="_2" name="NSError" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_89" file="f3" line="1" col="19" context="_2" name="UITableView" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_8A" file="f3" line="1" col="19" context="_2" name="UITableViewCell" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_8B" file="f3" line="1" col="19" context="_2" name="NSIndexPath" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <Var id="_8C" file="f3" line="75" col="21" context="_2" name="UITableViewCellStyleDefault" type="_30"/>
+    <ObjCInterface_Decl id="_8D" file="f3" line="1" col="19" context="_2" name="UIImageView" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_8E" file="f3" line="1" col="19" context="_2" name="UIImage" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <Var id="_8F" file="f3" line="78" col="21" context="_2" name="UITableViewCellAccessoryDisclosureIndicator" type="_30"/>
+    <ObjCInterface_Decl id="_90" file="f3" line="1" col="19" context="_2" name="UIStoryboardSegue" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <Typedef id="_91" file="f3" line="80" col="29" context="_2" name="UIInterfaceOrientation" type="_30"/>
+    <Typedef id="_92" file="f3" line="81" col="32" context="_2" name="____apt_dummy_type_FD182608_9D26_4c8b_8BEC_EFF1451B9AB4__1960" type="_94"/>
+    <Var id="_95" file="f3" line="82" col="21" context="_2" name="UIUserInterfaceIdiomPhone" type="_30"/>
+    <Var id="_96" file="f3" line="83" col="21" context="_2" name="UIInterfaceOrientationPortraitUpsideDown" type="_30"/>
+    <ObjCInterface_Decl id="_97" file="f3" line="1" col="19" context="_2" name="NSNotification" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_98" file="f3" line="1" col="19" context="_2" name="NSCoder" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_99" file="f3" line="1" col="19" context="_2" name="NSNotificationCenter" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <Var id="_9A" file="f3" line="87" col="21" context="_2" name="UIApplicationDidBecomeActiveNotification" type="_30"/>
+    <ObjCInterface_Decl id="_9B" file="f4" line="13" col="1" context="_2" name="LLQuizViewController" superClass="UITableViewController">
+      <Implement name="MFMailComposeViewControllerDelegate"/>
+      <ObjCField id="_9C" file="f4" line="15" col="23" context="_9B" name="lblMessage" type="_9E" access="protected"/>
+    </ObjCInterface_Decl>
+    <ObjCClass_Decl file="f5" line="11" col="1"/>
+    <ObjCClass_Decl file="f5" line="12" col="1"/>
+    <ObjCInterface_Decl id="_9F" file="f5" line="14" col="1" context="_2" name="LLQuestionViewController" superClass="UITableViewController">
+      <ObjCField id="_A0" file="f5" line="16" col="31" context="_9F" name="btnSubmit" type="_A2" access="protected"/>
+      <ObjCField id="_A3" file="f5" line="17" col="14" context="_9F" name="cellCache" type="_A5" access="protected"/>
+      <ObjCProperty id="_A6" file="f5" line="20" col="44" name="question" setter="setQuestion:" getter="question" ivar="question" assign="1" readwrite="1" nonatomic="1"/>
+      <ObjCProperty id="_A7" file="f5" line="22" col="45" name="mediaPlayers" setter="setMediaPlayers:" getter="mediaPlayers" ivar="mediaPlayers" assign="1" readwrite="1" nonatomic="1"/>
+      <ObjCMethod id="_A8" file="f5" line="20" col="44" name="question" context="_9F" isClassMethod="0" isSynthesized="1" type="_AA" num_args="0"/>
+      <ObjCMethod id="_AB" file="f5" line="20" col="44" name="setQuestion:" context="_9F" isClassMethod="0" isSynthesized="1" type="_33" num_args="1">
+        <ParmVar id="_AC" file="f5" line="20" col="44" context="_AB" name="question" type="_AA"/>
+      </ObjCMethod>
+      <ObjCMethod id="_AD" file="f5" line="22" col="45" name="mediaPlayers" context="_9F" isClassMethod="0" isSynthesized="1" type="_AF" num_args="0"/>
+      <ObjCMethod id="_B0" file="f5" line="22" col="45" name="setMediaPlayers:" context="_9F" isClassMethod="0" isSynthesized="1" type="_33" num_args="1">
+        <ParmVar id="_B1" file="f5" line="22" col="45" context="_B0" name="mediaPlayers" type="_AF"/>
+      </ObjCMethod>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_B2" file="f6" line="11" col="1" context="_2" name="LLLocalNotificationHandler" superClass="NSObject">
+      <ObjCProperty id="_B3" file="f6" line="13" col="24" name="badgeCount" setter="setBadgeCount:" getter="badgeCount" ivar="badgeCount" assign="1" readwrite="1"/>
+      <ObjCMethod id="_B4" file="f6" line="17" col="1" name="scheduleNotificationOn:text:action:sound:launchImage:andInfo:" context="_B2" isClassMethod="0" isSynthesized="0" type="_33" num_args="6">
+        <ParmVar id="_B5" file="f6" line="17" col="43" context="_B4" name="fireDate" type="_B7"/>
+        <ParmVar id="_B8" file="f6" line="18" col="45" context="_B4" name="alertText" type="_BA"/>
+        <ParmVar id="_BB" file="f6" line="19" col="45" context="_B4" name="alertAction" type="_BA"/>
+        <ParmVar id="_BC" file="f6" line="20" col="45" context="_B4" name="soundfileName" type="_BA"/>
+        <ParmVar id="_BD" file="f6" line="21" col="45" context="_B4" name="launchImage" type="_BA"/>
+        <ParmVar id="_BE" file="f6" line="22" col="49" context="_B4" name="userInfo" type="_C0"/>
+      </ObjCMethod>
+      <ObjCMethod id="_C1" file="f6" line="24" col="1" name="handleReceivedNotification:" context="_B2" isClassMethod="0" isSynthesized="0" type="_33" num_args="1">
+        <ParmVar id="_C2" file="f6" line="24" col="60" context="_C1" name="thisNotification" type="_C4"/>
+      </ObjCMethod>
+      <ObjCMethod id="_C5" file="f6" line="26" col="1" name="cancelAllNotifications" context="_B2" isClassMethod="0" isSynthesized="0" type="_33" num_args="0"/>
+      <ObjCMethod id="_C6" file="f6" line="13" col="24" name="badgeCount" context="_B2" isClassMethod="0" isSynthesized="1" type="_17" num_args="0"/>
+      <ObjCMethod id="_C7" file="f6" line="13" col="24" name="setBadgeCount:" context="_B2" isClassMethod="0" isSynthesized="1" type="_33" num_args="1">
+        <ParmVar id="_C8" file="f6" line="13" col="24" context="_C7" name="badgeCount" type="_17"/>
+      </ObjCMethod>
+      <ObjCMethod id="_C9" file="f6" line="15" col="1" name="shared" context="_B2" isClassMethod="1" isSynthesized="0" type="_CB" num_args="0"/>
+    </ObjCInterface_Decl>
+    <ObjCClass_Decl file="f7" line="11" col="1"/>
+    <ObjCInterface_Decl id="_CC" file="f7" line="13" col="1" context="_2" name="LLQuestion" superClass="NSObject">
+      <ObjCProperty id="_CD" file="f7" line="15" col="42" name="questionId" getter="questionId" ivar="questionId" readonly="1" assign="1"/>
+      <ObjCProperty id="_CE" file="f7" line="16" col="25" name="canEdit" setter="setCanEdit:" getter="canEdit" ivar="canEdit" assign="1" readwrite="1"/>
+      <ObjCProperty id="_CF" file="f7" line="17" col="39" name="text" getter="text" ivar="text" readonly="1"/>
+      <ObjCProperty id="_D0" file="f7" line="18" col="38" name="options" getter="options" ivar="options" readonly="1"/>
+      <ObjCProperty id="_D1" file="f7" line="19" col="38" name="answers" getter="answers" ivar="answers" readonly="1"/>
+      <ObjCProperty id="_D2" file="f7" line="20" col="39" name="explanation" getter="explanation" ivar="explanation" readonly="1"/>
+      <ObjCProperty id="_D3" file="f7" line="21" col="33" name="index" getter="index" ivar="index" readonly="1" assign="1"/>
+      <ObjCMethod id="_D4" file="f7" line="24" col="1" name="getTextForRowIndex:" context="_CC" isClassMethod="0" isSynthesized="0" type="_BA" num_args="1">
+        <ParmVar id="_D5" file="f7" line="24" col="46" context="_D4" name="index" type="_1B"/>
+      </ObjCMethod>
+      <ObjCMethod id="_D6" file="f7" line="26" col="1" name="getOptionForRowIndex:" context="_CC" isClassMethod="0" isSynthesized="0" type="_BA" num_args="1">
+        <ParmVar id="_D7" file="f7" line="26" col="48" context="_D6" name="index" type="_1B"/>
+      </ObjCMethod>
+      <ObjCMethod id="_D8" file="f7" line="28" col="1" name="getQuestionRows" context="_CC" isClassMethod="0" isSynthesized="0" type="_17" num_args="0"/>
+      <ObjCMethod id="_D9" file="f7" line="30" col="1" name="getAnswer:quizId:" context="_CC" isClassMethod="0" isSynthesized="0" type="_DB" num_args="2">
+        <ParmVar id="_DC" file="f7" line="30" col="41" context="_D9" name="userAnswers" type="_DE"/>
+        <ParmVar id="_DF" file="f7" line="30" col="65" context="_D9" name="quizId" type="_17"/>
+      </ObjCMethod>
+      <ObjCMethod id="_E0" file="f7" line="34" col="1" name="initWithId:text:options:answers:explanation:index:" context="_CC" isClassMethod="0" isSynthesized="0" type="_CB" num_args="6">
+        <ParmVar id="_E1" file="f7" line="34" col="31" context="_E0" name="questionId" type="_1B"/>
+        <ParmVar id="_E2" file="f7" line="34" col="58" context="_E0" name="text" type="_BA"/>
+        <ParmVar id="_E3" file="f7" line="34" col="81" context="_E0" name="options" type="_DE"/>
+        <ParmVar id="_E4" file="f7" line="34" col="107" context="_E0" name="answers" type="_DE"/>
+        <ParmVar id="_E5" file="f7" line="34" col="138" context="_E0" name="explanation" type="_BA"/>
+        <ParmVar id="_E6" file="f7" line="34" col="161" context="_E0" name="index" type="_17"/>
+      </ObjCMethod>
+      <ObjCMethod id="_E7" file="f7" line="36" col="1" name="description" context="_CC" isClassMethod="0" isSynthesized="0" type="_BA" num_args="0"/>
+      <ObjCMethod id="_E8" file="f7" line="15" col="42" name="questionId" context="_CC" isClassMethod="0" isSynthesized="1" type="_1B" num_args="0"/>
+      <ObjCMethod id="_E9" file="f7" line="16" col="25" name="canEdit" context="_CC" isClassMethod="0" isSynthesized="1" type="_EB" num_args="0"/>
+      <ObjCMethod id="_EC" file="f7" line="16" col="25" name="setCanEdit:" context="_CC" isClassMethod="0" isSynthesized="1" type="_33" num_args="1">
+        <ParmVar id="_ED" file="f7" line="16" col="25" context="_EC" name="canEdit" type="_EB"/>
+      </ObjCMethod>
+      <ObjCMethod id="_EE" file="f7" line="17" col="39" name="text" context="_CC" isClassMethod="0" isSynthesized="1" type="_BA" num_args="0"/>
+      <ObjCMethod id="_EF" file="f7" line="18" col="38" name="options" context="_CC" isClassMethod="0" isSynthesized="1" type="_DE" num_args="0"/>
+      <ObjCMethod id="_F0" file="f7" line="19" col="38" name="answers" context="_CC" isClassMethod="0" isSynthesized="1" type="_DE" num_args="0"/>
+      <ObjCMethod id="_F1" file="f7" line="20" col="39" name="explanation" context="_CC" isClassMethod="0" isSynthesized="1" type="_BA" num_args="0"/>
+      <ObjCMethod id="_F2" file="f7" line="21" col="33" name="index" context="_CC" isClassMethod="0" isSynthesized="1" type="_17" num_args="0"/>
+      <ObjCMethod id="_F3" file="f7" line="32" col="1" name="getOptionForIndex:" context="_CC" isClassMethod="1" isSynthesized="0" type="_BA" num_args="1">
+        <ParmVar id="_F4" file="f7" line="32" col="36" context="_F3" name="index" type="_17"/>
+      </ObjCMethod>
+    </ObjCInterface_Decl>
+    <ObjCClass_Decl file="f8" line="11" col="1"/>
+    <ObjCInterface_Decl id="_F5" file="f8" line="13" col="1" context="_2" name="LLQuizHandler" superClass="NSObject">
+      <ObjCProperty id="_F6" file="f8" line="15" col="37" name="currentQuiz" getter="currentQuiz" ivar="currentQuiz" readonly="1"/>
+      <ObjCMethod id="_F7" file="f8" line="17" col="1" name="numQuizzes" context="_F5" isClassMethod="0" isSynthesized="0" type="_17" num_args="0"/>
+      <ObjCMethod id="_F8" file="f8" line="18" col="1" name="quizNameForIndex:" context="_F5" isClassMethod="0" isSynthesized="0" type="_BA" num_args="1">
+        <ParmVar id="_F9" file="f8" line="18" col="44" context="_F8" name="index" type="_1B"/>
+      </ObjCMethod>
+      <ObjCMethod id="_FA" file="f8" line="20" col="1" name="setCurrentQuizByIndex:" context="_F5" isClassMethod="0" isSynthesized="0" type="_33" num_args="1">
+        <ParmVar id="_FB" file="f8" line="20" col="44" context="_FA" name="index" type="_1B"/>
+      </ObjCMethod>
+      <ObjCMethod id="_FC" file="f8" line="22" col="1" name="isCompletedForIndex:" context="_F5" isClassMethod="0" isSynthesized="0" type="_EB" num_args="1">
+        <ParmVar id="_FD" file="f8" line="22" col="42" context="_FC" name="index" type="_1B"/>
+      </ObjCMethod>
+      <ObjCMethod id="_FE" file="f8" line="24" col="1" name="currentQuizId" context="_F5" isClassMethod="0" isSynthesized="0" type="_17" num_args="0"/>
+      <ObjCMethod id="_FF" file="f8" line="26" col="1" name="updateQuizzes" context="_F5" isClassMethod="0" isSynthesized="0" type="_EB" num_args="0"/>
+      <ObjCMethod id="_100" file="f8" line="15" col="37" name="currentQuiz" context="_F5" isClassMethod="0" isSynthesized="1" type="_102" num_args="0"/>
+      <ObjCMethod id="_103" file="f8" line="28" col="1" name="shared" context="_F5" isClassMethod="1" isSynthesized="0" type="_CB" num_args="0"/>
+    </ObjCInterface_Decl>
+    <ObjCClass_Decl file="f9" line="11" col="1"/>
+    <ObjCClass_Decl file="f9" line="12" col="1"/>
+    <ObjCInterface_Decl id="_104" file="f9" line="14" col="1" context="_2" name="LLQuiz" superClass="NSObject">
+      <ObjCProperty id="_105" file="f9" line="16" col="42" name="quizId" getter="quizId" ivar="quizId" readonly="1" assign="1"/>
+      <ObjCProperty id="_106" file="f9" line="17" col="38" name="questions" getter="questions" ivar="questions" readonly="1"/>
+      <ObjCProperty id="_107" file="f9" line="18" col="42" name="state" getter="state" ivar="state" readonly="1"/>
+      <ObjCMethod id="_108" file="f9" line="20" col="1" name="isLastQuestionForIndex:" context="_104" isClassMethod="0" isSynthesized="0" type="_EB" num_args="1">
+        <ParmVar id="_109" file="f9" line="20" col="36" context="_108" name="index" type="_17"/>
+      </ObjCMethod>
+      <ObjCMethod id="_10A" file="f9" line="21" col="1" name="hasNextQuestionForIndex:" context="_104" isClassMethod="0" isSynthesized="0" type="_EB" num_args="1">
+        <ParmVar id="_10B" file="f9" line="21" col="37" context="_10A" name="index" type="_17"/>
+      </ObjCMethod>
+      <ObjCMethod id="_10C" file="f9" line="22" col="1" name="isCompleted" context="_104" isClassMethod="0" isSynthesized="0" type="_EB" num_args="0"/>
+      <ObjCMethod id="_10D" file="f9" line="24" col="1" name="startQuiz" context="_104" isClassMethod="0" isSynthesized="0" type="_AA" num_args="0"/>
+      <ObjCMethod id="_10E" file="f9" line="25" col="1" name="nextQuestionForIndex:" context="_104" isClassMethod="0" isSynthesized="0" type="_AA" num_args="1">
+        <ParmVar id="_10F" file="f9" line="25" col="41" context="_10E" name="index" type="_17"/>
+      </ObjCMethod>
+      <ObjCMethod id="_110" file="f9" line="27" col="1" name="currentQuestionIndex" context="_104" isClassMethod="0" isSynthesized="0" type="_1B" num_args="0"/>
+      <ObjCMethod id="_111" file="f9" line="29" col="1" name="incScore" context="_104" isClassMethod="0" isSynthesized="0" type="_33" num_args="0"/>
+      <ObjCMethod id="_112" file="f9" line="31" col="1" name="score" context="_104" isClassMethod="0" isSynthesized="0" type="_17" num_args="0"/>
+      <ObjCMethod id="_113" file="f9" line="33" col="1" name="saveState" context="_104" isClassMethod="0" isSynthesized="0" type="_33" num_args="0"/>
+      <ObjCMethod id="_114" file="f9" line="35" col="1" name="setCompleted" context="_104" isClassMethod="0" isSynthesized="0" type="_33" num_args="0"/>
+      <ObjCMethod id="_115" file="f9" line="37" col="1" name="numQuestions" context="_104" isClassMethod="0" isSynthesized="0" type="_1B" num_args="0"/>
+      <ObjCMethod id="_116" file="f9" line="39" col="1" name="initWithId:userGuid:" context="_104" isClassMethod="0" isSynthesized="0" type="_CB" num_args="2">
+        <ParmVar id="_117" file="f9" line="39" col="31" context="_116" name="quizId" type="_1B"/>
+        <ParmVar id="_118" file="f9" line="39" col="58" context="_116" name="userGuid" type="_BA"/>
+      </ObjCMethod>
+      <ObjCMethod id="_119" file="f9" line="41" col="1" name="description" context="_104" isClassMethod="0" isSynthesized="0" type="_BA" num_args="0"/>
+      <ObjCMethod id="_11A" file="f9" line="16" col="42" name="quizId" context="_104" isClassMethod="0" isSynthesized="1" type="_1B" num_args="0"/>
+      <ObjCMethod id="_11B" file="f9" line="17" col="38" name="questions" context="_104" isClassMethod="0" isSynthesized="1" type="_DE" num_args="0"/>
+      <ObjCMethod id="_11C" file="f9" line="18" col="42" name="state" context="_104" isClassMethod="0" isSynthesized="1" type="_11E" num_args="0"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_11F" file="fA" line="11" col="1" context="_2" name="LLCommunicationHandler" superClass="NSObject">
+      <ObjCMethod id="_120" file="fA" line="15" col="1" name="isLoggedIn" context="_11F" isClassMethod="0" isSynthesized="0" type="_EB" num_args="0"/>
+      <ObjCMethod id="_121" file="fA" line="17" col="1" name="currentUsername" context="_11F" isClassMethod="0" isSynthesized="0" type="_BA" num_args="0"/>
+      <ObjCMethod id="_122" file="fA" line="19" col="1" name="currentUserGuid" context="_11F" isClassMethod="0" isSynthesized="0" type="_BA" num_args="0"/>
+      <ObjCMethod id="_123" file="fA" line="21" col="1" name="loginWithUsername:password:" context="_11F" isClassMethod="0" isSynthesized="0" type="_EB" num_args="2">
+        <ParmVar id="_124" file="fA" line="21" col="37" context="_123" name="username" type="_BA"/>
+        <ParmVar id="_125" file="fA" line="21" col="66" context="_123" name="password" type="_BA"/>
+      </ObjCMethod>
+      <ObjCMethod id="_126" file="fA" line="23" col="1" name="pushSync" context="_11F" isClassMethod="0" isSynthesized="0" type="_33" num_args="0"/>
+      <ObjCMethod id="_127" file="fA" line="25" col="1" name="syncData" context="_11F" isClassMethod="0" isSynthesized="0" type="_33" num_args="0"/>
+      <ObjCMethod id="_128" file="fA" line="26" col="1" name="asyncData" context="_11F" isClassMethod="0" isSynthesized="0" type="_33" num_args="0"/>
+      <ObjCMethod id="_129" file="fA" line="13" col="1" name="shared" context="_11F" isClassMethod="1" isSynthesized="0" type="_CB" num_args="0"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_12A" file="fB" line="12" col="1" context="_2" name="LLSqlHandlerLib" superClass="NSObject">
+      <ObjCField id="_12B" file="fB" line="15" col="15" context="_12A" name="dbName" type="_BA" access="protected"/>
+      <ObjCField id="_12C" file="fB" line="16" col="15" context="_12A" name="dbPath" type="_BA" access="protected"/>
+      <ObjCField id="_12D" file="fB" line="17" col="14" context="_12A" name="database" type="_12F" access="protected"/>
+      <ObjCMethod id="_130" file="fB" line="20" col="1" name="getDatabasePath" context="_12A" isClassMethod="0" isSynthesized="0" type="_BA" num_args="0"/>
+      <ObjCMethod id="_131" file="fB" line="22" col="1" name="saveBuildNumber:" context="_12A" isClassMethod="0" isSynthesized="0" type="_33" num_args="1">
+        <ParmVar id="_132" file="fB" line="22" col="29" context="_131" name="buildnum" type="_17"/>
+      </ObjCMethod>
+      <ObjCMethod id="_133" file="fB" line="23" col="1" name="getBuildNumber" context="_12A" isClassMethod="0" isSynthesized="0" type="_17" num_args="0"/>
+      <ObjCMethod id="_134" file="fB" line="25" col="1" name="saveLastPull:" context="_12A" isClassMethod="0" isSynthesized="0" type="_33" num_args="1">
+        <ParmVar id="_135" file="fB" line="25" col="30" context="_134" name="lastPull" type="_72"/>
+      </ObjCMethod>
+      <ObjCMethod id="_136" file="fB" line="26" col="1" name="getLastPull" context="_12A" isClassMethod="0" isSynthesized="0" type="_72" num_args="0"/>
+      <ObjCMethod id="_137" file="fB" line="28" col="1" name="doExecWithCommand:" context="_12A" isClassMethod="0" isSynthesized="0" type="_17" num_args="1">
+        <ParmVar id="_138" file="fB" line="28" col="36" context="_137" name="command" type="_BA"/>
+      </ObjCMethod>
+      <ObjCMethod id="_139" file="fB" line="30" col="1" name="checkAndCreateDatabaseWithName:updateResources:" context="_12A" isClassMethod="0" isSynthesized="0" type="_33" num_args="2">
+        <ParmVar id="_13A" file="fB" line="30" col="51" context="_139" name="name" type="_BA"/>
+        <ParmVar id="_13B" file="fB" line="30" col="95" context="_139" name="updateResources" type="_13D"/>
+      </ObjCMethod>
+      <ObjCMethod id="_13E" file="fB" line="32" col="1" name="close" context="_12A" isClassMethod="0" isSynthesized="0" type="_33" num_args="0"/>
+    </ObjCInterface_Decl>
+    <ObjCClass_Decl file="fC" line="12" col="1"/>
+    <ObjCClass_Decl file="fC" line="13" col="1"/>
+    <ObjCClass_Decl file="fC" line="14" col="1"/>
+    <ObjCClass_Decl file="fC" line="15" col="1"/>
+    <ObjCInterface_Decl id="_13F" file="fC" line="17" col="1" context="_2" name="LLSqlHandler" superClass="LLSqlHandlerLib">
+      <ObjCMethod id="_140" file="fC" line="20" col="1" name="saveStartdate:" context="_13F" isClassMethod="0" isSynthesized="0" type="_33" num_args="1">
+        <ParmVar id="_141" file="fC" line="20" col="31" context="_140" name="startdate" type="_72"/>
+      </ObjCMethod>
+      <ObjCMethod id="_142" file="fC" line="21" col="1" name="getStartdate" context="_13F" isClassMethod="0" isSynthesized="0" type="_72" num_args="0"/>
+      <ObjCMethod id="_143" file="fC" line="23" col="1" name="saveQuizs:" context="_13F" isClassMethod="0" isSynthesized="0" type="_33" num_args="1">
+        <ParmVar id="_144" file="fC" line="23" col="28" context="_143" name="quizs" type="_DE"/>
+      </ObjCMethod>
+      <ObjCMethod id="_145" file="fC" line="24" col="1" name="saveQuiz:" context="_13F" isClassMethod="0" isSynthesized="0" type="_33" num_args="1">
+        <ParmVar id="_146" file="fC" line="24" col="28" context="_145" name="q" type="_148"/>
+      </ObjCMethod>
+      <ObjCMethod id="_149" file="fC" line="26" col="1" name="saveQuestionOptions:" context="_13F" isClassMethod="0" isSynthesized="0" type="_33" num_args="1">
+        <ParmVar id="_14A" file="fC" line="26" col="38" context="_149" name="qas" type="_DE"/>
+      </ObjCMethod>
+      <ObjCMethod id="_14B" file="fC" line="27" col="1" name="saveQuestionAnswers:" context="_13F" isClassMethod="0" isSynthesized="0" type="_33" num_args="1">
+        <ParmVar id="_14C" file="fC" line="27" col="38" context="_14B" name="qas" type="_DE"/>
+      </ObjCMethod>
+      <ObjCMethod id="_14D" file="fC" line="28" col="1" name="saveQuestions:" context="_13F" isClassMethod="0" isSynthesized="0" type="_33" num_args="1">
+        <ParmVar id="_14E" file="fC" line="28" col="32" context="_14D" name="questions" type="_DE"/>
+      </ObjCMethod>
+      <ObjCMethod id="_14F" file="fC" line="29" col="1" name="getMaxQuestionId" context="_13F" isClassMethod="0" isSynthesized="0" type="_17" num_args="0"/>
+      <ObjCMethod id="_150" file="fC" line="32" col="1" name="getNextQuizId:" context="_13F" isClassMethod="0" isSynthesized="0" type="_17" num_args="1">
+        <ParmVar id="_151" file="fC" line="32" col="32" context="_150" name="userGuid" type="_BA"/>
+      </ObjCMethod>
+      <ObjCMethod id="_152" file="fC" line="34" col="1" name="saveQuizAvailable:" context="_13F" isClassMethod="0" isSynthesized="0" type="_33" num_args="1">
+        <ParmVar id="_153" file="fC" line="34" col="44" context="_152" name="quiz" type="_155"/>
+      </ObjCMethod>
+      <ObjCMethod id="_156" file="fC" line="35" col="1" name="getAvailableQuizzesForUserGuid:" context="_13F" isClassMethod="0" isSynthesized="0" type="_158" num_args="1">
+        <ParmVar id="_159" file="fC" line="35" col="61" context="_156" name="userGuid" type="_BA"/>
+      </ObjCMethod>
+      <ObjCMethod id="_15A" file="fC" line="36" col="1" name="getUnsyncedAvailableQuizzes" context="_13F" isClassMethod="0" isSynthesized="0" type="_158" num_args="0"/>
+      <ObjCMethod id="_15B" file="fC" line="38" col="1" name="saveQuizState:" context="_13F" isClassMethod="0" isSynthesized="0" type="_33" num_args="1">
+        <ParmVar id="_15C" file="fC" line="38" col="36" context="_15B" name="state" type="_11E"/>
+      </ObjCMethod>
+      <ObjCMethod id="_15D" file="fC" line="39" col="1" name="getLatestQuizStateForQuizId:userGuid:" context="_13F" isClassMethod="0" isSynthesized="0" type="_11E" num_args="2">
+        <ParmVar id="_15E" file="fC" line="39" col="49" context="_15D" name="quizId" type="_17"/>
+        <ParmVar id="_15F" file="fC" line="39" col="76" context="_15D" name="userGuid" type="_BA"/>
+      </ObjCMethod>
+      <ObjCMethod id="_160" file="fC" line="40" col="1" name="getUnsyncedQuizState" context="_13F" isClassMethod="0" isSynthesized="0" type="_DE" num_args="0"/>
+      <ObjCMethod id="_161" file="fC" line="42" col="1" name="getCurrentUser" context="_13F" isClassMethod="0" isSynthesized="0" type="_163" num_args="0"/>
+      <ObjCMethod id="_164" file="fC" line="43" col="1" name="saveCurrentUser:" context="_13F" isClassMethod="0" isSynthesized="0" type="_33" num_args="1">
+        <ParmVar id="_165" file="fC" line="43" col="40" context="_164" name="currentUser" type="_163"/>
+      </ObjCMethod>
+      <ObjCMethod id="_166" file="fC" line="45" col="1" name="getUnsyncedQuestionUserAnswerWithSum:" context="_13F" isClassMethod="0" isSynthesized="0" type="_DE" num_args="1">
+        <ParmVar id="_167" file="fC" line="45" col="55" context="_166" name="sum" type="_EB"/>
+      </ObjCMethod>
+      <ObjCMethod id="_168" file="fC" line="46" col="1" name="saveUserAnswerSums:" context="_13F" isClassMethod="0" isSynthesized="0" type="_33" num_args="1">
+        <ParmVar id="_169" file="fC" line="46" col="37" context="_168" name="uass" type="_DE"/>
+      </ObjCMethod>
+      <ObjCMethod id="_16A" file="fC" line="47" col="1" name="saveUserAnswers:" context="_13F" isClassMethod="0" isSynthesized="0" type="_33" num_args="1">
+        <ParmVar id="_16B" file="fC" line="47" col="34" context="_16A" name="uass" type="_DE"/>
+      </ObjCMethod>
+      <ObjCMethod id="_16C" file="fC" line="49" col="1" name="saveUserAnswers:correct:quizId:questionId:stateGuid:" context="_13F" isClassMethod="0" isSynthesized="0" type="_33" num_args="5">
+        <ParmVar id="_16D" file="fC" line="49" col="34" context="_16C" name="userAnswers" type="_DE"/>
+        <ParmVar id="_16E" file="fC" line="49" col="60" context="_16C" name="correct" type="_EB"/>
+        <ParmVar id="_16F" file="fC" line="49" col="80" context="_16C" name="quizId" type="_17"/>
+        <ParmVar id="_170" file="fC" line="49" col="103" context="_16C" name="questionId" type="_17"/>
+        <ParmVar id="_171" file="fC" line="49" col="135" context="_16C" name="stateGuid" type="_BA"/>
+      </ObjCMethod>
+      <ObjCMethod id="_172" file="fC" line="51" col="1" name="loadQuestionsForQuizId:" context="_13F" isClassMethod="0" isSynthesized="0" type="_DE" num_args="1">
+        <ParmVar id="_173" file="fC" line="51" col="49" context="_172" name="quizId" type="_1B"/>
+      </ObjCMethod>
+      <ObjCMethod id="_174" file="fC" line="53" col="1" name="shared" context="_13F" isClassMethod="1" isSynthesized="0" type="_CB" num_args="0"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_175" file="fD" line="11" col="1" context="_2" name="LLUtil" superClass="NSObject">
+      <ObjCMethod id="_176" file="fD" line="13" col="1" name="buildNumber" context="_175" isClassMethod="1" isSynthesized="0" type="_17" num_args="0"/>
+      <ObjCMethod id="_177" file="fD" line="15" col="1" name="getUUID" context="_175" isClassMethod="1" isSynthesized="0" type="_BA" num_args="0"/>
+      <ObjCMethod id="_178" file="fD" line="17" col="1" name="getCurrentTimeInMilliseconds" context="_175" isClassMethod="1" isSynthesized="0" type="_72" num_args="0"/>
+      <ObjCMethod id="_179" file="fD" line="19" col="1" name="spyOnLogWithApplicationName:" context="_175" isClassMethod="1" isSynthesized="0" type="_BA" num_args="1">
+        <ParmVar id="_17A" file="fD" line="19" col="52" context="_179" name="appName" type="_BA"/>
+      </ObjCMethod>
+      <ObjCMethod id="_17B" file="fD" line="21" col="1" name="heightForRowWithText:font:" context="_175" isClassMethod="1" isSynthesized="0" type="_78" num_args="2">
+        <ParmVar id="_17C" file="fD" line="21" col="44" context="_17B" name="cellText" type="_BA"/>
+        <ParmVar id="_17D" file="fD" line="21" col="67" context="_17B" name="cellFont" type="_17F"/>
+      </ObjCMethod>
+      <ObjCMethod id="_180" file="fD" line="23" col="1" name="heightForRowWithText:font:groupedCells:" context="_175" isClassMethod="1" isSynthesized="0" type="_78" num_args="3">
+        <ParmVar id="_181" file="fD" line="23" col="44" context="_180" name="cellText" type="_BA"/>
+        <ParmVar id="_182" file="fD" line="23" col="67" context="_180" name="cellFont" type="_17F"/>
+        <ParmVar id="_183" file="fD" line="23" col="95" context="_180" name="groupedCells" type="_EB"/>
+      </ObjCMethod>
+    </ObjCInterface_Decl>
+    <ObjCCategory_Decl id="_184" file="fE" line="20" col="12" context="_2" name="" classInterface="LLQuizViewController">
+      <ObjCField id="_185" file="fE" line="22" col="10" context="_184" name="showData" type="_EB" access="private"/>
+    </ObjCCategory_Decl>
+    <ObjCImplementation_Decl file="fE" line="27" col="1" name="LLQuizViewController">
+      <ObjCMethod id="_186" file="fE" line="31" col="1" name="updateView" context="_187" isClassMethod="0" isSynthesized="0" type="_33" num_args="0">
+        <Body>
+          <CompoundStmt file="fE" line="32" col="1" endline="52" endcol="1" num_stmts="2">
+            <CallExpr file="fE" line="33" col="5" endcol="29" type="_CB" num_args="1">
+              <ImplicitCastExpr file="fE" line="33" col="5" type="_189">
+                <DeclRefExpr file="fE" line="33" col="5" type="_18B" ref="_18C" name="NSLog"/>
+              </ImplicitCastExpr>
+              <ObjCStringLiteral>
+                <StringLiteral file="fE" line="33" col="12" type="_18E" value="Uppadating view"/>
+              </ObjCStringLiteral>
+            </CallExpr>
+            <IfStmt file="fE" line="35" col="5" endline="51" endcol="5">
+              <ObjCMessageExpr file="fE" line="35" col="8" endcol="51" idObjCMethod="_120" num_args="0" selector="isLoggedIn">
+                <ObjCMessageExpr file="fE" line="35" col="9" endcol="39" idObjCMethod="_129" num_args="0" selector="shared" class="LLCommunicationHandler"/>
+              </ObjCMessageExpr>
+              <CompoundStmt file="fE" line="36" col="5" endline="46" endcol="5" num_stmts="5">
+                <ObjCMessageExpr file="fE" line="37" col="9" endcol="51" idObjCMethod="_128" num_args="0" selector="asyncData">
+                  <ObjCMessageExpr file="fE" line="37" col="10" endcol="40" idObjCMethod="_129" num_args="0" selector="shared" class="LLCommunicationHandler"/>
+                </ObjCMessageExpr>
+                <BinaryOperator file="fE" line="39" col="9" endfile="C:\\Program Files (x86)\\Intel\\HTML5AppPorterToolBETA\\apt_default_definitions.h" endline="12" endcol="31" type="_EB" kind="assign">
+                  <ObjCIvarRefExpr file="fE" line="39" col="9" isArrow="1" isFreeIvar="1" name="showData" idObjCField="_185">
+                    <DeclRefExpr type="_190" ref="_191" name="self"/>
+                  </ObjCIvarRefExpr>
+                  <CStyleCastExpr file="f2" line="12" col="25" endcol="31" type="_EB" type_ref="_EB">
+                    <IntegerLiteral file="f2" line="12" col="31" type="_17" value="1"/>
+                  </CStyleCastExpr>
+                </BinaryOperator>
+                <ObjCMessageExpr file="fE" line="42" col="9" endcol="46" idObjCMethod="_FF" num_args="0" selector="updateQuizzes">
+                  <ObjCMessageExpr file="fE" line="42" col="10" endcol="31" idObjCMethod="_103" num_args="0" selector="shared" class="LLQuizHandler"/>
+                </ObjCMessageExpr>
+                <ObjCMessageExpr file="fE" line="44" col="9" endcol="119" idObjCMethod="_42" num_args="1" selector="setText:">
+                  <ObjCIvarRefExpr file="fE" line="44" col="10" isArrow="1" isFreeIvar="1" name="lblMessage" idObjCField="_9C">
+                    <DeclRefExpr type="_190" ref="_191" name="self"/>
+                  </ObjCIvarRefExpr>
+                  <ImplicitCastExpr file="fE" line="44" col="29" endcol="118" type="_30">
+                    <ObjCMessageExpr file="fE" line="44" col="29" endcol="118" num_args="2" selector="stringWithFormat:" class="NSString">
+                      <ObjCStringLiteral>
+                        <StringLiteral file="fE" line="44" col="57" type="_193" value="User: %@"/>
+                      </ObjCStringLiteral>
+                      <ObjCMessageExpr file="fE" line="44" col="69" endcol="117" idObjCMethod="_121" num_args="0" selector="currentUsername">
+                        <ObjCMessageExpr file="fE" line="44" col="70" endcol="100" idObjCMethod="_129" num_args="0" selector="shared" class="LLCommunicationHandler"/>
+                      </ObjCMessageExpr>
+                    </ObjCMessageExpr>
+                  </ImplicitCastExpr>
+                </ObjCMessageExpr>
+                <ObjCMessageExpr file="fE" line="45" col="9" endcol="35" num_args="0" selector="reloadData">
+                  <ObjCPropertyRefExpr file="fE" line="45" col="10" endcol="15" idObjCProperty="_194" arrow="0" name="tableView">
+                    <DeclRefExpr file="fE" line="45" col="10" type="_190" ref="_191" name="self"/>
+                  </ObjCPropertyRefExpr>
+                </ObjCMessageExpr>
+              </CompoundStmt>
+              <CompoundStmt file="fE" line="48" col="5" endline="51" endcol="5" num_stmts="2">
+                <BinaryOperator file="fE" line="49" col="9" endfile="C:\\Program Files (x86)\\Intel\\HTML5AppPorterToolBETA\\apt_default_definitions.h" endline="13" endcol="31" type="_EB" kind="assign">
+                  <ObjCIvarRefExpr file="fE" line="49" col="9" isArrow="1" isFreeIvar="1" name="showData" idObjCField="_185">
+                    <DeclRefExpr type="_190" ref="_191" name="self"/>
+                  </ObjCIvarRefExpr>
+                  <CStyleCastExpr file="f2" line="13" col="25" endcol="31" type="_EB" type_ref="_EB">
+                    <IntegerLiteral file="f2" line="13" col="31" type="_17" value="0"/>
+                  </CStyleCastExpr>
+                </BinaryOperator>
+                <ObjCMessageExpr file="fE" line="50" col="9" endcol="69" idObjCMethod="_42" num_args="1" selector="setText:">
+                  <ObjCIvarRefExpr file="fE" line="50" col="10" isArrow="1" isFreeIvar="1" name="lblMessage" idObjCField="_9C">
+                    <DeclRefExpr type="_190" ref="_191" name="self"/>
+                  </ObjCIvarRefExpr>
+                  <ImplicitCastExpr file="fE" line="50" col="29" endcol="30" type="_30">
+                    <ObjCStringLiteral>
+                      <StringLiteral file="fE" line="50" col="30" type="_196" value="You have to log in to see the quizzes"/>
+                    </ObjCStringLiteral>
+                  </ImplicitCastExpr>
+                </ObjCMessageExpr>
+              </CompoundStmt>
+            </IfStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_197" file="fE" line="54" col="1" name="viewWillAppear:" context="_187" isClassMethod="0" isSynthesized="0" type="_33" num_args="1">
+        <ParmVar id="_198" file="fE" line="54" col="29" context="_197" name="animated" type="_EB"/>
+        <Body>
+          <CompoundStmt file="fE" line="55" col="1" endline="57" endcol="1" num_stmts="1">
+            <ObjCMessageExpr file="fE" line="56" col="5" endcol="21" idObjCMethod="_186" num_args="0" selector="updateView">
+              <DeclRefExpr file="fE" line="56" col="6" type="_190" ref="_199" name="self"/>
+            </ObjCMessageExpr>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_19A" file="fE" line="59" col="1" name="awakeFromNib" context="_187" isClassMethod="0" isSynthesized="0" type="_33" num_args="0">
+        <Body>
+          <CompoundStmt file="fE" line="60" col="1" endline="66" endcol="1" num_stmts="2">
+            <IfStmt file="fE" line="61" col="5" endline="64" endcol="5">
+              <BinaryOperator file="fE" line="61" col="9" endcol="58" type="_17" kind="eq">
+                <ObjCMessageExpr file="fE" line="61" col="9" endcol="53" num_args="0" selector="userInterfaceIdiom">
+                  <ObjCMessageExpr file="fE" line="61" col="10" endcol="33" num_args="0" selector="currentDevice" class="UIDevice"/>
+                </ObjCMessageExpr>
+                <ImplicitCastExpr file="fE" line="61" col="58" type="_CB">
+                  <DeclRefExpr file="fE" line="61" col="58" type="_30" ref="_7B" name="UIUserInterfaceIdiomPad"/>
+                </ImplicitCastExpr>
+              </BinaryOperator>
+              <CompoundStmt file="fE" line="61" col="83" endline="64" endcol="5" num_stmts="2">
+                <BinaryOperator file="fE" line="62" col="9" endfile="C:\\Program Files (x86)\\Intel\\HTML5AppPorterToolBETA\\apt_default_definitions.h" endline="13" endcol="31" type="_30" kind="assign">
+                  <ObjCPropertyRefExpr file="fE" line="62" col="9" endcol="14" idObjCProperty="_19B" arrow="0" name="clearsSelectionOnViewWillAppear">
+                    <DeclRefExpr file="fE" line="62" col="9" type="_190" ref="_19C" name="self"/>
+                  </ObjCPropertyRefExpr>
+                  <ImplicitCastExpr file="f2" line="13" col="25" endcol="31" type="_30">
+                    <CStyleCastExpr file="f2" line="13" col="25" endcol="31" type="_EB" type_ref="_EB">
+                      <IntegerLiteral file="f2" line="13" col="31" type="_17" value="0"/>
+                    </CStyleCastExpr>
+                  </ImplicitCastExpr>
+                </BinaryOperator>
+                <BinaryOperator file="fE" line="63" col="9" endcol="67" type="_30" kind="assign">
+                  <ObjCPropertyRefExpr file="fE" line="63" col="9" endcol="14" idObjCProperty="_19D" arrow="0" name="contentSizeForViewInPopover">
+                    <DeclRefExpr file="fE" line="63" col="9" type="_190" ref="_19C" name="self"/>
+                  </ObjCPropertyRefExpr>
+                  <ImplicitCastExpr file="fE" line="63" col="44" endcol="67" type="_30">
+                    <CallExpr file="fE" line="63" col="44" endcol="67" type="_CB" num_args="2">
+                      <ImplicitCastExpr file="fE" line="63" col="44" type="_189">
+                        <DeclRefExpr file="fE" line="63" col="44" type="_18B" ref="_19E" name="CGSizeMake"/>
+                      </ImplicitCastExpr>
+                      <FloatingLiteral file="fE" line="63" col="55" type="_1A0" value="3.200000e+002"/>
+                      <FloatingLiteral file="fE" line="63" col="62" type="_1A0" value="6.000000e+002"/>
+                    </CallExpr>
+                  </ImplicitCastExpr>
+                </BinaryOperator>
+              </CompoundStmt>
+              <NULL/>
+            </IfStmt>
+            <ObjCMessageExpr file="fE" line="65" col="5" endcol="24" idObjCMethod="_19A" num_args="0" selector="awakeFromNib"/>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_1A1" file="fE" line="68" col="1" name="viewDidLoad" context="_187" isClassMethod="0" isSynthesized="0" type="_33" num_args="0">
+        <Body>
+          <CompoundStmt file="fE" line="69" col="1" endline="77" endcol="1" num_stmts="3">
+            <ObjCMessageExpr file="fE" line="70" col="5" endcol="23" idObjCMethod="_1A1" num_args="0" selector="viewDidLoad"/>
+            <DeclStmt file="fE" line="72" col="5" endline="75" endcol="92">
+              <Var id="_1A2" file="fE" line="72" col="22" context="_1A1" name="loginButton" type="_A2">
+                <ImplicitCastExpr file="fE" line="72" col="36" endline="75" endcol="91" type="_A2">
+                  <ObjCMessageExpr file="fE" line="72" col="36" endline="75" endcol="91" num_args="4" selector="initWithTitle:style:target:action:">
+                    <ObjCMessageExpr file="fE" line="72" col="37" endcol="59" num_args="0" selector="alloc" class="UIBarButtonItem"/>
+                    <ObjCStringLiteral>
+                      <StringLiteral file="fE" line="72" col="76" type="_1A4" value="Login"/>
+                    </ObjCStringLiteral>
+                    <DeclRefExpr file="fE" line="73" col="75" type="_30" ref="_7C" name="UIBarButtonItemStylePlain"/>
+                    <DeclRefExpr file="fE" line="74" col="75" type="_190" ref="_1A5" name="self"/>
+                    <ObjCSelectorExpr selector="login"/>
+                  </ObjCMessageExpr>
+                </ImplicitCastExpr>
+              </Var>
+            </DeclStmt>
+            <BinaryOperator file="fE" line="76" col="5" endcol="45" type="_30" kind="assign">
+              <ObjCPropertyRefExpr file="fE" line="76" col="5" endcol="25" idObjCProperty="_1A6" arrow="0" name="leftBarButtonItem">
+                <ObjCPropertyRefExpr file="fE" line="76" col="5" endcol="10" idObjCProperty="_1A7" arrow="0" name="navigationItem">
+                  <DeclRefExpr file="fE" line="76" col="5" type="_190" ref="_1A5" name="self"/>
+                </ObjCPropertyRefExpr>
+              </ObjCPropertyRefExpr>
+              <ImplicitCastExpr file="fE" line="76" col="45" type="_30">
+                <DeclRefExpr file="fE" line="76" col="45" type="_A2" ref="_1A2" name="loginButton"/>
+              </ImplicitCastExpr>
+            </BinaryOperator>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_1A8" file="fE" line="79" col="1" name="didReceiveMemoryWarning" context="_187" isClassMethod="0" isSynthesized="0" type="_33" num_args="0">
+        <Body>
+          <CompoundStmt file="fE" line="80" col="1" endline="83" endcol="1" num_stmts="1">
+            <ObjCMessageExpr file="fE" line="81" col="5" endcol="35" idObjCMethod="_1A8" num_args="0" selector="didReceiveMemoryWarning"/>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_1A9" file="fE" line="85" col="1" name="login" context="_187" isClassMethod="0" isSynthesized="0" type="_33" num_args="0">
+        <Body>
+          <CompoundStmt file="fE" line="86" col="1" endline="88" endcol="1" num_stmts="1">
+            <ObjCMessageExpr file="fE" line="87" col="5" endcol="34" num_args="1" selector="loginWithTitle:">
+              <DeclRefExpr file="fE" line="87" col="6" type="_190" ref="_1AA" name="self"/>
+              <ObjCStringLiteral>
+                <StringLiteral file="fE" line="87" col="27" type="_1A4" value="Login"/>
+              </ObjCStringLiteral>
+            </ObjCMessageExpr>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_1AB" file="fE" line="90" col="1" name="loginWithTitle:" context="_187" isClassMethod="0" isSynthesized="0" type="_33" num_args="1">
+        <ParmVar id="_1AC" file="fE" line="90" col="34" context="_1AB" name="title" type="_BA"/>
+        <Body>
+          <CompoundStmt file="fE" line="91" col="1" endline="96" endcol="1" num_stmts="3">
+            <DeclStmt file="fE" line="92" col="5" endcol="156">
+              <Var id="_1AD" file="fE" line="92" col="18" context="_1AB" name="myAlertView" type="_1AF">
+                <ImplicitCastExpr file="fE" line="92" col="32" endcol="155" type="_1AF">
+                  <ObjCMessageExpr file="fE" line="92" col="32" endcol="155" num_args="6" selector="initWithTitle:message:delegate:cancelButtonTitle:otherButtonTitles:">
+                    <ObjCMessageExpr file="fE" line="92" col="33" endcol="51" num_args="0" selector="alloc" class="UIAlertView"/>
+                    <DeclRefExpr file="fE" line="92" col="67" type="_BA" ref="_1AC" name="title"/>
+                    <CStyleCastExpr file="f2" line="16" col="25" endcol="32" type="_1B1" type_ref="_1B1">
+                      <IntegerLiteral file="f2" line="16" col="32" type="_17" value="0"/>
+                    </CStyleCastExpr>
+                    <DeclRefExpr file="fE" line="92" col="94" type="_190" ref="_1B2" name="self"/>
+                    <ObjCStringLiteral>
+                      <StringLiteral file="fE" line="92" col="118" type="_1B4" value="Cancel"/>
+                    </ObjCStringLiteral>
+                    <ObjCStringLiteral>
+                      <StringLiteral file="fE" line="92" col="146" type="_1B6" value="OK"/>
+                    </ObjCStringLiteral>
+                    <CStyleCastExpr file="f2" line="16" col="25" endcol="32" type="_1B1" type_ref="_1B1">
+                      <IntegerLiteral file="f2" line="16" col="32" type="_17" value="0"/>
+                    </CStyleCastExpr>
+                  </ObjCMessageExpr>
+                </ImplicitCastExpr>
+              </Var>
+            </DeclStmt>
+            <ObjCMessageExpr file="fE" line="94" col="5" endcol="73" num_args="1" selector="setAlertViewStyle:">
+              <DeclRefExpr file="fE" line="94" col="6" type="_1AF" ref="_1AD" name="myAlertView"/>
+              <DeclRefExpr file="fE" line="94" col="36" type="_30" ref="_7E" name="UIAlertViewStyleLoginAndPasswordInput"/>
+            </ObjCMessageExpr>
+            <ObjCMessageExpr file="fE" line="95" col="5" endcol="22" num_args="0" selector="show">
+              <DeclRefExpr file="fE" line="95" col="6" type="_1AF" ref="_1AD" name="myAlertView"/>
+            </ObjCMessageExpr>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_1B7" file="fE" line="98" col="1" name="alertView:clickedButtonAtIndex:" context="_187" isClassMethod="0" isSynthesized="0" type="_33" num_args="2">
+        <ParmVar id="_1B8" file="fE" line="98" col="34" context="_1B7" name="alertView" type="_1AF"/>
+        <ParmVar id="_1B9" file="fE" line="98" col="76" context="_1B7" name="buttonIndex" type="_21"/>
+        <Body>
+          <CompoundStmt file="fE" line="99" col="1" endline="133" endcol="1" num_stmts="2">
+            <DeclStmt file="fE" line="100" col="5" endcol="65">
+              <Var id="_1BA" file="fE" line="100" col="15" context="_1B7" name="title" type="_BA">
+                <ImplicitCastExpr file="fE" line="100" col="23" endcol="64" type="_BA">
+                  <ObjCMessageExpr file="fE" line="100" col="23" endcol="64" num_args="1" selector="buttonTitleAtIndex:">
+                    <DeclRefExpr file="fE" line="100" col="24" type="_1AF" ref="_1B8" name="alertView"/>
+                    <DeclRefExpr file="fE" line="100" col="53" type="_21" ref="_1B9" name="buttonIndex"/>
+                  </ObjCMessageExpr>
+                </ImplicitCastExpr>
+              </Var>
+            </DeclStmt>
+            <IfStmt file="fE" line="102" col="5" endline="132" endcol="5">
+              <ObjCMessageExpr file="fE" line="102" col="8" endcol="36" num_args="1" selector="isEqualToString:">
+                <DeclRefExpr file="fE" line="102" col="9" type="_BA" ref="_1BA" name="title"/>
+                <ObjCStringLiteral>
+                  <StringLiteral file="fE" line="102" col="32" type="_1B6" value="OK"/>
+                </ObjCStringLiteral>
+              </ObjCMessageExpr>
+              <CompoundStmt file="fE" line="103" col="5" endline="132" endcol="5" num_stmts="5">
+                <DeclStmt file="fE" line="104" col="9" endcol="63">
+                  <Var id="_1BB" file="fE" line="104" col="22" context="_1B7" name="username" type="_1BD">
+                    <ImplicitCastExpr file="fE" line="104" col="33" endcol="62" type="_1BD">
+                      <ObjCMessageExpr file="fE" line="104" col="33" endcol="62" num_args="1" selector="textFieldAtIndex:">
+                        <DeclRefExpr file="fE" line="104" col="34" type="_1AF" ref="_1B8" name="alertView"/>
+                        <IntegerLiteral file="fE" line="104" col="61" type="_17" value="0"/>
+                      </ObjCMessageExpr>
+                    </ImplicitCastExpr>
+                  </Var>
+                </DeclStmt>
+                <DeclStmt file="fE" line="105" col="9" endcol="63">
+                  <Var id="_1BE" file="fE" line="105" col="22" context="_1B7" name="password" type="_1BD">
+                    <ImplicitCastExpr file="fE" line="105" col="33" endcol="62" type="_1BD">
+                      <ObjCMessageExpr file="fE" line="105" col="33" endcol="62" num_args="1" selector="textFieldAtIndex:">
+                        <DeclRefExpr file="fE" line="105" col="34" type="_1AF" ref="_1B8" name="alertView"/>
+                        <IntegerLiteral file="fE" line="105" col="61" type="_17" value="1"/>
+                      </ObjCMessageExpr>
+                    </ImplicitCastExpr>
+                  </Var>
+                </DeclStmt>
+                <DeclStmt file="fE" line="109" col="9" endcol="94">
+                  <Var id="_1BF" file="fE" line="109" col="14" context="_1B7" name="mailUsername" type="_EB">
+                    <ImplicitCastExpr file="fE" line="109" col="29" endcol="81" type="_EB">
+                      <BinaryOperator file="fE" line="109" col="29" endcol="81" type="_17" kind="eq">
+                        <ObjCMessageExpr file="fE" line="109" col="29" endcol="76" num_args="1" selector="caseInsensitiveCompare:">
+                          <ObjCStringLiteral>
+                            <StringLiteral file="fE" line="109" col="31" type="_1B4" value="maildb"/>
+                          </ObjCStringLiteral>
+                          <ObjCPropertyRefExpr file="fE" line="109" col="63" endcol="72" idObjCProperty="_1C0" arrow="0" name="text">
+                            <DeclRefExpr file="fE" line="109" col="63" type="_1BD" ref="_1BB" name="username"/>
+                          </ObjCPropertyRefExpr>
+                        </ObjCMessageExpr>
+                        <ImplicitCastExpr file="fE" line="109" col="81" type="_CB">
+                          <DeclRefExpr file="fE" line="109" col="81" type="_30" ref="_80" name="NSOrderedSame"/>
+                        </ImplicitCastExpr>
+                      </BinaryOperator>
+                    </ImplicitCastExpr>
+                  </Var>
+                </DeclStmt>
+                <DeclStmt file="fE" line="110" col="9" endcol="91">
+                  <Var id="_1C1" file="fE" line="110" col="14" context="_1B7" name="mailPassowrd" type="_EB">
+                    <ImplicitCastExpr file="fE" line="110" col="29" endcol="78" type="_EB">
+                      <BinaryOperator file="fE" line="110" col="29" endcol="78" type="_17" kind="eq">
+                        <ObjCMessageExpr file="fE" line="110" col="29" endcol="73" num_args="1" selector="caseInsensitiveCompare:">
+                          <ObjCStringLiteral>
+                            <StringLiteral file="fE" line="110" col="31" type="_1C3" value="yes"/>
+                          </ObjCStringLiteral>
+                          <ObjCPropertyRefExpr file="fE" line="110" col="60" endcol="69" idObjCProperty="_1C0" arrow="0" name="text">
+                            <DeclRefExpr file="fE" line="110" col="60" type="_1BD" ref="_1BE" name="password"/>
+                          </ObjCPropertyRefExpr>
+                        </ObjCMessageExpr>
+                        <ImplicitCastExpr file="fE" line="110" col="78" type="_CB">
+                          <DeclRefExpr file="fE" line="110" col="78" type="_30" ref="_80" name="NSOrderedSame"/>
+                        </ImplicitCastExpr>
+                      </BinaryOperator>
+                    </ImplicitCastExpr>
+                  </Var>
+                </DeclStmt>
+                <IfStmt file="fE" line="112" col="9" endline="131" endcol="9">
+                  <BinaryOperator file="fE" line="112" col="12" endcol="28" type="_17" kind="land">
+                    <ImplicitCastExpr file="fE" line="112" col="12" type="_17">
+                      <DeclRefExpr file="fE" line="112" col="12" type="_EB" ref="_1BF" name="mailUsername"/>
+                    </ImplicitCastExpr>
+                    <ImplicitCastExpr file="fE" line="112" col="28" type="_17">
+                      <DeclRefExpr file="fE" line="112" col="28" type="_EB" ref="_1C1" name="mailPassowrd"/>
+                    </ImplicitCastExpr>
+                  </BinaryOperator>
+                  <CompoundStmt file="fE" line="113" col="9" endline="115" endcol="9" num_stmts="1">
+                    <ObjCMessageExpr file="fE" line="114" col="13" endcol="31" num_args="0" selector="mailDatabase">
+                      <DeclRefExpr file="fE" line="114" col="14" type="_190" ref="_1C4" name="self"/>
+                    </ObjCMessageExpr>
+                  </CompoundStmt>
+                  <CompoundStmt file="fE" line="117" col="9" endline="131" endcol="9" num_stmts="2">
+                    <DeclStmt file="fE" line="118" col="13" endcol="117">
+                      <Var id="_1C5" file="fE" line="118" col="18" context="_1B7" name="loggedin" type="_EB">
+                        <ObjCMessageExpr file="fE" line="118" col="29" endcol="116" idObjCMethod="_123" num_args="2" selector="loginWithUsername:password:">
+                          <ObjCMessageExpr file="fE" line="118" col="30" endcol="60" idObjCMethod="_129" num_args="0" selector="shared" class="LLCommunicationHandler"/>
+                          <ImplicitCastExpr file="fE" line="118" col="80" endcol="89" type="_BA">
+                            <ObjCPropertyRefExpr file="fE" line="118" col="80" endcol="89" idObjCProperty="_1C0" arrow="0" name="text">
+                              <DeclRefExpr file="fE" line="118" col="80" type="_1BD" ref="_1BB" name="username"/>
+                            </ObjCPropertyRefExpr>
+                          </ImplicitCastExpr>
+                          <ImplicitCastExpr file="fE" line="118" col="103" endcol="112" type="_BA">
+                            <ObjCPropertyRefExpr file="fE" line="118" col="103" endcol="112" idObjCProperty="_1C0" arrow="0" name="text">
+                              <DeclRefExpr file="fE" line="118" col="103" type="_1BD" ref="_1BE" name="password"/>
+                            </ObjCPropertyRefExpr>
+                          </ImplicitCastExpr>
+                        </ObjCMessageExpr>
+                      </Var>
+                    </DeclStmt>
+                    <IfStmt file="fE" line="120" col="13" endline="130" endcol="13">
+                      <DeclRefExpr file="fE" line="120" col="16" type="_EB" ref="_1C5" name="loggedin"/>
+                      <CompoundStmt file="fE" line="121" col="13" endline="126" endcol="13" num_stmts="2">
+                        <ObjCMessageExpr file="fE" line="123" col="17" endcol="58" idObjCMethod="_127" num_args="0" selector="syncData">
+                          <ObjCMessageExpr file="fE" line="123" col="18" endcol="48" idObjCMethod="_129" num_args="0" selector="shared" class="LLCommunicationHandler"/>
+                        </ObjCMessageExpr>
+                        <ObjCMessageExpr file="fE" line="125" col="17" endcol="33" idObjCMethod="_186" num_args="0" selector="updateView">
+                          <DeclRefExpr file="fE" line="125" col="18" type="_190" ref="_1C4" name="self"/>
+                        </ObjCMessageExpr>
+                      </CompoundStmt>
+                      <CompoundStmt file="fE" line="128" col="13" endline="130" endcol="13" num_stmts="1">
+                        <ObjCMessageExpr file="fE" line="129" col="17" endcol="64" idObjCMethod="_1AB" num_args="1" selector="loginWithTitle:">
+                          <DeclRefExpr file="fE" line="129" col="18" type="_190" ref="_1C4" name="self"/>
+                          <ObjCStringLiteral>
+                            <StringLiteral file="fE" line="129" col="39" type="_1C7" value="Feil brukernavn/passord"/>
+                          </ObjCStringLiteral>
+                        </ObjCMessageExpr>
+                      </CompoundStmt>
+                    </IfStmt>
+                  </CompoundStmt>
+                </IfStmt>
+              </CompoundStmt>
+              <NULL/>
+            </IfStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_1C8" file="fE" line="135" col="1" name="mailDatabase" context="_187" isClassMethod="0" isSynthesized="0" type="_33" num_args="0">
+        <Body>
+          <CompoundStmt file="fE" line="136" col="1" endline="163" endcol="1" num_stmts="1">
+            <IfStmt file="fE" line="137" col="5" endline="162" endcol="5">
+              <ObjCMessageExpr file="fE" line="137" col="9" endcol="49" num_args="0" selector="canSendMail" class="MFMailComposeViewController"/>
+              <CompoundStmt file="fE" line="138" col="5" endline="162" endcol="5" num_stmts="14">
+                <DeclStmt file="fE" line="139" col="9" endcol="97">
+                  <Var id="_1C9" file="fE" line="139" col="38" context="_1C8" name="mailController" type="_1CB">
+                    <ImplicitCastExpr file="fE" line="139" col="55" endcol="96" type="_1CB">
+                      <ObjCMessageExpr file="fE" line="139" col="55" endcol="96" num_args="0" selector="init">
+                        <ObjCMessageExpr file="fE" line="139" col="56" endcol="90" num_args="0" selector="alloc" class="MFMailComposeViewController"/>
+                      </ObjCMessageExpr>
+                    </ImplicitCastExpr>
+                  </Var>
+                </DeclStmt>
+                <DeclStmt file="fE" line="141" col="9" endcol="83">
+                  <Var id="_1CC" file="fE" line="141" col="19" context="_1C8" name="operatorName" type="_BA">
+                    <ObjCMessageExpr file="fE" line="141" col="34" endcol="82" idObjCMethod="_121" num_args="0" selector="currentUsername">
+                      <ObjCMessageExpr file="fE" line="141" col="35" endcol="65" idObjCMethod="_129" num_args="0" selector="shared" class="LLCommunicationHandler"/>
+                    </ObjCMessageExpr>
+                  </Var>
+                </DeclStmt>
+                <DeclStmt file="fE" line="142" col="9" endcol="91">
+                  <Var id="_1CD" file="fE" line="142" col="19" context="_1C8" name="body" type="_BA">
+                    <ImplicitCastExpr file="fE" line="142" col="26" endcol="90" type="_BA">
+                      <ObjCMessageExpr file="fE" line="142" col="26" endcol="90" num_args="2" selector="stringWithFormat:" class="NSString">
+                        <ObjCStringLiteral>
+                          <StringLiteral file="fE" line="142" col="54" type="_1CF" value="Database dump from %@"/>
+                        </ObjCStringLiteral>
+                        <DeclRefExpr file="fE" line="142" col="78" type="_BA" ref="_1CC" name="operatorName"/>
+                      </ObjCMessageExpr>
+                    </ImplicitCastExpr>
+                  </Var>
+                </DeclStmt>
+                <BinaryOperator file="fE" line="144" col="9" endcol="46" type="_30" kind="assign">
+                  <ObjCPropertyRefExpr file="fE" line="144" col="9" endcol="24" idObjCProperty="_1D0" arrow="0" name="mailComposeDelegate">
+                    <DeclRefExpr file="fE" line="144" col="9" type="_1CB" ref="_1C9" name="mailController"/>
+                  </ObjCPropertyRefExpr>
+                  <ImplicitCastExpr file="fE" line="144" col="46" type="_30">
+                    <DeclRefExpr file="fE" line="144" col="46" type="_190" ref="_1D1" name="self"/>
+                  </ImplicitCastExpr>
+                </BinaryOperator>
+                <ObjCMessageExpr file="fE" line="145" col="9" endcol="60" num_args="1" selector="setSubject:">
+                  <DeclRefExpr file="fE" line="145" col="10" type="_1CB" ref="_1C9" name="mailController"/>
+                  <ObjCStringLiteral>
+                    <StringLiteral file="fE" line="145" col="37" type="_1CF" value="Obstquiz databasedump"/>
+                  </ObjCStringLiteral>
+                </ObjCMessageExpr>
+                <ObjCMessageExpr file="fE" line="146" col="9" endcol="54" num_args="2" selector="setMessageBody:isHTML:">
+                  <DeclRefExpr file="fE" line="146" col="10" type="_1CB" ref="_1C9" name="mailController"/>
+                  <DeclRefExpr file="fE" line="146" col="40" type="_BA" ref="_1CD" name="body"/>
+                  <ImplicitCastExpr file="f2" line="13" col="25" endcol="31" type="_17">
+                    <CStyleCastExpr file="f2" line="13" col="25" endcol="31" type="_EB" type_ref="_EB">
+                      <IntegerLiteral file="f2" line="13" col="31" type="_17" value="0"/>
+                    </CStyleCastExpr>
+                  </ImplicitCastExpr>
+                </ObjCMessageExpr>
+                <ObjCMessageExpr file="fE" line="147" col="9" endcol="107" num_args="1" selector="setToRecipients:">
+                  <DeclRefExpr file="fE" line="147" col="10" type="_1CB" ref="_1C9" name="mailController"/>
+                  <ObjCMessageExpr file="fE" line="147" col="41" endcol="106" num_args="3" selector="arrayWithObjects:" class="NSArray">
+                    <ObjCStringLiteral>
+                      <StringLiteral file="fE" line="147" col="68" type="_1D3" value="leon@2ldev.com"/>
+                    </ObjCStringLiteral>
+                    <ObjCStringLiteral>
+                      <StringLiteral file="fE" line="147" col="86" type="_1D3" value="lars@2ldev.com"/>
+                    </ObjCStringLiteral>
+                    <CStyleCastExpr file="f2" line="16" col="25" endcol="32" type="_1B1" type_ref="_1B1">
+                      <IntegerLiteral file="f2" line="16" col="32" type="_17" value="0"/>
+                    </CStyleCastExpr>
+                  </ObjCMessageExpr>
+                </ObjCMessageExpr>
+                <DeclStmt file="fE" line="149" col="9" endcol="65">
+                  <Var id="_1D4" file="fE" line="149" col="19" context="_1C8" name="path" type="_BA">
+                    <ObjCMessageExpr file="fE" line="149" col="26" endcol="64" idObjCMethod="_130" num_args="0" selector="getDatabasePath">
+                      <ObjCMessageExpr file="fE" line="149" col="27" endcol="47" idObjCMethod="_174" num_args="0" selector="shared" class="LLSqlHandler"/>
+                    </ObjCMessageExpr>
+                  </Var>
+                </DeclStmt>
+                <DeclStmt file="fE" line="150" col="9" endcol="62">
+                  <Var id="_1D5" file="fE" line="150" col="17" context="_1C8" name="myData" type="_1D7">
+                    <ImplicitCastExpr file="fE" line="150" col="26" endcol="61" type="_1D7">
+                      <ObjCMessageExpr file="fE" line="150" col="26" endcol="61" num_args="1" selector="dataWithContentsOfFile:" class="NSData">
+                        <DeclRefExpr file="fE" line="150" col="57" type="_BA" ref="_1D4" name="path"/>
+                      </ObjCMessageExpr>
+                    </ImplicitCastExpr>
+                  </Var>
+                </DeclStmt>
+                <ObjCMessageExpr file="fE" line="152" col="9" endcol="97" num_args="3" selector="addAttachmentData:mimeType:fileName:">
+                  <DeclRefExpr file="fE" line="152" col="10" type="_1CB" ref="_1C9" name="mailController"/>
+                  <DeclRefExpr file="fE" line="152" col="43" type="_1D7" ref="_1D5" name="myData"/>
+                  <ObjCStringLiteral>
+                    <StringLiteral file="fE" line="152" col="60" type="_1CF" value="application/x-sqlite3"/>
+                  </ObjCStringLiteral>
+                  <DeclRefExpr file="fE" line="152" col="93" type="_BA" ref="_1D4" name="path"/>
+                </ObjCMessageExpr>
+                <DeclStmt file="fE" line="154" col="9" endcol="73">
+                  <Var id="_1D8" file="fE" line="154" col="19" context="_1C8" name="log" type="_BA">
+                    <ObjCMessageExpr file="fE" line="154" col="25" endcol="72" idObjCMethod="_179" num_args="1" selector="spyOnLogWithApplicationName:" class="LLUtil">
+                      <ObjCStringLiteral>
+                        <StringLiteral file="fE" line="154" col="62" type="_193" value="Obstquiz"/>
+                      </ObjCStringLiteral>
+                    </ObjCMessageExpr>
+                  </Var>
+                </DeclStmt>
+                <DeclStmt file="fE" line="155" col="9" endline="156" endcol="104">
+                  <Var id="_1D9" file="fE" line="155" col="17" context="_1C8" name="logData" type="_1D7">
+                    <ImplicitCastExpr file="fE" line="155" col="27" endline="156" endcol="103" type="_1D7">
+                      <ObjCMessageExpr file="fE" line="155" col="27" endline="156" endcol="103" num_args="2" selector="dataWithBytes:length:" class="NSData">
+                        <ObjCMessageExpr file="fE" line="155" col="50" endcol="65" num_args="0" selector="UTF8String">
+                          <DeclRefExpr file="fE" line="155" col="51" type="_BA" ref="_1D8" name="log"/>
+                        </ObjCMessageExpr>
+                        <ObjCMessageExpr file="fE" line="156" col="50" endcol="102" num_args="1" selector="lengthOfBytesUsingEncoding:">
+                          <DeclRefExpr file="fE" line="156" col="51" type="_BA" ref="_1D8" name="log"/>
+                          <DeclRefExpr file="fE" line="156" col="82" type="_30" ref="_83" name="NSUTF8StringEncoding"/>
+                        </ObjCMessageExpr>
+                      </ObjCMessageExpr>
+                    </ImplicitCastExpr>
+                  </Var>
+                </DeclStmt>
+                <ObjCMessageExpr file="fE" line="158" col="9" endcol="99" num_args="3" selector="addAttachmentData:mimeType:fileName:">
+                  <DeclRefExpr file="fE" line="158" col="10" type="_1CB" ref="_1C9" name="mailController"/>
+                  <DeclRefExpr file="fE" line="158" col="43" type="_1D7" ref="_1D9" name="logData"/>
+                  <ObjCStringLiteral>
+                    <StringLiteral file="fE" line="158" col="61" type="_1DB" value="text/text"/>
+                  </ObjCStringLiteral>
+                  <ObjCStringLiteral>
+                    <StringLiteral file="fE" line="158" col="83" type="_1D3" value="consolelog.txt"/>
+                  </ObjCStringLiteral>
+                </ObjCMessageExpr>
+                <ObjCMessageExpr file="fE" line="161" col="9" endcol="69" num_args="2" selector="presentModalViewController:animated:">
+                  <DeclRefExpr file="fE" line="161" col="10" type="_190" ref="_1D1" name="self"/>
+                  <DeclRefExpr file="fE" line="161" col="42" type="_1CB" ref="_1C9" name="mailController"/>
+                  <ImplicitCastExpr file="f2" line="12" col="25" endcol="31" type="_17">
+                    <CStyleCastExpr file="f2" line="12" col="25" endcol="31" type="_EB" type_ref="_EB">
+                      <IntegerLiteral file="f2" line="12" col="31" type="_17" value="1"/>
+                    </CStyleCastExpr>
+                  </ImplicitCastExpr>
+                </ObjCMessageExpr>
+              </CompoundStmt>
+              <NULL/>
+            </IfStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_1DC" file="fE" line="165" col="1" name="mailComposeController:didFinishWithResult:error:" context="_187" isClassMethod="0" isSynthesized="0" type="_33" num_args="3">
+        <ParmVar id="_1DD" file="fE" line="165" col="60" context="_1DC" name="controller" type="_1CB"/>
+        <ParmVar id="_1DE" file="fE" line="165" col="112" context="_1DC" name="result" type="_87"/>
+        <ParmVar id="_1DF" file="fE" line="165" col="135" context="_1DC" name="error" type="_1E1"/>
+        <Body>
+          <CompoundStmt file="fE" line="166" col="1" endline="168" endcol="1" num_stmts="1">
+            <ObjCMessageExpr file="fE" line="167" col="5" endcol="49" num_args="1" selector="dismissModalViewControllerAnimated:">
+              <DeclRefExpr file="fE" line="167" col="6" type="_190" ref="_1E2" name="self"/>
+              <ImplicitCastExpr file="f2" line="12" col="25" endcol="31" type="_17">
+                <CStyleCastExpr file="f2" line="12" col="25" endcol="31" type="_EB" type_ref="_EB">
+                  <IntegerLiteral file="f2" line="12" col="31" type="_17" value="1"/>
+                </CStyleCastExpr>
+              </ImplicitCastExpr>
+            </ObjCMessageExpr>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_1E3" file="fE" line="172" col="1" name="numberOfSectionsInTableView:" context="_187" isClassMethod="0" isSynthesized="0" type="_21" num_args="1">
+        <ParmVar id="_1E4" file="fE" line="172" col="57" context="_1E3" name="tableView" type="_1E6"/>
+        <Body>
+          <CompoundStmt file="fE" line="173" col="1" endline="175" endcol="1" num_stmts="1">
+            <ReturnStmt file="fE" line="174" col="5" endcol="12">
+              <IntegerLiteral file="fE" line="174" col="12" type="_17" value="1"/>
+            </ReturnStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_1E7" file="fE" line="177" col="1" name="tableView:numberOfRowsInSection:" context="_187" isClassMethod="0" isSynthesized="0" type="_21" num_args="2">
+        <ParmVar id="_1E8" file="fE" line="177" col="39" context="_1E7" name="tableView" type="_1E6"/>
+        <ParmVar id="_1E9" file="fE" line="177" col="82" context="_1E7" name="section" type="_21"/>
+        <Body>
+          <CompoundStmt file="fE" line="178" col="1" endline="185" endcol="1" num_stmts="2">
+            <IfStmt file="fE" line="179" col="5" endline="182" endcol="5">
+              <ObjCIvarRefExpr file="fE" line="179" col="8" isArrow="1" isFreeIvar="1" name="showData" idObjCField="_185">
+                <DeclRefExpr type="_190" ref="_1EA" name="self"/>
+              </ObjCIvarRefExpr>
+              <CompoundStmt file="fE" line="180" col="5" endline="182" endcol="5" num_stmts="1">
+                <ReturnStmt file="fE" line="181" col="9" endcol="50">
+                  <ObjCMessageExpr file="fE" line="181" col="16" endcol="50" idObjCMethod="_F7" num_args="0" selector="numQuizzes">
+                    <ObjCMessageExpr file="fE" line="181" col="17" endcol="38" idObjCMethod="_103" num_args="0" selector="shared" class="LLQuizHandler"/>
+                  </ObjCMessageExpr>
+                </ReturnStmt>
+              </CompoundStmt>
+              <NULL/>
+            </IfStmt>
+            <ReturnStmt file="fE" line="184" col="5" endcol="12">
+              <IntegerLiteral file="fE" line="184" col="12" type="_17" value="0"/>
+            </ReturnStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_1EB" file="fE" line="187" col="1" name="tableView:cellForRowAtIndexPath:" context="_187" isClassMethod="0" isSynthesized="0" type="_1ED" num_args="2">
+        <ParmVar id="_1EE" file="fE" line="187" col="47" context="_1EB" name="tableView" type="_1E6"/>
+        <ParmVar id="_1EF" file="fE" line="187" col="94" context="_1EB" name="indexPath" type="_1F1"/>
+        <Body>
+          <CompoundStmt file="fE" line="188" col="1" endline="211" endcol="1" num_stmts="6">
+            <DeclStmt file="fE" line="189" col="5" endcol="52">
+              <Var id="_1F2" file="fE" line="189" col="22" context="_1EB" name="questionTextCell" type="_BA" storage_class="static">
+                <ObjCStringLiteral>
+                  <StringLiteral file="fE" line="189" col="42" type="_193" value="quizText"/>
+                </ObjCStringLiteral>
+              </Var>
+            </DeclStmt>
+            <DeclStmt file="fE" line="191" col="5" endcol="91">
+              <Var id="_1F3" file="fE" line="191" col="22" context="_1EB" name="cell" type="_1ED">
+                <ImplicitCastExpr file="fE" line="191" col="29" endcol="90" type="_1ED">
+                  <ObjCMessageExpr file="fE" line="191" col="29" endcol="90" num_args="1" selector="dequeueReusableCellWithIdentifier:">
+                    <DeclRefExpr file="fE" line="191" col="30" type="_1E6" ref="_1EE" name="tableView"/>
+                    <DeclRefExpr file="fE" line="191" col="74" type="_BA" ref="_1F2" name="questionTextCell"/>
+                  </ObjCMessageExpr>
+                </ImplicitCastExpr>
+              </Var>
+            </DeclStmt>
+            <IfStmt file="fE" line="193" col="5" endline="196" endcol="5">
+              <BinaryOperator file="fE" line="193" col="9" endfile="C:\\Program Files (x86)\\Intel\\HTML5AppPorterToolBETA\\apt_default_definitions.h" endline="16" endcol="32" type="_17" kind="eq">
+                <DeclRefExpr file="fE" line="193" col="9" type="_1ED" ref="_1F3" name="cell"/>
+                <ImplicitCastExpr file="f2" line="16" col="25" endcol="32" type="_1ED">
+                  <CStyleCastExpr file="f2" line="16" col="25" endcol="32" type="_1B1" type_ref="_1B1">
+                    <IntegerLiteral file="f2" line="16" col="32" type="_17" value="0"/>
+                  </CStyleCastExpr>
+                </ImplicitCastExpr>
+              </BinaryOperator>
+              <CompoundStmt file="fE" line="194" col="5" endline="196" endcol="5" num_stmts="1">
+                <BinaryOperator file="fE" line="195" col="9" endcol="115" type="_1ED" kind="assign">
+                  <DeclRefExpr file="fE" line="195" col="9" type="_1ED" ref="_1F3" name="cell"/>
+                  <ImplicitCastExpr file="fE" line="195" col="16" endcol="115" type="_1ED">
+                    <ObjCMessageExpr file="fE" line="195" col="16" endcol="115" num_args="2" selector="initWithStyle:reuseIdentifier:">
+                      <ObjCMessageExpr file="fE" line="195" col="17" endcol="39" num_args="0" selector="alloc" class="UITableViewCell"/>
+                      <DeclRefExpr file="fE" line="195" col="55" type="_30" ref="_8C" name="UITableViewCellStyleDefault"/>
+                      <DeclRefExpr file="fE" line="195" col="99" type="_BA" ref="_1F2" name="questionTextCell"/>
+                    </ObjCMessageExpr>
+                  </ImplicitCastExpr>
+                </BinaryOperator>
+              </CompoundStmt>
+              <NULL/>
+            </IfStmt>
+            <BinaryOperator file="fE" line="198" col="5" endcol="81" type="_30" kind="assign">
+              <ObjCPropertyRefExpr file="fE" line="198" col="5" endcol="20" idObjCProperty="_1C0" arrow="0" name="text">
+                <ObjCPropertyRefExpr file="fE" line="198" col="5" endcol="10" idObjCProperty="_1F4" arrow="0" name="textLabel">
+                  <DeclRefExpr file="fE" line="198" col="5" type="_1ED" ref="_1F3" name="cell"/>
+                </ObjCPropertyRefExpr>
+              </ObjCPropertyRefExpr>
+              <ImplicitCastExpr file="fE" line="198" col="27" endcol="81" type="_30">
+                <ObjCMessageExpr file="fE" line="198" col="27" endcol="81" idObjCMethod="_F8" num_args="1" selector="quizNameForIndex:">
+                  <ObjCMessageExpr file="fE" line="198" col="28" endcol="49" idObjCMethod="_103" num_args="0" selector="shared" class="LLQuizHandler"/>
+                  <ImplicitCastExpr file="fE" line="198" col="68" endcol="78" type="_1B">
+                    <ObjCPropertyRefExpr file="fE" line="198" col="68" endcol="78" idObjCProperty="_1F5" arrow="0" name="row">
+                      <DeclRefExpr file="fE" line="198" col="68" type="_1F1" ref="_1EF" name="indexPath"/>
+                    </ObjCPropertyRefExpr>
+                  </ImplicitCastExpr>
+                </ObjCMessageExpr>
+              </ImplicitCastExpr>
+            </BinaryOperator>
+            <IfStmt file="fE" line="200" col="5" endline="208" endcol="5">
+              <ObjCMessageExpr file="fE" line="200" col="8" endcol="65" idObjCMethod="_FC" num_args="1" selector="isCompletedForIndex:">
+                <ObjCMessageExpr file="fE" line="200" col="9" endcol="30" idObjCMethod="_103" num_args="0" selector="shared" class="LLQuizHandler"/>
+                <ImplicitCastExpr file="fE" line="200" col="52" endcol="62" type="_1B">
+                  <ObjCPropertyRefExpr file="fE" line="200" col="52" endcol="62" idObjCProperty="_1F5" arrow="0" name="row">
+                    <DeclRefExpr file="fE" line="200" col="52" type="_1F1" ref="_1EF" name="indexPath"/>
+                  </ObjCPropertyRefExpr>
+                </ImplicitCastExpr>
+              </ObjCMessageExpr>
+              <CompoundStmt file="fE" line="201" col="5" endline="203" endcol="5" num_stmts="1">
+                <BinaryOperator file="fE" line="202" col="9" endcol="106" type="_30" kind="assign">
+                  <ObjCPropertyRefExpr file="fE" line="202" col="9" endcol="14" idObjCProperty="_1F6" arrow="0" name="accessoryView">
+                    <DeclRefExpr file="fE" line="202" col="9" type="_1ED" ref="_1F3" name="cell"/>
+                  </ObjCPropertyRefExpr>
+                  <ImplicitCastExpr file="fE" line="202" col="30" endcol="106" type="_30">
+                    <ObjCMessageExpr file="fE" line="202" col="30" endcol="106" num_args="1" selector="initWithImage:">
+                      <ObjCMessageExpr file="fE" line="202" col="31" endcol="51" num_args="0" selector="alloc" class="UIImageView"/>
+                      <ObjCMessageExpr file="fE" line="202" col="67" endcol="105" num_args="1" selector="imageNamed:" class="UIImage">
+                        <ObjCStringLiteral>
+                          <StringLiteral file="fE" line="202" col="88" type="_1D3" value="greencheck.png"/>
+                        </ObjCStringLiteral>
+                      </ObjCMessageExpr>
+                    </ObjCMessageExpr>
+                  </ImplicitCastExpr>
+                </BinaryOperator>
+              </CompoundStmt>
+              <CompoundStmt file="fE" line="205" col="5" endline="208" endcol="5" num_stmts="2">
+                <BinaryOperator file="fE" line="206" col="9" endcol="30" type="_30" kind="assign">
+                  <ObjCPropertyRefExpr file="fE" line="206" col="9" endcol="14" idObjCProperty="_1F7" arrow="0" name="accessoryType">
+                    <DeclRefExpr file="fE" line="206" col="9" type="_1ED" ref="_1F3" name="cell"/>
+                  </ObjCPropertyRefExpr>
+                  <DeclRefExpr file="fE" line="206" col="30" type="_30" ref="_8F" name="UITableViewCellAccessoryDisclosureIndicator"/>
+                </BinaryOperator>
+                <BinaryOperator file="fE" line="207" col="9" endfile="C:\\Program Files (x86)\\Intel\\HTML5AppPorterToolBETA\\apt_default_definitions.h" endline="16" endcol="32" type="_30" kind="assign">
+                  <ObjCPropertyRefExpr file="fE" line="207" col="9" endcol="14" idObjCProperty="_1F6" arrow="0" name="accessoryView">
+                    <DeclRefExpr file="fE" line="207" col="9" type="_1ED" ref="_1F3" name="cell"/>
+                  </ObjCPropertyRefExpr>
+                  <ImplicitCastExpr file="f2" line="16" col="25" endcol="32" type="_30">
+                    <CStyleCastExpr file="f2" line="16" col="25" endcol="32" type="_1B1" type_ref="_1B1">
+                      <IntegerLiteral file="f2" line="16" col="32" type="_17" value="0"/>
+                    </CStyleCastExpr>
+                  </ImplicitCastExpr>
+                </BinaryOperator>
+              </CompoundStmt>
+            </IfStmt>
+            <ReturnStmt file="fE" line="210" col="5" endcol="12">
+              <DeclRefExpr file="fE" line="210" col="12" type="_1ED" ref="_1F3" name="cell"/>
+            </ReturnStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_1F8" file="fE" line="213" col="1" name="tableView:heightForRowAtIndexPath:" context="_187" isClassMethod="0" isSynthesized="0" type="_78" num_args="2">
+        <ParmVar id="_1F9" file="fE" line="213" col="38" context="_1F8" name="aTableView" type="_1E6"/>
+        <ParmVar id="_1FA" file="fE" line="213" col="88" context="_1F8" name="indexPath" type="_1F1"/>
+        <Body>
+          <CompoundStmt file="fE" line="214" col="1" endline="216" endcol="1" num_stmts="1">
+            <ReturnStmt file="fE" line="215" col="5" endcol="12">
+              <ImplicitCastExpr file="fE" line="215" col="12" type="_78">
+                <IntegerLiteral file="fE" line="215" col="12" type="_17" value="44"/>
+              </ImplicitCastExpr>
+            </ReturnStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_1FB" file="fE" line="218" col="1" name="tableView:canEditRowAtIndexPath:" context="_187" isClassMethod="0" isSynthesized="0" type="_EB" num_args="2">
+        <ParmVar id="_1FC" file="fE" line="218" col="34" context="_1FB" name="tableView" type="_1E6"/>
+        <ParmVar id="_1FD" file="fE" line="218" col="81" context="_1FB" name="indexPath" type="_1F1"/>
+        <Body>
+          <CompoundStmt file="fE" line="219" col="1" endline="221" endcol="1" num_stmts="1">
+            <ReturnStmt file="fE" line="220" col="5" endfile="C:\\Program Files (x86)\\Intel\\HTML5AppPorterToolBETA\\apt_default_definitions.h" endline="13" endcol="31">
+              <CStyleCastExpr file="f2" line="13" col="25" endcol="31" type="_EB" type_ref="_EB">
+                <IntegerLiteral file="f2" line="13" col="31" type="_17" value="0"/>
+              </CStyleCastExpr>
+            </ReturnStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_1FE" file="fE" line="223" col="1" name="tableView:willSelectRowAtIndexPath:" context="_187" isClassMethod="0" isSynthesized="0" type="_1F1" num_args="2">
+        <ParmVar id="_1FF" file="fE" line="223" col="43" context="_1FE" name="tv" type="_1E6"/>
+        <ParmVar id="_200" file="fE" line="223" col="86" context="_1FE" name="path" type="_1F1"/>
+        <Body>
+          <CompoundStmt file="fE" line="224" col="1" endline="226" endcol="1" num_stmts="1">
+            <ReturnStmt file="fE" line="225" col="5" endcol="12">
+              <DeclRefExpr file="fE" line="225" col="12" type="_1F1" ref="_200" name="path"/>
+            </ReturnStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_201" file="fE" line="228" col="1" name="prepareForSegue:sender:" context="_187" isClassMethod="0" isSynthesized="0" type="_33" num_args="2">
+        <ParmVar id="_202" file="fE" line="228" col="46" context="_201" name="segue" type="_204"/>
+        <ParmVar id="_205" file="fE" line="228" col="63" context="_201" name="sender" type="_CB"/>
+        <Body>
+          <CompoundStmt file="fE" line="229" col="1" endline="248" endcol="1" num_stmts="1">
+            <IfStmt file="fE" line="230" col="5" endline="247" endcol="5">
+              <ObjCMessageExpr file="fE" line="230" col="9" endcol="60" num_args="1" selector="isEqualToString:">
+                <ObjCMessageExpr file="fE" line="230" col="10" endcol="27" num_args="0" selector="identifier">
+                  <DeclRefExpr file="fE" line="230" col="11" type="_204" ref="_202" name="segue"/>
+                </ObjCMessageExpr>
+                <ObjCStringLiteral>
+                  <StringLiteral file="fE" line="230" col="46" type="_207" value="quizQuestion"/>
+                </ObjCStringLiteral>
+              </ObjCMessageExpr>
+              <CompoundStmt file="fE" line="231" col="5" endline="247" endcol="5" num_stmts="3">
+                <DeclStmt file="fE" line="233" col="9" endcol="70">
+                  <Var id="_208" file="fE" line="233" col="22" context="_201" name="index" type="_1F1">
+                    <ImplicitCastExpr file="fE" line="233" col="30" endcol="69" type="_1F1">
+                      <ObjCMessageExpr file="fE" line="233" col="30" endcol="69" num_args="0" selector="indexPathForSelectedRow">
+                        <ObjCPropertyRefExpr file="fE" line="233" col="31" endcol="36" idObjCProperty="_194" arrow="0" name="tableView">
+                          <DeclRefExpr file="fE" line="233" col="31" type="_190" ref="_209" name="self"/>
+                        </ObjCPropertyRefExpr>
+                      </ObjCMessageExpr>
+                    </ImplicitCastExpr>
+                  </Var>
+                </DeclStmt>
+                <ObjCMessageExpr file="fE" line="235" col="9" endcol="64" idObjCMethod="_FA" num_args="1" selector="setCurrentQuizByIndex:">
+                  <ObjCMessageExpr file="fE" line="235" col="10" endcol="31" idObjCMethod="_103" num_args="0" selector="shared" class="LLQuizHandler"/>
+                  <ImplicitCastExpr file="fE" line="235" col="55" endcol="61" type="_1B">
+                    <ObjCPropertyRefExpr file="fE" line="235" col="55" endcol="61" idObjCProperty="_1F5" arrow="0" name="row">
+                      <DeclRefExpr file="fE" line="235" col="55" type="_1F1" ref="_208" name="index"/>
+                    </ObjCPropertyRefExpr>
+                  </ImplicitCastExpr>
+                </ObjCMessageExpr>
+                <IfStmt file="fE" line="237" col="9" endline="246" endcol="9">
+                  <BinaryOperator file="fE" line="237" col="12" endcol="66" type="_17" kind="gt">
+                    <ObjCMessageExpr file="fE" line="237" col="12" endcol="62" idObjCMethod="_115" num_args="0" selector="numQuestions">
+                      <ObjCMessageExpr file="fE" line="237" col="13" endcol="48" idObjCMethod="_100" num_args="0" selector="currentQuiz">
+                        <ObjCMessageExpr file="fE" line="237" col="14" endcol="35" idObjCMethod="_103" num_args="0" selector="shared" class="LLQuizHandler"/>
+                      </ObjCMessageExpr>
+                    </ObjCMessageExpr>
+                    <ImplicitCastExpr file="fE" line="237" col="66" type="_1B">
+                      <IntegerLiteral file="fE" line="237" col="66" type="_17" value="0"/>
+                    </ImplicitCastExpr>
+                  </BinaryOperator>
+                  <CompoundStmt file="fE" line="238" col="9" endline="242" endcol="9" num_stmts="2">
+                    <DeclStmt file="fE" line="240" col="13" endcol="77">
+                      <Var id="_20A" file="fE" line="240" col="39" context="_201" name="vc" type="_20C">
+                        <ImplicitCastExpr file="fE" line="240" col="44" endcol="76" type="_20C">
+                          <ObjCMessageExpr file="fE" line="240" col="44" endcol="76" num_args="0" selector="destinationViewController">
+                            <DeclRefExpr file="fE" line="240" col="45" type="_204" ref="_202" name="segue"/>
+                          </ObjCMessageExpr>
+                        </ImplicitCastExpr>
+                      </Var>
+                    </DeclStmt>
+                    <ObjCMessageExpr file="fE" line="241" col="13" endcol="77" idObjCMethod="_AB" num_args="1" selector="setQuestion:">
+                      <DeclRefExpr file="fE" line="241" col="14" type="_20C" ref="_20A" name="vc"/>
+                      <ObjCMessageExpr file="fE" line="241" col="29" endcol="76" idObjCMethod="_10D" num_args="0" selector="startQuiz">
+                        <ObjCMessageExpr file="fE" line="241" col="30" endcol="65" idObjCMethod="_100" num_args="0" selector="currentQuiz">
+                          <ObjCMessageExpr file="fE" line="241" col="31" endcol="52" idObjCMethod="_103" num_args="0" selector="shared" class="LLQuizHandler"/>
+                        </ObjCMessageExpr>
+                      </ObjCMessageExpr>
+                    </ObjCMessageExpr>
+                  </CompoundStmt>
+                  <CompoundStmt file="fE" line="244" col="9" endline="246" endcol="9" num_stmts="1">
+                    <CallExpr file="fE" line="245" col="13" endcol="96" type="_CB" num_args="1">
+                      <ImplicitCastExpr file="fE" line="245" col="13" type="_189">
+                        <DeclRefExpr file="fE" line="245" col="13" type="_18B" ref="_18C" name="NSLog"/>
+                      </ImplicitCastExpr>
+                      <ObjCStringLiteral>
+                        <StringLiteral file="fE" line="245" col="20" type="_20E" value="LLQuizViewControler.perpareForSegue: Tried to go to quiz with no questions"/>
+                      </ObjCStringLiteral>
+                    </CallExpr>
+                  </CompoundStmt>
+                </IfStmt>
+              </CompoundStmt>
+              <NULL/>
+            </IfStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_20F" file="fE" line="250" col="1" name="shouldAutorotateToInterfaceOrientation:" context="_187" isClassMethod="0" isSynthesized="0" type="_EB" num_args="1">
+        <ParmVar id="_210" file="fE" line="250" col="72" context="_20F" name="interfaceOrientation" type="_94"/>
+        <Body>
+          <CompoundStmt file="fE" line="251" col="1" endline="257" endcol="1" num_stmts="1">
+            <IfStmt file="fE" line="252" col="5" endline="256" endcol="5">
+              <BinaryOperator file="fE" line="252" col="9" endcol="58" type="_17" kind="eq">
+                <ObjCMessageExpr file="fE" line="252" col="9" endcol="53" num_args="0" selector="userInterfaceIdiom">
+                  <ObjCMessageExpr file="fE" line="252" col="10" endcol="33" num_args="0" selector="currentDevice" class="UIDevice"/>
+                </ObjCMessageExpr>
+                <ImplicitCastExpr file="fE" line="252" col="58" type="_CB">
+                  <DeclRefExpr file="fE" line="252" col="58" type="_30" ref="_95" name="UIUserInterfaceIdiomPhone"/>
+                </ImplicitCastExpr>
+              </BinaryOperator>
+              <CompoundStmt file="fE" line="252" col="85" endline="254" endcol="5" num_stmts="1">
+                <ReturnStmt file="fE" line="253" col="9" endcol="81">
+                  <ImplicitCastExpr file="fE" line="253" col="16" endcol="81" type="_EB">
+                    <ParenExpr file="fE" line="253" col="16" endcol="81" type="_17">
+                      <BinaryOperator file="fE" line="253" col="17" endcol="41" type="_17" kind="ne">
+                        <DeclRefExpr file="fE" line="253" col="17" type="_94" ref="_210" name="interfaceOrientation"/>
+                        <DeclRefExpr file="fE" line="253" col="41" type="_30" ref="_96" name="UIInterfaceOrientationPortraitUpsideDown"/>
+                      </BinaryOperator>
+                    </ParenExpr>
+                  </ImplicitCastExpr>
+                </ReturnStmt>
+              </CompoundStmt>
+              <CompoundStmt file="fE" line="254" col="12" endline="256" endcol="5" num_stmts="1">
+                <ReturnStmt file="fE" line="255" col="9" endfile="C:\\Program Files (x86)\\Intel\\HTML5AppPorterToolBETA\\apt_default_definitions.h" endline="12" endcol="31">
+                  <CStyleCastExpr file="f2" line="12" col="25" endcol="31" type="_EB" type_ref="_EB">
+                    <IntegerLiteral file="f2" line="12" col="31" type="_17" value="1"/>
+                  </CStyleCastExpr>
+                </ReturnStmt>
+              </CompoundStmt>
+            </IfStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_211" file="fE" line="259" col="1" name="becomeActive:" context="_187" isClassMethod="0" isSynthesized="0" type="_33" num_args="1">
+        <ParmVar id="_212" file="fE" line="259" col="40" context="_211" name="notification" type="_214"/>
+        <Body>
+          <CompoundStmt file="fE" line="260" col="1" endline="262" endcol="1" num_stmts="1">
+            <ObjCMessageExpr file="fE" line="261" col="5" endcol="21" idObjCMethod="_186" num_args="0" selector="updateView">
+              <DeclRefExpr file="fE" line="261" col="6" type="_190" ref="_215" name="self"/>
+            </ObjCMessageExpr>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_216" file="fE" line="264" col="1" name="initWithCoder:" context="_187" isClassMethod="0" isSynthesized="0" type="_CB" num_args="1">
+        <ParmVar id="_217" file="fE" line="264" col="34" context="_216" name="coder" type="_219"/>
+        <Body>
+          <CompoundStmt file="fE" line="265" col="1" endline="275" endcol="1" num_stmts="2">
+            <IfStmt file="fE" line="266" col="5" endline="272" endcol="5">
+              <BinaryOperator file="fE" line="266" col="9" endcol="42" type="_190" kind="assign">
+                <DeclRefExpr file="fE" line="266" col="9" type="_190" ref="_21A" name="self"/>
+                <ImplicitCastExpr file="fE" line="266" col="16" endcol="42" type="_190">
+                  <ObjCMessageExpr file="fE" line="266" col="16" endcol="42" idObjCMethod="_216" num_args="1" selector="initWithCoder:">
+                    <DeclRefExpr file="fE" line="266" col="37" type="_219" ref="_217" name="coder"/>
+                  </ObjCMessageExpr>
+                </ImplicitCastExpr>
+              </BinaryOperator>
+              <CompoundStmt file="fE" line="267" col="5" endline="272" endcol="5" num_stmts="1">
+                <ObjCMessageExpr file="fE" line="268" col="9" endline="271" endcol="62" num_args="4" selector="addObserver:selector:name:object:">
+                  <ObjCMessageExpr file="fE" line="268" col="10" endcol="45" num_args="0" selector="defaultCenter" class="NSNotificationCenter"/>
+                  <DeclRefExpr file="fE" line="268" col="59" type="_190" ref="_21A" name="self"/>
+                  <ObjCSelectorExpr selector="becomeActive:"/>
+                  <DeclRefExpr file="fE" line="270" col="59" type="_30" ref="_9A" name="UIApplicationDidBecomeActiveNotification"/>
+                  <CStyleCastExpr file="f2" line="16" col="25" endcol="32" type="_1B1" type_ref="_1B1">
+                    <IntegerLiteral file="f2" line="16" col="32" type="_17" value="0"/>
+                  </CStyleCastExpr>
+                </ObjCMessageExpr>
+              </CompoundStmt>
+              <NULL/>
+            </IfStmt>
+            <ReturnStmt file="fE" line="274" col="5" endcol="12">
+              <ImplicitCastExpr file="fE" line="274" col="12" type="_CB">
+                <DeclRefExpr file="fE" line="274" col="12" type="_190" ref="_21A" name="self"/>
+              </ImplicitCastExpr>
+            </ReturnStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_21B" file="fE" line="277" col="1" name="dealloc" context="_187" isClassMethod="0" isSynthesized="0" type="_33" num_args="0">
+        <Body>
+          <CompoundStmt file="fE" line="277" col="17" endline="279" endcol="1" num_stmts="1">
+            <ObjCMessageExpr file="fE" line="278" col="5" endcol="62" num_args="1" selector="removeObserver:">
+              <ObjCMessageExpr file="fE" line="278" col="6" endcol="41" num_args="0" selector="defaultCenter" class="NSNotificationCenter"/>
+              <DeclRefExpr file="fE" line="278" col="58" type="_190" ref="_21C" name="self"/>
+            </ObjCMessageExpr>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+    </ObjCImplementation_Decl>
+    <Function id="_18C" file="fE" line="33" col="5" context="_2" name="NSLog" type="_CB" function_type="_18B" num_args="0" hasPrototype="0" isExternC="1" isGlobal="1"/>
+    <Function id="_19E" file="fE" line="63" col="44" context="_2" name="CGSizeMake" type="_CB" function_type="_18B" num_args="0" hasPrototype="0" isExternC="1" isGlobal="1"/>
+  </TranslationUnit>
+  <ReferenceSection>
+    <Types>
+      <PointerType type="_11" id="_F"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="LLQuestion" id="_AA"/>
+      <Typedef type="_14" name="BOOL" context="_2" id="_EB"/>
+      <ArrayType type="_11" size="15" id="_1D3"/>
+      <PointerType type="_33" id="_1B1"/>
+      <Typedef type="_30" name="CGFloat" context="_2" id="_78"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="NSMutableSet" id="_AF"/>
+      <Typedef type="_30" name="UIInterfaceOrientation" context="_2" id="_94"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="MFMailComposeViewController" id="_1CB"/>
+      <Typedef type="_30" name="MFMailComposeResult" context="_2" id="_87"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="NSDate" id="_B7"/>
+      <Typedef type="_9" name="id" context="_2" id="_CB"/>
+      <ArrayType type="_11" size="24" id="_1C7"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="NSString" id="_BA"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="NSCoder" id="_219"/>
+      <Typedef type="_30" name="int64_t" context="_2" id="_72"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="NSDictionary" id="_C0"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="NSNotification" id="_214"/>
+      <Typedef type="_1B" name="NSUInteger" context="_2" id="_1E"/>
+      <ArrayType type="_11" size="22" id="_1CF"/>
+      <Typedef type="_21" name="NSComparisonResult" context="_2" id="_28"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="1" isQualifiedClassType="0" num_protocols="1" protocol_1="_____super_base" id="_30"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="UILocalNotification" id="_C4"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="NSData" id="_1D7"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="1" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" id="_C"/>
+      <ObjCObjectPointerType isIdType="1" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" id="_9"/>
+      <PointerType type="_18B" id="_189"/>
+      <ArrayType type="_11" size="16" id="_18E"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="NSError" id="_1E1"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="UIAlertView" id="_1AF"/>
+      <BlockPointerType type="_26" id="_24"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="UITableView" id="_1E6"/>
+      <ArrayType type="_11" size="10" id="_1DB"/>
+      <PointerType type="_6" id="_4"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="UIBarButtonItem" id="_A2"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="UITextField" id="_1BD"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="NSCache" id="_A5"/>
+      <Typedef type="_17" name="NSInteger" context="_2" id="_21"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="LLDbQuiz" id="_148"/>
+      <FundamentalType kind="void" id="_33"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="LLQuizAvailable" id="_155"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="UITableViewCell" id="_1ED"/>
+      <ArrayType type="_11" size="6" id="_1A4"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="NSMutableArray" id="_158"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="NSIndexPath" id="_1F1"/>
+      <ArrayType type="_11" size="7" id="_1B4"/>
+      <ArrayType type="_11" size="3" id="_1B6"/>
+      <FundamentalType kind="int" id="_17"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="LLCurrentUser" id="_163"/>
+      <ArrayType type="_11" size="9" id="_193"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="UIStoryboardSegue" id="_204"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="UIFont" id="_17F"/>
+      <ArrayType type="_11" size="13" id="_207"/>
+      <FundamentalType kind="char" id="_11"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="LLQuizViewController" id="_190"/>
+      <FundamentalType kind="signed char" id="_14"/>
+      <FunctionNoProtoType id="_18B"/>
+      <ArrayType type="_11" size="38" id="_196"/>
+      <ArrayType type="_11" size="75" id="_20E"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="NSArray" id="_DE"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="LLQuestionAnswer" id="_DB"/>
+      <FunctionType result_type="_28" id="_26"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="_____super_base" id="_61"/>
+      <ArrayType type="_11" size="4" id="_1C3"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="LLQuiz" id="_102"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="UILabel" id="_9E"/>
+      <FundamentalType kind="objsel" id="_6"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="LLQuizState" id="_11E"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="sqlite3" id="_12F"/>
+      <FundamentalType kind="unsigned int" id="_1B"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="LLQuestionViewController" id="_20C"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="NSMutableDictionary" id="_13D"/>
+      <FundamentalType kind="double" id="_1A0"/>
+    </Types>
+    <Contexts>
+      <ObjCProtocol id="_2D" name="_____super_base" context="_2"/>
+      <ObjCInterface id="_104" name="LLQuiz" context="_2"/>
+      <ObjCMethod id="_5A" name="textLabel" context="_2D"/>
+      <ObjCMethod id="_5B" name="row" context="_2D"/>
+      <ObjCInterface id="_B2" name="LLLocalNotificationHandler" context="_2"/>
+      <ObjCInterface id="_CC" name="LLQuestion" context="_2"/>
+      <ObjCMethod id="_53" name="tableView" context="_2D"/>
+      <ObjCInterface id="_9F" name="LLQuestionViewController" context="_2"/>
+      <ObjCMethod id="_5D" name="accessoryType" context="_2D"/>
+      <ObjCInterface id="_12A" name="LLSqlHandlerLib" context="_2"/>
+      <ObjCInterface id="_11F" name="LLCommunicationHandler" context="_2"/>
+      <ObjCMethod id="_5C" name="accessoryView" context="_2D"/>
+      <ObjCProtocol id="_62" name="MFMailComposeViewControllerDelegate" context="_2"/>
+      <ObjCInterface id="_63" name="UITableViewController" context="_2"/>
+      <TranslationUnit id="_2"/>
+      <ObjCInterface id="_F5" name="LLQuizHandler" context="_2"/>
+      <ObjCInterface id="_5E" name="_____super_base" context="_2"/>
+      <ObjCInterface id="_97" name="NSNotification" context="_2"/>
+      <ObjCInterface id="_90" name="UIStoryboardSegue" context="_2"/>
+      <ObjCInterface id="_8D" name="UIImageView" context="_2"/>
+      <ObjCInterface id="_8E" name="UIImage" context="_2"/>
+      <ObjCInterface id="_8B" name="NSIndexPath" context="_2"/>
+      <ObjCMethod id="_21B" name="dealloc" context="_187"/>
+      <ObjCInterface id="_9B" name="LLQuizViewController" context="_2"/>
+      <ObjCInterface id="_99" name="NSNotificationCenter" context="_2"/>
+      <ObjCInterface id="_98" name="NSCoder" context="_2"/>
+      <ObjCMethod id="_174" name="shared" context="_13F"/>
+      <ObjCMethod id="_201" name="prepareForSegue:sender:" context="_187"/>
+      <ObjCMethod id="_3B" name="navigationItem" context="_2D"/>
+      <ObjCMethod id="_172" name="loadQuestionsForQuizId:" context="_13F"/>
+      <ObjCMethod id="_39" name="setContentSizeForViewInPopover:" context="_2D"/>
+      <ObjCInterface id="_68" name="NSObject" context="_2"/>
+      <ObjCMethod id="_1FE" name="tableView:willSelectRowAtIndexPath:" context="_187"/>
+      <ObjCMethod id="_3F" name="setLeftBarButtonItem:" context="_2D"/>
+      <ObjCMethod id="_211" name="becomeActive:" context="_187"/>
+      <ObjCMethod id="_216" name="initWithCoder:" context="_187"/>
+      <ObjCMethod id="_3E" name="leftBarButtonItem" context="_2D"/>
+      <ObjCInterface id="_73" name="NSMutableDictionary" context="_2"/>
+      <ObjCMethod id="_16C" name="saveUserAnswers:correct:quizId:questionId:stateGuid:" context="_13F"/>
+      <ObjCMethod id="_168" name="saveUserAnswerSums:" context="_13F"/>
+      <ObjCMethod id="_20F" name="shouldAutorotateToInterfaceOrientation:" context="_187"/>
+      <ObjCMethod id="_16A" name="saveUserAnswers:" context="_13F"/>
+      <ObjCMethod id="_3C" name="setNavigationItem:" context="_2D"/>
+      <ObjCMethod id="_1E7" name="tableView:numberOfRowsInSection:" context="_187"/>
+      <ObjCInterface id="_6C" name="UILocalNotification" context="_2"/>
+      <ObjCMethod id="_31" name="setTableView:" context="_2D"/>
+      <ObjCInterface id="_6B" name="NSDictionary" context="_2"/>
+      <ObjCMethod id="_2E" name="tableView" context="_2D"/>
+      <ObjCMethod id="_1E3" name="numberOfSectionsInTableView:" context="_187"/>
+      <ObjCMethod id="_38" name="contentSizeForViewInPopover" context="_2D"/>
+      <ObjCMethod id="_1FB" name="tableView:canEditRowAtIndexPath:" context="_187"/>
+      <ObjCMethod id="_36" name="setClearsSelectionOnViewWillAppear:" context="_2D"/>
+      <ObjCInterface id="_6D" name="NSArray" context="_2"/>
+      <ObjCMethod id="_176" name="buildNumber" context="_175"/>
+      <ObjCMethod id="_35" name="clearsSelectionOnViewWillAppear" context="_2D"/>
+      <ObjCMethod id="_177" name="getUUID" context="_175"/>
+      <ObjCMethod id="_1F8" name="tableView:heightForRowAtIndexPath:" context="_187"/>
+      <ObjCInterface id="_6E" name="sqlite3" context="_2"/>
+      <ObjCInterface id="_65" name="UIBarButtonItem" context="_2"/>
+      <ObjCMethod id="_15B" name="saveQuizState:" context="_13F"/>
+      <ObjCMethod id="_1AB" name="loginWithTitle:" context="_187"/>
+      <ObjCMethod id="_1EB" name="tableView:cellForRowAtIndexPath:" context="_187"/>
+      <ObjCMethod id="_15D" name="getLatestQuizStateForQuizId:userGuid:" context="_13F"/>
+      <ObjCInterface id="_13F" name="LLSqlHandler" context="_2"/>
+      <ObjCInterface id="_64" name="UILabel" context="_2"/>
+      <ObjCMethod id="_15A" name="getUnsyncedAvailableQuizzes" context="_13F"/>
+      <ObjCMethod id="_1A9" name="login" context="_187"/>
+      <ObjCInterface id="_175" name="LLUtil" context="_2"/>
+      <ObjCMethod id="_55" name="contentSizeForViewInPopover" context="_2D"/>
+      <ObjCMethod id="_156" name="getAvailableQuizzesForUserGuid:" context="_13F"/>
+      <ObjCMethod id="_1DC" name="mailComposeController:didFinishWithResult:error:" context="_187"/>
+      <ObjCMethod id="_1B7" name="alertView:clickedButtonAtIndex:" context="_187"/>
+      <ObjCMethod id="_54" name="clearsSelectionOnViewWillAppear" context="_2D"/>
+      <ObjCMethod id="_152" name="saveQuizAvailable:" context="_13F"/>
+      <ObjCCategory id="_184" name="" context="_2"/>
+      <ObjCMethod id="_1C8" name="mailDatabase" context="_187"/>
+      <ObjCMethod id="_166" name="getUnsyncedQuestionUserAnswerWithSum:" context="_13F"/>
+      <ObjCMethod id="_19A" name="awakeFromNib" context="_187"/>
+      <ObjCMethod id="_57" name="leftBarButtonItem" context="_2D"/>
+      <ObjCInterface id="_79" name="UIFont" context="_2"/>
+      <ObjCMethod id="_56" name="navigationItem" context="_2D"/>
+      <ObjCMethod id="_164" name="saveCurrentUser:" context="_13F"/>
+      <ObjCMethod id="_197" name="viewWillAppear:" context="_187"/>
+      <ObjCInterface id="_74" name="NSMutableArray" context="_2"/>
+      <ObjCMethod id="_161" name="getCurrentUser" context="_13F"/>
+      <ObjCMethod id="_1A8" name="didReceiveMemoryWarning" context="_187"/>
+      <ObjCMethod id="_59" name="mailComposeDelegate" context="_2D"/>
+      <Function id="_19E" name="CGSizeMake" type="_18B" context="_2"/>
+      <ObjCMethod id="_58" name="text" context="_2D"/>
+      <ObjCMethod id="_1A1" name="viewDidLoad" context="_187"/>
+      <ObjCMethod id="_160" name="getUnsyncedQuizState" context="_13F"/>
+      <ObjCMethod id="_FA" name="setCurrentQuizByIndex:" context="_F5"/>
+      <ObjCMethod id="_179" name="spyOnLogWithApplicationName:" context="_175"/>
+      <ObjCMethod id="_AB" name="setQuestion:" context="_9F"/>
+      <ObjCMethod id="_AD" name="mediaPlayers" context="_9F"/>
+      <ObjCMethod id="_FC" name="isCompletedForIndex:" context="_F5"/>
+      <ObjCMethod id="_142" name="getStartdate" context="_13F"/>
+      <ObjCMethod id="_145" name="saveQuiz:" context="_13F"/>
+      <ObjCMethod id="_143" name="saveQuizs:" context="_13F"/>
+      <ObjCMethod id="_17B" name="heightForRowWithText:font:" context="_175"/>
+      <ObjCMethod id="_186" name="updateView" context="_187"/>
+      <ObjCMethod id="_13E" name="close" context="_12A"/>
+      <ObjCMethod id="_FE" name="currentQuizId" context="_F5"/>
+      <ObjCMethod id="_FF" name="updateQuizzes" context="_F5"/>
+      <ObjCMethod id="_180" name="heightForRowWithText:font:groupedCells:" context="_175"/>
+      <ObjCImplementation id="_187" name="LLQuizViewController" context="_2"/>
+      <Function id="_18C" name="NSLog" type="_18B" context="_2"/>
+      <ObjCMethod id="_140" name="saveStartdate:" context="_13F"/>
+      <ObjCMethod id="_103" name="shared" context="_F5"/>
+      <ObjCMethod id="_F0" name="answers" context="_CC"/>
+      <ObjCMethod id="_14D" name="saveQuestions:" context="_13F"/>
+      <ObjCMethod id="_A8" name="question" context="_9F"/>
+      <ObjCMethod id="_150" name="getNextQuizId:" context="_13F"/>
+      <ObjCMethod id="_F1" name="explanation" context="_CC"/>
+      <ObjCMethod id="_14F" name="getMaxQuestionId" context="_13F"/>
+      <ObjCMethod id="_4E" name="setAccessoryView:" context="_2D"/>
+      <ObjCMethod id="_F2" name="index" context="_CC"/>
+      <ObjCMethod id="_F7" name="numQuizzes" context="_F5"/>
+      <ObjCMethod id="_50" name="accessoryType" context="_2D"/>
+      <ObjCMethod id="_149" name="saveQuestionOptions:" context="_13F"/>
+      <ObjCMethod id="_178" name="getCurrentTimeInMilliseconds" context="_175"/>
+      <ObjCMethod id="_14B" name="saveQuestionAnswers:" context="_13F"/>
+      <ObjCMethod id="_51" name="setAccessoryType:" context="_2D"/>
+      <ObjCMethod id="_F8" name="quizNameForIndex:" context="_F5"/>
+      <ObjCMethod id="_4B" name="setRow:" context="_2D"/>
+      <ObjCMethod id="_E8" name="questionId" context="_CC"/>
+      <ObjCMethod id="_128" name="asyncData" context="_11F"/>
+      <ObjCMethod id="_130" name="getDatabasePath" context="_12A"/>
+      <ObjCMethod id="_E9" name="canEdit" context="_CC"/>
+      <ObjCMethod id="_131" name="saveBuildNumber:" context="_12A"/>
+      <ObjCMethod id="_4D" name="accessoryView" context="_2D"/>
+      <ObjCMethod id="_EC" name="setCanEdit:" context="_CC"/>
+      <ObjCMethod id="_47" name="textLabel" context="_2D"/>
+      <ObjCInterface id="_66" name="NSCache" context="_2"/>
+      <ObjCInterface id="_69" name="NSDate" context="_2"/>
+      <ObjCMethod id="_48" name="setTextLabel:" context="_2D"/>
+      <ObjCMethod id="_EE" name="text" context="_CC"/>
+      <ObjCMethod id="_126" name="pushSync" context="_11F"/>
+      <ObjCMethod id="_4A" name="row" context="_2D"/>
+      <ObjCInterface id="_6A" name="NSString" context="_2"/>
+      <ObjCInterface id="_67" name="NSMutableSet" context="_2"/>
+      <ObjCMethod id="_127" name="syncData" context="_11F"/>
+      <ObjCMethod id="_EF" name="options" context="_CC"/>
+      <ObjCMethod id="_137" name="doExecWithCommand:" context="_12A"/>
+      <ObjCMethod id="_44" name="mailComposeDelegate" context="_2D"/>
+      <ObjCMethod id="_136" name="getLastPull" context="_12A"/>
+      <ObjCMethod id="_D9" name="getAnswer:quizId:" context="_CC"/>
+      <ObjCMethod id="_45" name="setMailComposeDelegate:" context="_2D"/>
+      <ObjCMethod id="_139" name="checkAndCreateDatabaseWithName:updateResources:" context="_12A"/>
+      <ObjCMethod id="_F3" name="getOptionForIndex:" context="_CC"/>
+      <ObjCMethod id="_133" name="getBuildNumber" context="_12A"/>
+      <ObjCMethod id="_E0" name="initWithId:text:options:answers:explanation:index:" context="_CC"/>
+      <ObjCMethod id="_41" name="text" context="_2D"/>
+      <ObjCMethod id="_E7" name="description" context="_CC"/>
+      <ObjCMethod id="_42" name="setText:" context="_2D"/>
+      <ObjCMethod id="_134" name="saveLastPull:" context="_12A"/>
+      <ObjCInterface id="_7F" name="UITextField" context="_2"/>
+      <ObjCInterface id="_7D" name="UIAlertView" context="_2"/>
+      <ObjCInterface id="_81" name="MFMailComposeViewController" context="_2"/>
+      <ObjCMethod id="_11B" name="questions" context="_104"/>
+      <ObjCMethod id="_11C" name="state" context="_104"/>
+      <ObjCMethod id="_120" name="isLoggedIn" context="_11F"/>
+      <ObjCMethod id="_129" name="shared" context="_11F"/>
+      <ObjCInterface id="_7A" name="UIDevice" context="_2"/>
+      <ObjCMethod id="_114" name="setCompleted" context="_104"/>
+      <ObjCInterface id="_89" name="UITableView" context="_2"/>
+      <ObjCMethod id="_122" name="currentUserGuid" context="_11F"/>
+      <ObjCMethod id="_121" name="currentUsername" context="_11F"/>
+      <ObjCInterface id="_8A" name="UITableViewCell" context="_2"/>
+      <ObjCMethod id="_115" name="numQuestions" context="_104"/>
+      <ObjCMethod id="_123" name="loginWithUsername:password:" context="_11F"/>
+      <ObjCInterface id="_82" name="NSData" context="_2"/>
+      <ObjCMethod id="_116" name="initWithId:userGuid:" context="_104"/>
+      <ObjCMethod id="_11A" name="quizId" context="_104"/>
+      <ObjCInterface id="_88" name="NSError" context="_2"/>
+      <ObjCMethod id="_119" name="description" context="_104"/>
+      <ObjCMethod id="_D6" name="getOptionForRowIndex:" context="_CC"/>
+      <ObjCMethod id="_10E" name="nextQuestionForIndex:" context="_104"/>
+      <ObjCMethod id="_D8" name="getQuestionRows" context="_CC"/>
+      <ObjCMethod id="_110" name="currentQuestionIndex" context="_104"/>
+      <ObjCMethod id="_111" name="incScore" context="_104"/>
+      <ObjCMethod id="_C6" name="badgeCount" context="_B2"/>
+      <ObjCMethod id="_D4" name="getTextForRowIndex:" context="_CC"/>
+      <ObjCMethod id="_113" name="saveState" context="_104"/>
+      <ObjCMethod id="_C7" name="setBadgeCount:" context="_B2"/>
+      <ObjCMethod id="_112" name="score" context="_104"/>
+      <ObjCMethod id="_100" name="currentQuiz" context="_F5"/>
+      <ObjCMethod id="_C1" name="handleReceivedNotification:" context="_B2"/>
+      <ObjCMethod id="_108" name="isLastQuestionForIndex:" context="_104"/>
+      <ObjCMethod id="_C5" name="cancelAllNotifications" context="_B2"/>
+      <ObjCMethod id="_10C" name="isCompleted" context="_104"/>
+      <ObjCMethod id="_B0" name="setMediaPlayers:" context="_9F"/>
+      <ObjCMethod id="_10A" name="hasNextQuestionForIndex:" context="_104"/>
+      <ObjCMethod id="_B4" name="scheduleNotificationOn:text:action:sound:launchImage:andInfo:" context="_B2"/>
+      <ObjCMethod id="_10D" name="startQuiz" context="_104"/>
+      <ObjCMethod id="_C9" name="shared" context="_B2"/>
+    </Contexts>
+    <Files>
+      <File id="f1" name="&lt;built-in&gt;"/>
+      <File id="fE" name="C:/Users/lars/Dropbox/Obstrep/iphoneapp/Obstquiz/Obstquiz/LLQuizViewController.m"/>
+      <File id="f6" name="C:\Users\lars\Dropbox\Obstrep\iphoneapp\Obstlib\Obstlib/LLLocalNotificationHandler.h"/>
+      <File id="fD" name="C:\Users\lars\Dropbox\Obstrep\iphoneapp\Obstlib\Obstlib/LLUtil.h"/>
+      <File id="fB" name="C:\Users\lars\Dropbox\Obstrep\iphoneapp\Obstlib\Obstlib\Sql/LLSqlHandlerLib.h"/>
+      <File id="fA" name="C:\Users\lars\Dropbox\Obstrep\iphoneapp\Obstquiz\Obstquiz/LLCommunicationHandler.h"/>
+      <File id="f7" name="C:\Users\lars\Dropbox\Obstrep\iphoneapp\Obstquiz\Obstquiz/LLQuestion.h"/>
+      <File id="f5" name="C:\Users\lars\Dropbox\Obstrep\iphoneapp\Obstquiz\Obstquiz/LLQuestionViewController.h"/>
+      <File id="f9" name="C:\Users\lars\Dropbox\Obstrep\iphoneapp\Obstquiz\Obstquiz/LLQuiz.h"/>
+      <File id="f8" name="C:\Users\lars\Dropbox\Obstrep\iphoneapp\Obstquiz\Obstquiz/LLQuizHandler.h"/>
+      <File id="f4" name="C:\Users\lars\Dropbox\Obstrep\iphoneapp\Obstquiz\Obstquiz/LLQuizViewController.h"/>
+      <File id="fC" name="C:\Users\lars\Dropbox\Obstrep\iphoneapp\Obstquiz\Obstquiz/LLSqlHandler.h"/>
+      <File id="f2" name="C:\\Program Files (x86)\\Intel\\HTML5AppPorterToolBETA\\apt_default_definitions.h"/>
+      <File id="f3" name="C:\\Users\\lars\\AppData\\Local\\Temp\\magic.header.h"/>
+    </Files>
+  </ReferenceSection>
+</CLANG_XML>

@@ -1,0 +1,1003 @@
+<?xml version="1.0"?>
+<CLANG_XML>
+  <TranslationUnit>
+    <Typedef id="_1" context="_2" name="SEL" type="_4"/>
+    <Typedef id="_7" context="_2" name="id" type="_9"/>
+    <Typedef id="_A" context="_2" name="Class" type="_C"/>
+    <Typedef id="_D" file="f1" line="105" col="15" context="_2" name="__builtin_va_list" type="_F"/>
+    <Typedef id="_12" file="f2" line="10" col="22" context="_2" name="BOOL" type="_14"/>
+    <Typedef id="_15" file="f2" line="11" col="16" context="_2" name="bool" type="_17"/>
+    <Typedef id="_18" file="f2" line="41" col="13" context="_2" name="NSInteger" type="_17"/>
+    <Typedef id="_19" file="f2" line="47" col="22" context="_2" name="NSUInteger" type="_1B"/>
+    <Typedef id="_1C" file="f2" line="50" col="20" context="_2" name="NSEnumerationOptions" type="_1E"/>
+    <Typedef id="_1F" file="f2" line="52" col="19" context="_2" name="NSComparisonResult" type="_21"/>
+    <Typedef id="_22" file="f2" line="54" col="30" context="_2" name="NSComparator" type="_24"/>
+    <Typedef id="_29" file="f2" line="56" col="20" context="_2" name="NSSearchPathDirectory" type="_1E"/>
+    <Typedef id="_2A" file="f2" line="58" col="20" context="_2" name="NSSearchPathDomainMask" type="_1E"/>
+    <Typedef id="_2B" file="f2" line="60" col="20" context="_2" name="NSSortOptions" type="_1E"/>
+    <Typedef id="_2C" file="f2" line="62" col="20" context="_2" name="NSStringEncoding" type="_1E"/>
+    <ObjCProtocol_Decl id="_2D" file="f3" line="6" col="1" name="_____super_base"/>
+    <ObjCInterface_Decl id="_2E" file="f3" line="10" col="1" context="_2" name="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <Typedef id="_2F" file="f3" line="15" col="26" context="_2" name="id" type="_31"/>
+    <ObjCInterface_Decl id="_32" file="f3" line="1" col="19" context="_2" name="NSObject" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_33" file="f3" line="1" col="19" context="_2" name="NSString" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_34" file="f3" line="1" col="19" context="_2" name="NSArray" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_35" file="f3" line="1" col="19" context="_2" name="sqlite3" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <Typedef id="_36" file="f3" line="20" col="29" context="_2" name="int64_t" type="_38"/>
+    <Typedef id="_39" file="f3" line="21" col="17" context="_2" name="____apt_dummy_type_FD182608_9D26_4c8b_8BEC_EFF1451B9AB4__593" type="_3B"/>
+    <ObjCInterface_Decl id="_3C" file="f3" line="1" col="19" context="_2" name="NSMutableDictionary" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_3D" file="f3" line="1" col="19" context="_2" name="NSMutableArray" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <Typedef id="_3E" file="f3" line="24" col="29" context="_2" name="CGFloat" type="_38"/>
+    <Typedef id="_3F" file="f3" line="25" col="17" context="_2" name="____apt_dummy_type_FD182608_9D26_4c8b_8BEC_EFF1451B9AB4__594" type="_41"/>
+    <ObjCInterface_Decl id="_42" file="f3" line="1" col="19" context="_2" name="UIFont" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_43" file="f3" line="1" col="19" context="_2" name="NSDate" superClass="_____super_base">
+      <Implement name="_____super_base"/>
+    </ObjCInterface_Decl>
+    <ObjCClass_Decl file="f4" line="11" col="1"/>
+    <ObjCInterface_Decl id="_44" file="f4" line="13" col="1" context="_2" name="LLQuestion" superClass="NSObject">
+      <ObjCProperty id="_45" file="f4" line="15" col="42" name="questionId" getter="questionId" ivar="questionId" readonly="1" assign="1"/>
+      <ObjCProperty id="_46" file="f4" line="16" col="25" name="canEdit" setter="setCanEdit:" getter="canEdit" ivar="canEdit" assign="1" readwrite="1"/>
+      <ObjCProperty id="_47" file="f4" line="17" col="39" name="text" getter="text" ivar="text" readonly="1"/>
+      <ObjCProperty id="_48" file="f4" line="18" col="38" name="options" getter="options" ivar="options" readonly="1"/>
+      <ObjCProperty id="_49" file="f4" line="19" col="38" name="answers" getter="answers" ivar="answers" readonly="1"/>
+      <ObjCProperty id="_4A" file="f4" line="20" col="39" name="explanation" getter="explanation" ivar="explanation" readonly="1"/>
+      <ObjCProperty id="_4B" file="f4" line="21" col="33" name="index" getter="index" ivar="index" readonly="1" assign="1"/>
+      <ObjCMethod id="_4C" file="f4" line="24" col="1" name="getTextForRowIndex:" context="_44" isClassMethod="0" isSynthesized="0" type="_4E" num_args="1">
+        <ParmVar id="_4F" file="f4" line="24" col="46" context="_4C" name="index" type="_1B"/>
+      </ObjCMethod>
+      <ObjCMethod id="_50" file="f4" line="26" col="1" name="getOptionForRowIndex:" context="_44" isClassMethod="0" isSynthesized="0" type="_4E" num_args="1">
+        <ParmVar id="_51" file="f4" line="26" col="48" context="_50" name="index" type="_1B"/>
+      </ObjCMethod>
+      <ObjCMethod id="_52" file="f4" line="28" col="1" name="getQuestionRows" context="_44" isClassMethod="0" isSynthesized="0" type="_17" num_args="0"/>
+      <ObjCMethod id="_53" file="f4" line="30" col="1" name="getAnswer:quizId:" context="_44" isClassMethod="0" isSynthesized="0" type="_55" num_args="2">
+        <ParmVar id="_56" file="f4" line="30" col="41" context="_53" name="userAnswers" type="_58"/>
+        <ParmVar id="_59" file="f4" line="30" col="65" context="_53" name="quizId" type="_17"/>
+      </ObjCMethod>
+      <ObjCMethod id="_5A" file="f4" line="34" col="1" name="initWithId:text:options:answers:explanation:index:" context="_44" isClassMethod="0" isSynthesized="0" type="_5C" num_args="6">
+        <ParmVar id="_5D" file="f4" line="34" col="31" context="_5A" name="questionId" type="_1B"/>
+        <ParmVar id="_5E" file="f4" line="34" col="58" context="_5A" name="text" type="_4E"/>
+        <ParmVar id="_5F" file="f4" line="34" col="81" context="_5A" name="options" type="_58"/>
+        <ParmVar id="_60" file="f4" line="34" col="107" context="_5A" name="answers" type="_58"/>
+        <ParmVar id="_61" file="f4" line="34" col="138" context="_5A" name="explanation" type="_4E"/>
+        <ParmVar id="_62" file="f4" line="34" col="161" context="_5A" name="index" type="_17"/>
+      </ObjCMethod>
+      <ObjCMethod id="_63" file="f4" line="36" col="1" name="description" context="_44" isClassMethod="0" isSynthesized="0" type="_4E" num_args="0"/>
+      <ObjCMethod id="_64" file="f4" line="15" col="42" name="questionId" context="_44" isClassMethod="0" isSynthesized="1" type="_1B" num_args="0"/>
+      <ObjCMethod id="_65" file="f4" line="16" col="25" name="canEdit" context="_44" isClassMethod="0" isSynthesized="1" type="_67" num_args="0"/>
+      <ObjCMethod id="_68" file="f4" line="16" col="25" name="setCanEdit:" context="_44" isClassMethod="0" isSynthesized="1" type="_6A" num_args="1">
+        <ParmVar id="_6B" file="f4" line="16" col="25" context="_68" name="canEdit" type="_67"/>
+      </ObjCMethod>
+      <ObjCMethod id="_6C" file="f4" line="17" col="39" name="text" context="_44" isClassMethod="0" isSynthesized="1" type="_4E" num_args="0"/>
+      <ObjCMethod id="_6D" file="f4" line="18" col="38" name="options" context="_44" isClassMethod="0" isSynthesized="1" type="_58" num_args="0"/>
+      <ObjCMethod id="_6E" file="f4" line="19" col="38" name="answers" context="_44" isClassMethod="0" isSynthesized="1" type="_58" num_args="0"/>
+      <ObjCMethod id="_6F" file="f4" line="20" col="39" name="explanation" context="_44" isClassMethod="0" isSynthesized="1" type="_4E" num_args="0"/>
+      <ObjCMethod id="_70" file="f4" line="21" col="33" name="index" context="_44" isClassMethod="0" isSynthesized="1" type="_17" num_args="0"/>
+      <ObjCMethod id="_71" file="f4" line="32" col="1" name="getOptionForIndex:" context="_44" isClassMethod="1" isSynthesized="0" type="_4E" num_args="1">
+        <ParmVar id="_72" file="f4" line="32" col="36" context="_71" name="index" type="_17"/>
+      </ObjCMethod>
+    </ObjCInterface_Decl>
+    <ObjCClass_Decl file="f5" line="11" col="1"/>
+    <ObjCClass_Decl file="f5" line="12" col="1"/>
+    <ObjCInterface_Decl id="_73" file="f5" line="14" col="1" context="_2" name="LLQuiz" superClass="NSObject">
+      <ObjCProperty id="_74" file="f5" line="16" col="42" name="quizId" getter="quizId" ivar="quizId" readonly="1" assign="1"/>
+      <ObjCProperty id="_75" file="f5" line="17" col="38" name="questions" getter="questions" ivar="questions" readonly="1"/>
+      <ObjCProperty id="_76" file="f5" line="18" col="42" name="state" getter="state" ivar="state" readonly="1"/>
+      <ObjCMethod id="_77" file="f5" line="20" col="1" name="isLastQuestionForIndex:" context="_73" isClassMethod="0" isSynthesized="0" type="_67" num_args="1">
+        <ParmVar id="_78" file="f5" line="20" col="36" context="_77" name="index" type="_17"/>
+      </ObjCMethod>
+      <ObjCMethod id="_79" file="f5" line="21" col="1" name="hasNextQuestionForIndex:" context="_73" isClassMethod="0" isSynthesized="0" type="_67" num_args="1">
+        <ParmVar id="_7A" file="f5" line="21" col="37" context="_79" name="index" type="_17"/>
+      </ObjCMethod>
+      <ObjCMethod id="_7B" file="f5" line="22" col="1" name="isCompleted" context="_73" isClassMethod="0" isSynthesized="0" type="_67" num_args="0"/>
+      <ObjCMethod id="_7C" file="f5" line="24" col="1" name="startQuiz" context="_73" isClassMethod="0" isSynthesized="0" type="_7E" num_args="0"/>
+      <ObjCMethod id="_7F" file="f5" line="25" col="1" name="nextQuestionForIndex:" context="_73" isClassMethod="0" isSynthesized="0" type="_7E" num_args="1">
+        <ParmVar id="_80" file="f5" line="25" col="41" context="_7F" name="index" type="_17"/>
+      </ObjCMethod>
+      <ObjCMethod id="_81" file="f5" line="27" col="1" name="currentQuestionIndex" context="_73" isClassMethod="0" isSynthesized="0" type="_1B" num_args="0"/>
+      <ObjCMethod id="_82" file="f5" line="29" col="1" name="incScore" context="_73" isClassMethod="0" isSynthesized="0" type="_6A" num_args="0"/>
+      <ObjCMethod id="_83" file="f5" line="31" col="1" name="score" context="_73" isClassMethod="0" isSynthesized="0" type="_17" num_args="0"/>
+      <ObjCMethod id="_84" file="f5" line="33" col="1" name="saveState" context="_73" isClassMethod="0" isSynthesized="0" type="_6A" num_args="0"/>
+      <ObjCMethod id="_85" file="f5" line="35" col="1" name="setCompleted" context="_73" isClassMethod="0" isSynthesized="0" type="_6A" num_args="0"/>
+      <ObjCMethod id="_86" file="f5" line="37" col="1" name="numQuestions" context="_73" isClassMethod="0" isSynthesized="0" type="_1B" num_args="0"/>
+      <ObjCMethod id="_87" file="f5" line="39" col="1" name="initWithId:userGuid:" context="_73" isClassMethod="0" isSynthesized="0" type="_5C" num_args="2">
+        <ParmVar id="_88" file="f5" line="39" col="31" context="_87" name="quizId" type="_1B"/>
+        <ParmVar id="_89" file="f5" line="39" col="58" context="_87" name="userGuid" type="_4E"/>
+      </ObjCMethod>
+      <ObjCMethod id="_8A" file="f5" line="41" col="1" name="description" context="_73" isClassMethod="0" isSynthesized="0" type="_4E" num_args="0"/>
+      <ObjCMethod id="_8B" file="f5" line="16" col="42" name="quizId" context="_73" isClassMethod="0" isSynthesized="1" type="_1B" num_args="0"/>
+      <ObjCMethod id="_8C" file="f5" line="17" col="38" name="questions" context="_73" isClassMethod="0" isSynthesized="1" type="_58" num_args="0"/>
+      <ObjCMethod id="_8D" file="f5" line="18" col="42" name="state" context="_73" isClassMethod="0" isSynthesized="1" type="_8F" num_args="0"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_90" file="f6" line="12" col="1" context="_2" name="LLSqlHandlerLib" superClass="NSObject">
+      <ObjCField id="_91" file="f6" line="15" col="15" context="_90" name="dbName" type="_4E" access="protected"/>
+      <ObjCField id="_92" file="f6" line="16" col="15" context="_90" name="dbPath" type="_4E" access="protected"/>
+      <ObjCField id="_93" file="f6" line="17" col="14" context="_90" name="database" type="_95" access="protected"/>
+      <ObjCMethod id="_96" file="f6" line="20" col="1" name="getDatabasePath" context="_90" isClassMethod="0" isSynthesized="0" type="_4E" num_args="0"/>
+      <ObjCMethod id="_97" file="f6" line="22" col="1" name="saveBuildNumber:" context="_90" isClassMethod="0" isSynthesized="0" type="_6A" num_args="1">
+        <ParmVar id="_98" file="f6" line="22" col="29" context="_97" name="buildnum" type="_17"/>
+      </ObjCMethod>
+      <ObjCMethod id="_99" file="f6" line="23" col="1" name="getBuildNumber" context="_90" isClassMethod="0" isSynthesized="0" type="_17" num_args="0"/>
+      <ObjCMethod id="_9A" file="f6" line="25" col="1" name="saveLastPull:" context="_90" isClassMethod="0" isSynthesized="0" type="_6A" num_args="1">
+        <ParmVar id="_9B" file="f6" line="25" col="30" context="_9A" name="lastPull" type="_3B"/>
+      </ObjCMethod>
+      <ObjCMethod id="_9C" file="f6" line="26" col="1" name="getLastPull" context="_90" isClassMethod="0" isSynthesized="0" type="_3B" num_args="0"/>
+      <ObjCMethod id="_9D" file="f6" line="28" col="1" name="doExecWithCommand:" context="_90" isClassMethod="0" isSynthesized="0" type="_17" num_args="1">
+        <ParmVar id="_9E" file="f6" line="28" col="36" context="_9D" name="command" type="_4E"/>
+      </ObjCMethod>
+      <ObjCMethod id="_9F" file="f6" line="30" col="1" name="checkAndCreateDatabaseWithName:updateResources:" context="_90" isClassMethod="0" isSynthesized="0" type="_6A" num_args="2">
+        <ParmVar id="_A0" file="f6" line="30" col="51" context="_9F" name="name" type="_4E"/>
+        <ParmVar id="_A1" file="f6" line="30" col="95" context="_9F" name="updateResources" type="_A3"/>
+      </ObjCMethod>
+      <ObjCMethod id="_A4" file="f6" line="32" col="1" name="close" context="_90" isClassMethod="0" isSynthesized="0" type="_6A" num_args="0"/>
+    </ObjCInterface_Decl>
+    <ObjCClass_Decl file="f7" line="12" col="1"/>
+    <ObjCClass_Decl file="f7" line="13" col="1"/>
+    <ObjCClass_Decl file="f7" line="14" col="1"/>
+    <ObjCClass_Decl file="f7" line="15" col="1"/>
+    <ObjCInterface_Decl id="_A5" file="f7" line="17" col="1" context="_2" name="LLSqlHandler" superClass="LLSqlHandlerLib">
+      <ObjCMethod id="_A6" file="f7" line="20" col="1" name="saveStartdate:" context="_A5" isClassMethod="0" isSynthesized="0" type="_6A" num_args="1">
+        <ParmVar id="_A7" file="f7" line="20" col="31" context="_A6" name="startdate" type="_3B"/>
+      </ObjCMethod>
+      <ObjCMethod id="_A8" file="f7" line="21" col="1" name="getStartdate" context="_A5" isClassMethod="0" isSynthesized="0" type="_3B" num_args="0"/>
+      <ObjCMethod id="_A9" file="f7" line="23" col="1" name="saveQuizs:" context="_A5" isClassMethod="0" isSynthesized="0" type="_6A" num_args="1">
+        <ParmVar id="_AA" file="f7" line="23" col="28" context="_A9" name="quizs" type="_58"/>
+      </ObjCMethod>
+      <ObjCMethod id="_AB" file="f7" line="24" col="1" name="saveQuiz:" context="_A5" isClassMethod="0" isSynthesized="0" type="_6A" num_args="1">
+        <ParmVar id="_AC" file="f7" line="24" col="28" context="_AB" name="q" type="_AE"/>
+      </ObjCMethod>
+      <ObjCMethod id="_AF" file="f7" line="26" col="1" name="saveQuestionOptions:" context="_A5" isClassMethod="0" isSynthesized="0" type="_6A" num_args="1">
+        <ParmVar id="_B0" file="f7" line="26" col="38" context="_AF" name="qas" type="_58"/>
+      </ObjCMethod>
+      <ObjCMethod id="_B1" file="f7" line="27" col="1" name="saveQuestionAnswers:" context="_A5" isClassMethod="0" isSynthesized="0" type="_6A" num_args="1">
+        <ParmVar id="_B2" file="f7" line="27" col="38" context="_B1" name="qas" type="_58"/>
+      </ObjCMethod>
+      <ObjCMethod id="_B3" file="f7" line="28" col="1" name="saveQuestions:" context="_A5" isClassMethod="0" isSynthesized="0" type="_6A" num_args="1">
+        <ParmVar id="_B4" file="f7" line="28" col="32" context="_B3" name="questions" type="_58"/>
+      </ObjCMethod>
+      <ObjCMethod id="_B5" file="f7" line="29" col="1" name="getMaxQuestionId" context="_A5" isClassMethod="0" isSynthesized="0" type="_17" num_args="0"/>
+      <ObjCMethod id="_B6" file="f7" line="32" col="1" name="getNextQuizId:" context="_A5" isClassMethod="0" isSynthesized="0" type="_17" num_args="1">
+        <ParmVar id="_B7" file="f7" line="32" col="32" context="_B6" name="userGuid" type="_4E"/>
+      </ObjCMethod>
+      <ObjCMethod id="_B8" file="f7" line="34" col="1" name="saveQuizAvailable:" context="_A5" isClassMethod="0" isSynthesized="0" type="_6A" num_args="1">
+        <ParmVar id="_B9" file="f7" line="34" col="44" context="_B8" name="quiz" type="_BB"/>
+      </ObjCMethod>
+      <ObjCMethod id="_BC" file="f7" line="35" col="1" name="getAvailableQuizzesForUserGuid:" context="_A5" isClassMethod="0" isSynthesized="0" type="_BE" num_args="1">
+        <ParmVar id="_BF" file="f7" line="35" col="61" context="_BC" name="userGuid" type="_4E"/>
+      </ObjCMethod>
+      <ObjCMethod id="_C0" file="f7" line="36" col="1" name="getUnsyncedAvailableQuizzes" context="_A5" isClassMethod="0" isSynthesized="0" type="_BE" num_args="0"/>
+      <ObjCMethod id="_C1" file="f7" line="38" col="1" name="saveQuizState:" context="_A5" isClassMethod="0" isSynthesized="0" type="_6A" num_args="1">
+        <ParmVar id="_C2" file="f7" line="38" col="36" context="_C1" name="state" type="_8F"/>
+      </ObjCMethod>
+      <ObjCMethod id="_C3" file="f7" line="39" col="1" name="getLatestQuizStateForQuizId:userGuid:" context="_A5" isClassMethod="0" isSynthesized="0" type="_8F" num_args="2">
+        <ParmVar id="_C4" file="f7" line="39" col="49" context="_C3" name="quizId" type="_17"/>
+        <ParmVar id="_C5" file="f7" line="39" col="76" context="_C3" name="userGuid" type="_4E"/>
+      </ObjCMethod>
+      <ObjCMethod id="_C6" file="f7" line="40" col="1" name="getUnsyncedQuizState" context="_A5" isClassMethod="0" isSynthesized="0" type="_58" num_args="0"/>
+      <ObjCMethod id="_C7" file="f7" line="42" col="1" name="getCurrentUser" context="_A5" isClassMethod="0" isSynthesized="0" type="_C9" num_args="0"/>
+      <ObjCMethod id="_CA" file="f7" line="43" col="1" name="saveCurrentUser:" context="_A5" isClassMethod="0" isSynthesized="0" type="_6A" num_args="1">
+        <ParmVar id="_CB" file="f7" line="43" col="40" context="_CA" name="currentUser" type="_C9"/>
+      </ObjCMethod>
+      <ObjCMethod id="_CC" file="f7" line="45" col="1" name="getUnsyncedQuestionUserAnswerWithSum:" context="_A5" isClassMethod="0" isSynthesized="0" type="_58" num_args="1">
+        <ParmVar id="_CD" file="f7" line="45" col="55" context="_CC" name="sum" type="_67"/>
+      </ObjCMethod>
+      <ObjCMethod id="_CE" file="f7" line="46" col="1" name="saveUserAnswerSums:" context="_A5" isClassMethod="0" isSynthesized="0" type="_6A" num_args="1">
+        <ParmVar id="_CF" file="f7" line="46" col="37" context="_CE" name="uass" type="_58"/>
+      </ObjCMethod>
+      <ObjCMethod id="_D0" file="f7" line="47" col="1" name="saveUserAnswers:" context="_A5" isClassMethod="0" isSynthesized="0" type="_6A" num_args="1">
+        <ParmVar id="_D1" file="f7" line="47" col="34" context="_D0" name="uass" type="_58"/>
+      </ObjCMethod>
+      <ObjCMethod id="_D2" file="f7" line="49" col="1" name="saveUserAnswers:correct:quizId:questionId:stateGuid:" context="_A5" isClassMethod="0" isSynthesized="0" type="_6A" num_args="5">
+        <ParmVar id="_D3" file="f7" line="49" col="34" context="_D2" name="userAnswers" type="_58"/>
+        <ParmVar id="_D4" file="f7" line="49" col="60" context="_D2" name="correct" type="_67"/>
+        <ParmVar id="_D5" file="f7" line="49" col="80" context="_D2" name="quizId" type="_17"/>
+        <ParmVar id="_D6" file="f7" line="49" col="103" context="_D2" name="questionId" type="_17"/>
+        <ParmVar id="_D7" file="f7" line="49" col="135" context="_D2" name="stateGuid" type="_4E"/>
+      </ObjCMethod>
+      <ObjCMethod id="_D8" file="f7" line="51" col="1" name="loadQuestionsForQuizId:" context="_A5" isClassMethod="0" isSynthesized="0" type="_58" num_args="1">
+        <ParmVar id="_D9" file="f7" line="51" col="49" context="_D8" name="quizId" type="_1B"/>
+      </ObjCMethod>
+      <ObjCMethod id="_DA" file="f7" line="53" col="1" name="shared" context="_A5" isClassMethod="1" isSynthesized="0" type="_5C" num_args="0"/>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_DB" file="f8" line="11" col="1" context="_2" name="LLQuizState" superClass="NSObject">
+      <ObjCProperty id="_DC" file="f8" line="13" col="39" name="stateGuid" getter="stateGuid" ivar="stateGuid" readonly="1"/>
+      <ObjCProperty id="_DD" file="f8" line="14" col="33" name="quizId" getter="quizId" ivar="quizId" readonly="1" assign="1"/>
+      <ObjCProperty id="_DE" file="f8" line="15" col="39" name="userGuid" getter="userGuid" ivar="userGuid" readonly="1"/>
+      <ObjCProperty id="_DF" file="f8" line="16" col="33" name="currentQuestionId" getter="currentQuestionId" ivar="currentQuestionId" readonly="1" assign="1"/>
+      <ObjCProperty id="_E0" file="f8" line="17" col="37" name="started" getter="started" ivar="started" readonly="1" assign="1"/>
+      <ObjCProperty id="_E1" file="f8" line="18" col="37" name="lastacive" getter="lastacive" ivar="lastacive" readonly="1" assign="1"/>
+      <ObjCProperty id="_E2" file="f8" line="19" col="37" name="finished" getter="finished" ivar="finished" readonly="1" assign="1"/>
+      <ObjCProperty id="_E3" file="f8" line="20" col="33" name="score" getter="score" ivar="score" readonly="1" assign="1"/>
+      <ObjCProperty id="_E4" file="f8" line="21" col="33" name="numQuestions" getter="numQuestions" ivar="numQuestions" readonly="1" assign="1"/>
+      <ObjCProperty id="_E5" file="f8" line="22" col="24" name="synced" setter="setSynced:" getter="synced" ivar="synced" assign="1" readwrite="1"/>
+      <ObjCMethod id="_E6" file="f8" line="24" col="1" name="isFinished" context="_DB" isClassMethod="0" isSynthesized="0" type="_67" num_args="0"/>
+      <ObjCMethod id="_E7" file="f8" line="26" col="1" name="incScore" context="_DB" isClassMethod="0" isSynthesized="0" type="_6A" num_args="0"/>
+      <ObjCMethod id="_E8" file="f8" line="28" col="1" name="goToQuestionAtIndex:" context="_DB" isClassMethod="0" isSynthesized="0" type="_6A" num_args="1">
+        <ParmVar id="_E9" file="f8" line="28" col="33" context="_E8" name="index" type="_17"/>
+      </ObjCMethod>
+      <ObjCMethod id="_EA" file="f8" line="30" col="1" name="setCompletedWithNumQuestions:" context="_DB" isClassMethod="0" isSynthesized="0" type="_6A" num_args="1">
+        <ParmVar id="_EB" file="f8" line="30" col="42" context="_EA" name="numQuestions" type="_17"/>
+      </ObjCMethod>
+      <ObjCMethod id="_EC" file="f8" line="32" col="1" name="initWithQuizId:userGuid:currentQuestionId:started:lastactive:finished:score:numQuestions:synced:stateGuid:" context="_DB" isClassMethod="0" isSynthesized="0" type="_5C" num_args="10">
+        <ParmVar id="_ED" file="f8" line="32" col="26" context="_EC" name="quizId" type="_17"/>
+        <ParmVar id="_EE" file="f8" line="32" col="53" context="_EC" name="userGuid" type="_4E"/>
+        <ParmVar id="_EF" file="f8" line="32" col="85" context="_EC" name="currentQuestionId" type="_17"/>
+        <ParmVar id="_F0" file="f8" line="32" col="120" context="_EC" name="started" type="_3B"/>
+        <ParmVar id="_F1" file="f8" line="32" col="148" context="_EC" name="lastactive" type="_3B"/>
+        <ParmVar id="_F2" file="f8" line="32" col="177" context="_EC" name="finished" type="_3B"/>
+        <ParmVar id="_F3" file="f8" line="32" col="197" context="_EC" name="score" type="_17"/>
+        <ParmVar id="_F4" file="f8" line="32" col="221" context="_EC" name="numQuestions" type="_17"/>
+        <ParmVar id="_F5" file="f8" line="32" col="246" context="_EC" name="synced" type="_17"/>
+        <ParmVar id="_F6" file="f8" line="32" col="274" context="_EC" name="stateGuid" type="_4E"/>
+      </ObjCMethod>
+      <ObjCMethod id="_F7" file="f8" line="13" col="39" name="stateGuid" context="_DB" isClassMethod="0" isSynthesized="1" type="_4E" num_args="0"/>
+      <ObjCMethod id="_F8" file="f8" line="14" col="33" name="quizId" context="_DB" isClassMethod="0" isSynthesized="1" type="_17" num_args="0"/>
+      <ObjCMethod id="_F9" file="f8" line="15" col="39" name="userGuid" context="_DB" isClassMethod="0" isSynthesized="1" type="_4E" num_args="0"/>
+      <ObjCMethod id="_FA" file="f8" line="16" col="33" name="currentQuestionId" context="_DB" isClassMethod="0" isSynthesized="1" type="_17" num_args="0"/>
+      <ObjCMethod id="_FB" file="f8" line="17" col="37" name="started" context="_DB" isClassMethod="0" isSynthesized="1" type="_3B" num_args="0"/>
+      <ObjCMethod id="_FC" file="f8" line="18" col="37" name="lastacive" context="_DB" isClassMethod="0" isSynthesized="1" type="_3B" num_args="0"/>
+      <ObjCMethod id="_FD" file="f8" line="19" col="37" name="finished" context="_DB" isClassMethod="0" isSynthesized="1" type="_3B" num_args="0"/>
+      <ObjCMethod id="_FE" file="f8" line="20" col="33" name="score" context="_DB" isClassMethod="0" isSynthesized="1" type="_17" num_args="0"/>
+      <ObjCMethod id="_FF" file="f8" line="21" col="33" name="numQuestions" context="_DB" isClassMethod="0" isSynthesized="1" type="_17" num_args="0"/>
+      <ObjCMethod id="_100" file="f8" line="22" col="24" name="synced" context="_DB" isClassMethod="0" isSynthesized="1" type="_17" num_args="0"/>
+      <ObjCMethod id="_101" file="f8" line="22" col="24" name="setSynced:" context="_DB" isClassMethod="0" isSynthesized="1" type="_6A" num_args="1">
+        <ParmVar id="_102" file="f8" line="22" col="24" context="_101" name="synced" type="_17"/>
+      </ObjCMethod>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_103" file="f9" line="11" col="1" context="_2" name="LLUtil" superClass="NSObject">
+      <ObjCMethod id="_104" file="f9" line="13" col="1" name="buildNumber" context="_103" isClassMethod="1" isSynthesized="0" type="_17" num_args="0"/>
+      <ObjCMethod id="_105" file="f9" line="15" col="1" name="getUUID" context="_103" isClassMethod="1" isSynthesized="0" type="_4E" num_args="0"/>
+      <ObjCMethod id="_106" file="f9" line="17" col="1" name="getCurrentTimeInMilliseconds" context="_103" isClassMethod="1" isSynthesized="0" type="_3B" num_args="0"/>
+      <ObjCMethod id="_107" file="f9" line="19" col="1" name="spyOnLogWithApplicationName:" context="_103" isClassMethod="1" isSynthesized="0" type="_4E" num_args="1">
+        <ParmVar id="_108" file="f9" line="19" col="52" context="_107" name="appName" type="_4E"/>
+      </ObjCMethod>
+      <ObjCMethod id="_109" file="f9" line="21" col="1" name="heightForRowWithText:font:" context="_103" isClassMethod="1" isSynthesized="0" type="_41" num_args="2">
+        <ParmVar id="_10A" file="f9" line="21" col="44" context="_109" name="cellText" type="_4E"/>
+        <ParmVar id="_10B" file="f9" line="21" col="67" context="_109" name="cellFont" type="_10D"/>
+      </ObjCMethod>
+      <ObjCMethod id="_10E" file="f9" line="23" col="1" name="heightForRowWithText:font:groupedCells:" context="_103" isClassMethod="1" isSynthesized="0" type="_41" num_args="3">
+        <ParmVar id="_10F" file="f9" line="23" col="44" context="_10E" name="cellText" type="_4E"/>
+        <ParmVar id="_110" file="f9" line="23" col="67" context="_10E" name="cellFont" type="_10D"/>
+        <ParmVar id="_111" file="f9" line="23" col="95" context="_10E" name="groupedCells" type="_67"/>
+      </ObjCMethod>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_112" file="fA" line="11" col="1" context="_2" name="LLNoteHandler" superClass="NSObject">
+      <ObjCMethod id="_113" file="fA" line="13" col="1" name="schedlueNotifications" context="_112" isClassMethod="1" isSynthesized="0" type="_6A" num_args="0"/>
+      <ObjCMethod id="_114" file="fA" line="14" col="1" name="cancelReminder" context="_112" isClassMethod="1" isSynthesized="0" type="_6A" num_args="0"/>
+      <ObjCMethod id="_115" file="fA" line="15" col="1" name="handleNotifications" context="_112" isClassMethod="1" isSynthesized="0" type="_6A" num_args="0"/>
+      <ObjCMethod id="_116" file="fA" line="16" col="1" name="getAddDateForDate:" context="_112" isClassMethod="1" isSynthesized="0" type="_118" num_args="1">
+        <ParmVar id="_119" file="fA" line="16" col="38" context="_116" name="date" type="_118"/>
+      </ObjCMethod>
+    </ObjCInterface_Decl>
+    <ObjCInterface_Decl id="_11A" file="fB" line="11" col="1" context="_2" name="LLCommunicationHandler" superClass="NSObject">
+      <ObjCMethod id="_11B" file="fB" line="15" col="1" name="isLoggedIn" context="_11A" isClassMethod="0" isSynthesized="0" type="_67" num_args="0"/>
+      <ObjCMethod id="_11C" file="fB" line="17" col="1" name="currentUsername" context="_11A" isClassMethod="0" isSynthesized="0" type="_4E" num_args="0"/>
+      <ObjCMethod id="_11D" file="fB" line="19" col="1" name="currentUserGuid" context="_11A" isClassMethod="0" isSynthesized="0" type="_4E" num_args="0"/>
+      <ObjCMethod id="_11E" file="fB" line="21" col="1" name="loginWithUsername:password:" context="_11A" isClassMethod="0" isSynthesized="0" type="_67" num_args="2">
+        <ParmVar id="_11F" file="fB" line="21" col="37" context="_11E" name="username" type="_4E"/>
+        <ParmVar id="_120" file="fB" line="21" col="66" context="_11E" name="password" type="_4E"/>
+      </ObjCMethod>
+      <ObjCMethod id="_121" file="fB" line="23" col="1" name="pushSync" context="_11A" isClassMethod="0" isSynthesized="0" type="_6A" num_args="0"/>
+      <ObjCMethod id="_122" file="fB" line="25" col="1" name="syncData" context="_11A" isClassMethod="0" isSynthesized="0" type="_6A" num_args="0"/>
+      <ObjCMethod id="_123" file="fB" line="26" col="1" name="asyncData" context="_11A" isClassMethod="0" isSynthesized="0" type="_6A" num_args="0"/>
+      <ObjCMethod id="_124" file="fB" line="13" col="1" name="shared" context="_11A" isClassMethod="1" isSynthesized="0" type="_5C" num_args="0"/>
+    </ObjCInterface_Decl>
+    <ObjCCategory_Decl id="_125" file="fC" line="17" col="12" context="_2" name="" classInterface="LLQuiz"/>
+    <ObjCImplementation_Decl file="fC" line="24" col="1" name="LLQuiz">
+      <ObjCField id="_126" file="fC" line="26" col="13" context="_127" name="_quizId" type="_1B" access="protected"/>
+      <ObjCField id="_128" file="fC" line="26" col="31" context="_127" name="_questions" type="_58" access="protected"/>
+      <ObjCField id="_129" file="fC" line="26" col="55" context="_127" name="_state" type="_8F" access="protected"/>
+      <ObjCField id="_12A" file="fC" line="24" col="1" context="_127" name="quizId" type="_1B" access="protected"/>
+      <ObjCField id="_12B" file="fC" line="24" col="1" context="_127" name="questions" type="_58" access="protected"/>
+      <ObjCField id="_12C" file="fC" line="24" col="1" context="_127" name="state" type="_8F" access="protected"/>
+      <ObjCPropertyImpl id="_74" file="fC" line="26" col="13" name="quizId" getter="quizId" ivar="_quizId" readonly="1" assign="1"/>
+      <ObjCPropertyImpl id="_75" file="fC" line="26" col="31" name="questions" getter="questions" ivar="_questions" readonly="1"/>
+      <ObjCPropertyImpl id="_76" file="fC" line="26" col="55" name="state" getter="state" ivar="_state" readonly="1"/>
+      <ObjCMethod id="_12D" file="fC" line="28" col="1" name="isLastQuestionForIndex:" context="_127" isClassMethod="0" isSynthesized="0" type="_67" num_args="1">
+        <ParmVar id="_12E" file="fC" line="28" col="36" context="_12D" name="index" type="_17"/>
+        <Body>
+          <CompoundStmt file="fC" line="29" col="1" endline="31" endcol="1" num_stmts="1">
+            <ReturnStmt file="fC" line="30" col="5" endcol="48">
+              <ImplicitCastExpr file="fC" line="30" col="12" endcol="48" type="_67">
+                <UnaryOperator file="fC" line="30" col="12" endcol="48" type="_17" kind="lnot">
+                  <ObjCMessageExpr file="fC" line="30" col="13" endcol="48" idObjCMethod="_79" num_args="1" selector="hasNextQuestionForIndex:">
+                    <DeclRefExpr file="fC" line="30" col="14" type="_130" ref="_131" name="self"/>
+                    <DeclRefExpr file="fC" line="30" col="43" type="_17" ref="_12E" name="index"/>
+                  </ObjCMessageExpr>
+                </UnaryOperator>
+              </ImplicitCastExpr>
+            </ReturnStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_132" file="fC" line="33" col="1" name="hasNextQuestionForIndex:" context="_127" isClassMethod="0" isSynthesized="0" type="_67" num_args="1">
+        <ParmVar id="_133" file="fC" line="33" col="37" context="_132" name="index" type="_17"/>
+        <Body>
+          <CompoundStmt file="fC" line="34" col="1" endline="39" endcol="1" num_stmts="3">
+            <DeclStmt file="fC" line="35" col="5" endcol="20">
+              <Var id="_134" file="fC" line="35" col="9" context="_132" name="cur" type="_17">
+                <DeclRefExpr file="fC" line="35" col="15" type="_17" ref="_133" name="index"/>
+              </Var>
+            </DeclStmt>
+            <DeclStmt file="fC" line="36" col="5" endcol="38">
+              <Var id="_135" file="fC" line="36" col="9" context="_132" name="num" type="_17">
+                <ImplicitCastExpr file="fC" line="36" col="15" endcol="37" type="_17">
+                  <BinaryOperator file="fC" line="36" col="15" endcol="37" type="_1B" kind="sub">
+                    <ObjCMessageExpr file="fC" line="36" col="15" endcol="33" idObjCMethod="_86" num_args="0" selector="numQuestions">
+                      <DeclRefExpr file="fC" line="36" col="16" type="_130" ref="_136" name="self"/>
+                    </ObjCMessageExpr>
+                    <ImplicitCastExpr file="fC" line="36" col="37" type="_1B">
+                      <IntegerLiteral file="fC" line="36" col="37" type="_17" value="1"/>
+                    </ImplicitCastExpr>
+                  </BinaryOperator>
+                </ImplicitCastExpr>
+              </Var>
+            </DeclStmt>
+            <ReturnStmt file="fC" line="38" col="5" endcol="18">
+              <ImplicitCastExpr file="fC" line="38" col="12" endcol="18" type="_67">
+                <BinaryOperator file="fC" line="38" col="12" endcol="18" type="_17" kind="lt">
+                  <DeclRefExpr file="fC" line="38" col="12" type="_17" ref="_134" name="cur"/>
+                  <DeclRefExpr file="fC" line="38" col="18" type="_17" ref="_135" name="num"/>
+                </BinaryOperator>
+              </ImplicitCastExpr>
+            </ReturnStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_137" file="fC" line="41" col="1" name="isCompleted" context="_127" isClassMethod="0" isSynthesized="0" type="_67" num_args="0">
+        <Body>
+          <CompoundStmt file="fC" line="42" col="1" endline="44" endcol="1" num_stmts="1">
+            <ReturnStmt file="fC" line="43" col="5" endcol="34">
+              <ObjCMessageExpr file="fC" line="43" col="12" endcol="34" idObjCMethod="_E6" num_args="0" selector="isFinished">
+                <ObjCPropertyRefExpr file="fC" line="43" col="13" endcol="18" idObjCProperty="_76" arrow="0" name="state">
+                  <DeclRefExpr file="fC" line="43" col="13" type="_130" ref="_138" name="self"/>
+                </ObjCPropertyRefExpr>
+              </ObjCMessageExpr>
+            </ReturnStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_139" file="fC" line="46" col="1" name="startQuiz" context="_127" isClassMethod="0" isSynthesized="0" type="_7E" num_args="0">
+        <Body>
+          <CompoundStmt file="fC" line="47" col="1" endline="72" endcol="1" num_stmts="4">
+            <DeclStmt file="fC" line="48" col="5" endcol="47">
+              <Var id="_13A" file="fC" line="48" col="15" context="_139" name="userGuid" type="_4E">
+                <ObjCMessageExpr file="fC" line="48" col="26" endcol="46" idObjCMethod="_F9" num_args="0" selector="userGuid">
+                  <ObjCPropertyRefExpr file="fC" line="48" col="27" endcol="32" idObjCProperty="_76" arrow="0" name="state">
+                    <DeclRefExpr file="fC" line="48" col="27" type="_130" ref="_13B" name="self"/>
+                  </ObjCPropertyRefExpr>
+                </ObjCMessageExpr>
+              </Var>
+            </DeclStmt>
+            <BinaryOperator file="fC" line="49" col="5" endcol="94" type="_8F" kind="assign">
+              <ObjCIvarRefExpr file="fC" line="49" col="5" isArrow="1" isFreeIvar="1" name="_state" idObjCField="_129">
+                <DeclRefExpr type="_130" ref="_13B" name="self"/>
+              </ObjCIvarRefExpr>
+              <ObjCMessageExpr file="fC" line="49" col="14" endcol="94" idObjCMethod="_C3" num_args="2" selector="getLatestQuizStateForQuizId:userGuid:">
+                <ObjCMessageExpr file="fC" line="49" col="15" endcol="35" idObjCMethod="_DA" num_args="0" selector="shared" class="LLSqlHandler"/>
+                <ImplicitCastExpr file="fC" line="49" col="65" endcol="70" type="_17">
+                  <ObjCPropertyRefExpr file="fC" line="49" col="65" endcol="70" idObjCProperty="_74" arrow="0" name="quizId">
+                    <DeclRefExpr file="fC" line="49" col="65" type="_130" ref="_13B" name="self"/>
+                  </ObjCPropertyRefExpr>
+                </ImplicitCastExpr>
+                <DeclRefExpr file="fC" line="49" col="86" type="_4E" ref="_13A" name="userGuid"/>
+              </ObjCMessageExpr>
+            </BinaryOperator>
+            <IfStmt file="fC" line="52" col="5" endline="69" endcol="5">
+              <BinaryOperator file="fC" line="52" col="8" endcol="76" type="_17" kind="lor">
+                <BinaryOperator file="fC" line="52" col="8" endcol="47" type="_17" kind="lor">
+                  <UnaryOperator file="fC" line="52" col="8" endcol="14" type="_17" kind="lnot">
+                    <ObjCPropertyRefExpr file="fC" line="52" col="9" endcol="14" idObjCProperty="_76" arrow="0" name="state">
+                      <DeclRefExpr file="fC" line="52" col="9" type="_130" ref="_13B" name="self"/>
+                    </ObjCPropertyRefExpr>
+                  </UnaryOperator>
+                  <BinaryOperator file="fC" line="52" col="23" endcol="47" type="_17" kind="gt">
+                    <ObjCMessageExpr file="fC" line="52" col="23" endcol="43" idObjCMethod="_FD" num_args="0" selector="finished">
+                      <ObjCPropertyRefExpr file="fC" line="52" col="24" endcol="29" idObjCProperty="_76" arrow="0" name="state">
+                        <DeclRefExpr file="fC" line="52" col="24" type="_130" ref="_13B" name="self"/>
+                      </ObjCPropertyRefExpr>
+                    </ObjCMessageExpr>
+                    <ImplicitCastExpr file="fC" line="52" col="47" type="_3B">
+                      <IntegerLiteral file="fC" line="52" col="47" type="_17" value="0"/>
+                    </ImplicitCastExpr>
+                  </BinaryOperator>
+                </BinaryOperator>
+                <BinaryOperator file="fC" line="52" col="52" endcol="76" type="_17" kind="eq">
+                  <ObjCMessageExpr file="fC" line="52" col="52" endcol="71" idObjCMethod="_FB" num_args="0" selector="started">
+                    <ObjCPropertyRefExpr file="fC" line="52" col="53" endcol="58" idObjCProperty="_76" arrow="0" name="state">
+                      <DeclRefExpr file="fC" line="52" col="53" type="_130" ref="_13B" name="self"/>
+                    </ObjCPropertyRefExpr>
+                  </ObjCMessageExpr>
+                  <ImplicitCastExpr file="fC" line="52" col="76" type="_3B">
+                    <IntegerLiteral file="fC" line="52" col="76" type="_17" value="0"/>
+                  </ImplicitCastExpr>
+                </BinaryOperator>
+              </BinaryOperator>
+              <CompoundStmt file="fC" line="53" col="5" endline="69" endcol="5" num_stmts="7">
+                <DeclStmt file="fC" line="54" col="9" endcol="60">
+                  <Var id="_13C" file="fC" line="54" col="17" context="_139" name="now" type="_3B">
+                    <ObjCMessageExpr file="fC" line="54" col="23" endcol="59" idObjCMethod="_106" num_args="0" selector="getCurrentTimeInMilliseconds" class="LLUtil"/>
+                  </Var>
+                </DeclStmt>
+                <DeclStmt file="fC" line="55" col="9" endcol="47">
+                  <Var id="_13D" file="fC" line="55" col="13" context="_139" name="numQuestions" type="_17">
+                    <ImplicitCastExpr file="fC" line="55" col="28" endcol="46" type="_17">
+                      <ObjCMessageExpr file="fC" line="55" col="28" endcol="46" idObjCMethod="_86" num_args="0" selector="numQuestions">
+                        <DeclRefExpr file="fC" line="55" col="29" type="_130" ref="_13B" name="self"/>
+                      </ObjCMessageExpr>
+                    </ImplicitCastExpr>
+                  </Var>
+                </DeclStmt>
+                <DeclStmt file="fC" line="57" col="9" endcol="42">
+                  <Var id="_13E" file="fC" line="57" col="19" context="_139" name="guid" type="_4E">
+                    <ObjCMessageExpr file="fC" line="57" col="26" endcol="41" idObjCMethod="_105" num_args="0" selector="getUUID" class="LLUtil"/>
+                  </Var>
+                </DeclStmt>
+                <BinaryOperator file="fC" line="59" col="9" endcol="200" type="_8F" kind="assign">
+                  <ObjCIvarRefExpr file="fC" line="59" col="9" isArrow="1" isFreeIvar="1" name="_state" idObjCField="_129">
+                    <DeclRefExpr type="_130" ref="_13B" name="self"/>
+                  </ObjCIvarRefExpr>
+                  <ImplicitCastExpr file="fC" line="59" col="18" endcol="200" type="_8F">
+                    <ObjCMessageExpr file="fC" line="59" col="18" endcol="200" idObjCMethod="_EC" num_args="10" selector="initWithQuizId:userGuid:currentQuestionId:started:lastactive:finished:score:numQuestions:synced:stateGuid:">
+                      <ObjCMessageExpr file="fC" line="59" col="19" endcol="37" num_args="0" selector="alloc" class="LLQuizState"/>
+                      <ImplicitCastExpr file="fC" line="59" col="54" endcol="59" type="_17">
+                        <ObjCPropertyRefExpr file="fC" line="59" col="54" endcol="59" idObjCProperty="_74" arrow="0" name="quizId">
+                          <DeclRefExpr file="fC" line="59" col="54" type="_130" ref="_13B" name="self"/>
+                        </ObjCPropertyRefExpr>
+                      </ImplicitCastExpr>
+                      <DeclRefExpr file="fC" line="59" col="75" type="_4E" ref="_13A" name="userGuid"/>
+                      <UnaryOperator file="fC" line="59" col="102" endcol="103" type="_17" kind="minus">
+                        <IntegerLiteral file="fC" line="59" col="103" type="_17" value="1"/>
+                      </UnaryOperator>
+                      <DeclRefExpr file="fC" line="59" col="113" type="_3B" ref="_13C" name="now"/>
+                      <DeclRefExpr file="fC" line="59" col="128" type="_3B" ref="_13C" name="now"/>
+                      <ImplicitCastExpr file="fC" line="59" col="141" type="_3B">
+                        <IntegerLiteral file="fC" line="59" col="141" type="_17" value="0"/>
+                      </ImplicitCastExpr>
+                      <IntegerLiteral file="fC" line="59" col="149" type="_17" value="0"/>
+                      <DeclRefExpr file="fC" line="59" col="164" type="_17" ref="_13D" name="numQuestions"/>
+                      <IntegerLiteral file="fC" line="59" col="184" type="_17" value="0"/>
+                      <DeclRefExpr file="fC" line="59" col="196" type="_4E" ref="_13E" name="guid"/>
+                    </ObjCMessageExpr>
+                  </ImplicitCastExpr>
+                </BinaryOperator>
+                <ObjCForCollectionStmt file="fC" line="61" col="9" endline="64" endcol="9">
+                  <DeclStmt file="fC" line="61" col="14" endcol="28">
+                    <Var id="_13F" file="fC" line="61" col="26" context="_139" name="q" type="_7E"/>
+                  </DeclStmt>
+                  <ObjCPropertyRefExpr file="fC" line="61" col="31" endcol="36" idObjCProperty="_75" arrow="0" name="questions">
+                    <DeclRefExpr file="fC" line="61" col="31" type="_130" ref="_13B" name="self"/>
+                  </ObjCPropertyRefExpr>
+                  <CompoundStmt file="fC" line="62" col="9" endline="64" endcol="9" num_stmts="1">
+                    <ObjCMessageExpr file="fC" line="63" col="13" endcol="30" idObjCMethod="_68" num_args="1" selector="setCanEdit:">
+                      <DeclRefExpr file="fC" line="63" col="14" type="_7E" ref="_13F" name="q"/>
+                      <CStyleCastExpr file="f2" line="12" col="25" endcol="31" type="_67" type_ref="_67">
+                        <IntegerLiteral file="f2" line="12" col="31" type="_17" value="1"/>
+                      </CStyleCastExpr>
+                    </ObjCMessageExpr>
+                  </CompoundStmt>
+                </ObjCForCollectionStmt>
+                <ObjCMessageExpr file="fC" line="66" col="9" endcol="24" idObjCMethod="_84" num_args="0" selector="saveState">
+                  <DeclRefExpr file="fC" line="66" col="10" type="_130" ref="_13B" name="self"/>
+                </ObjCMessageExpr>
+                <ObjCMessageExpr file="fC" line="68" col="9" endcol="50" idObjCMethod="_121" num_args="0" selector="pushSync">
+                  <ObjCMessageExpr file="fC" line="68" col="10" endcol="40" idObjCMethod="_124" num_args="0" selector="shared" class="LLCommunicationHandler"/>
+                </ObjCMessageExpr>
+              </CompoundStmt>
+              <NULL/>
+            </IfStmt>
+            <ReturnStmt file="fC" line="71" col="5" endcol="67">
+              <ObjCMessageExpr file="fC" line="71" col="12" endcol="67" idObjCMethod="_7F" num_args="1" selector="nextQuestionForIndex:">
+                <DeclRefExpr file="fC" line="71" col="13" type="_130" ref="_13B" name="self"/>
+                <ObjCPropertyRefExpr file="fC" line="71" col="39" endcol="50" idObjCProperty="_DF" arrow="0" name="currentQuestionId">
+                  <ObjCPropertyRefExpr file="fC" line="71" col="39" endcol="44" idObjCProperty="_76" arrow="0" name="state">
+                    <DeclRefExpr file="fC" line="71" col="39" type="_130" ref="_13B" name="self"/>
+                  </ObjCPropertyRefExpr>
+                </ObjCPropertyRefExpr>
+              </ObjCMessageExpr>
+            </ReturnStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_140" file="fC" line="74" col="1" name="nextQuestionForIndex:" context="_127" isClassMethod="0" isSynthesized="0" type="_7E" num_args="1">
+        <ParmVar id="_141" file="fC" line="74" col="41" context="_140" name="index" type="_17"/>
+        <Body>
+          <CompoundStmt file="fC" line="75" col="1" endline="88" endcol="1" num_stmts="7">
+            <DeclStmt file="fC" line="76" col="5" endcol="27">
+              <Var id="_142" file="fC" line="76" col="9" context="_140" name="newIndex" type="_17">
+                <BinaryOperator file="fC" line="76" col="20" endcol="26" type="_17" kind="add">
+                  <DeclRefExpr file="fC" line="76" col="20" type="_17" ref="_141" name="index"/>
+                  <IntegerLiteral file="fC" line="76" col="26" type="_17" value="1"/>
+                </BinaryOperator>
+              </Var>
+            </DeclStmt>
+            <ObjCMessageExpr file="fC" line="78" col="5" endcol="45" idObjCMethod="_E8" num_args="1" selector="goToQuestionAtIndex:">
+              <ObjCPropertyRefExpr file="fC" line="78" col="6" endcol="11" idObjCProperty="_76" arrow="0" name="state">
+                <DeclRefExpr file="fC" line="78" col="6" type="_130" ref="_143" name="self"/>
+              </ObjCPropertyRefExpr>
+              <DeclRefExpr file="fC" line="78" col="37" type="_17" ref="_142" name="newIndex"/>
+            </ObjCMessageExpr>
+            <CallExpr file="fC" line="80" col="5" endcol="45" type="_5C" num_args="1">
+              <ImplicitCastExpr file="fC" line="80" col="5" type="_145">
+                <DeclRefExpr file="fC" line="80" col="5" type="_147" ref="_148" name="assert"/>
+              </ImplicitCastExpr>
+              <BinaryOperator file="fC" line="80" col="12" endcol="44" type="_17" kind="lt">
+                <ImplicitCastExpr file="fC" line="80" col="12" type="_5C">
+                  <DeclRefExpr file="fC" line="80" col="12" type="_17" ref="_142" name="newIndex"/>
+                </ImplicitCastExpr>
+                <ObjCMessageExpr file="fC" line="80" col="23" endcol="44" num_args="0" selector="count">
+                  <ObjCPropertyRefExpr file="fC" line="80" col="24" endcol="29" idObjCProperty="_75" arrow="0" name="questions">
+                    <DeclRefExpr file="fC" line="80" col="24" type="_130" ref="_143" name="self"/>
+                  </ObjCPropertyRefExpr>
+                </ObjCMessageExpr>
+              </BinaryOperator>
+            </CallExpr>
+            <CallExpr file="fC" line="82" col="5" endcol="41" type="_5C" num_args="2">
+              <ImplicitCastExpr file="fC" line="82" col="5" type="_145">
+                <DeclRefExpr file="fC" line="82" col="5" type="_147" ref="_149" name="NSLog"/>
+              </ImplicitCastExpr>
+              <ObjCStringLiteral>
+                <StringLiteral file="fC" line="82" col="12" type="_14B" value="Getting question: %i"/>
+              </ObjCStringLiteral>
+              <DeclRefExpr file="fC" line="82" col="36" type="_17" ref="_141" name="index"/>
+            </CallExpr>
+            <DeclStmt file="fC" line="83" col="5" endcol="63">
+              <Var id="_14C" file="fC" line="83" col="17" context="_140" name="next" type="_7E">
+                <ImplicitCastExpr file="fC" line="83" col="24" endcol="62" type="_7E">
+                  <ObjCMessageExpr file="fC" line="83" col="24" endcol="62" num_args="1" selector="objectAtIndex:">
+                    <ObjCPropertyRefExpr file="fC" line="83" col="25" endcol="30" idObjCProperty="_75" arrow="0" name="questions">
+                      <DeclRefExpr file="fC" line="83" col="25" type="_130" ref="_143" name="self"/>
+                    </ObjCPropertyRefExpr>
+                    <DeclRefExpr file="fC" line="83" col="54" type="_17" ref="_142" name="newIndex"/>
+                  </ObjCMessageExpr>
+                </ImplicitCastExpr>
+              </Var>
+            </DeclStmt>
+            <CallExpr file="fC" line="85" col="5" endcol="37" type="_5C" num_args="2">
+              <ImplicitCastExpr file="fC" line="85" col="5" type="_145">
+                <DeclRefExpr file="fC" line="85" col="5" type="_147" ref="_149" name="NSLog"/>
+              </ImplicitCastExpr>
+              <ObjCStringLiteral>
+                <StringLiteral file="fC" line="85" col="12" type="_14E" value="Next question: %@"/>
+              </ObjCStringLiteral>
+              <DeclRefExpr file="fC" line="85" col="33" type="_7E" ref="_14C" name="next"/>
+            </CallExpr>
+            <ReturnStmt file="fC" line="87" col="5" endcol="12">
+              <DeclRefExpr file="fC" line="87" col="12" type="_7E" ref="_14C" name="next"/>
+            </ReturnStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_14F" file="fC" line="90" col="1" name="currentQuestionIndex" context="_127" isClassMethod="0" isSynthesized="0" type="_1B" num_args="0">
+        <Body>
+          <CompoundStmt file="fC" line="91" col="1" endline="93" endcol="1" num_stmts="1">
+            <ReturnStmt file="fC" line="92" col="5" endcol="45">
+              <ImplicitCastExpr file="fC" line="92" col="12" endcol="45" type="_1B">
+                <BinaryOperator file="fC" line="92" col="12" endcol="45" type="_17" kind="add">
+                  <ObjCMessageExpr file="fC" line="92" col="12" endcol="41" idObjCMethod="_FA" num_args="0" selector="currentQuestionId">
+                    <ObjCPropertyRefExpr file="fC" line="92" col="13" endcol="18" idObjCProperty="_76" arrow="0" name="state">
+                      <DeclRefExpr file="fC" line="92" col="13" type="_130" ref="_150" name="self"/>
+                    </ObjCPropertyRefExpr>
+                  </ObjCMessageExpr>
+                  <IntegerLiteral file="fC" line="92" col="45" type="_17" value="1"/>
+                </BinaryOperator>
+              </ImplicitCastExpr>
+            </ReturnStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_151" file="fC" line="95" col="1" name="numQuestions" context="_127" isClassMethod="0" isSynthesized="0" type="_1B" num_args="0">
+        <Body>
+          <CompoundStmt file="fC" line="96" col="1" endline="98" endcol="1" num_stmts="1">
+            <ReturnStmt file="fC" line="97" col="5" endcol="33">
+              <ImplicitCastExpr file="fC" line="97" col="12" endcol="33" type="_1B">
+                <ObjCMessageExpr file="fC" line="97" col="12" endcol="33" num_args="0" selector="count">
+                  <ObjCPropertyRefExpr file="fC" line="97" col="13" endcol="18" idObjCProperty="_75" arrow="0" name="questions">
+                    <DeclRefExpr file="fC" line="97" col="13" type="_130" ref="_152" name="self"/>
+                  </ObjCPropertyRefExpr>
+                </ObjCMessageExpr>
+              </ImplicitCastExpr>
+            </ReturnStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_153" file="fC" line="100" col="1" name="incScore" context="_127" isClassMethod="0" isSynthesized="0" type="_6A" num_args="0">
+        <Body>
+          <CompoundStmt file="fC" line="101" col="1" endline="103" endcol="1" num_stmts="1">
+            <ObjCMessageExpr file="fC" line="102" col="5" endcol="25" idObjCMethod="_E7" num_args="0" selector="incScore">
+              <ObjCPropertyRefExpr file="fC" line="102" col="6" endcol="11" idObjCProperty="_76" arrow="0" name="state">
+                <DeclRefExpr file="fC" line="102" col="6" type="_130" ref="_154" name="self"/>
+              </ObjCPropertyRefExpr>
+            </ObjCMessageExpr>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_155" file="fC" line="105" col="1" name="score" context="_127" isClassMethod="0" isSynthesized="0" type="_17" num_args="0">
+        <Body>
+          <CompoundStmt file="fC" line="106" col="1" endline="108" endcol="1" num_stmts="1">
+            <ReturnStmt file="fC" line="107" col="5" endcol="29">
+              <ObjCMessageExpr file="fC" line="107" col="12" endcol="29" idObjCMethod="_FE" num_args="0" selector="score">
+                <ObjCPropertyRefExpr file="fC" line="107" col="13" endcol="18" idObjCProperty="_76" arrow="0" name="state">
+                  <DeclRefExpr file="fC" line="107" col="13" type="_130" ref="_156" name="self"/>
+                </ObjCPropertyRefExpr>
+              </ObjCMessageExpr>
+            </ReturnStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_157" file="fC" line="110" col="1" name="saveState" context="_127" isClassMethod="0" isSynthesized="0" type="_6A" num_args="0">
+        <Body>
+          <CompoundStmt file="fC" line="111" col="1" endline="113" endcol="1" num_stmts="1">
+            <ObjCMessageExpr file="fC" line="112" col="5" endcol="52" idObjCMethod="_C1" num_args="1" selector="saveQuizState:">
+              <ObjCMessageExpr file="fC" line="112" col="6" endcol="26" idObjCMethod="_DA" num_args="0" selector="shared" class="LLSqlHandler"/>
+              <ObjCPropertyRefExpr file="fC" line="112" col="42" endcol="47" idObjCProperty="_76" arrow="0" name="state">
+                <DeclRefExpr file="fC" line="112" col="42" type="_130" ref="_158" name="self"/>
+              </ObjCPropertyRefExpr>
+            </ObjCMessageExpr>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_159" file="fC" line="115" col="1" name="setCompleted" context="_127" isClassMethod="0" isSynthesized="0" type="_6A" num_args="0">
+        <Body>
+          <CompoundStmt file="fC" line="116" col="1" endline="120" endcol="1" num_stmts="2">
+            <ObjCMessageExpr file="fC" line="117" col="5" endcol="65" idObjCMethod="_EA" num_args="1" selector="setCompletedWithNumQuestions:">
+              <ObjCPropertyRefExpr file="fC" line="117" col="6" endcol="11" idObjCProperty="_76" arrow="0" name="state">
+                <DeclRefExpr file="fC" line="117" col="6" type="_130" ref="_15A" name="self"/>
+              </ObjCPropertyRefExpr>
+              <ImplicitCastExpr file="fC" line="117" col="46" endcol="64" type="_17">
+                <ObjCMessageExpr file="fC" line="117" col="46" endcol="64" idObjCMethod="_86" num_args="0" selector="numQuestions">
+                  <DeclRefExpr file="fC" line="117" col="47" type="_130" ref="_15A" name="self"/>
+                </ObjCMessageExpr>
+              </ImplicitCastExpr>
+            </ObjCMessageExpr>
+            <ObjCMessageExpr file="fC" line="119" col="5" endcol="34" idObjCMethod="_114" num_args="0" selector="cancelReminder" class="LLNoteHandler"/>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_15B" file="fC" line="122" col="1" name="initWithId:userGuid:" context="_127" isClassMethod="0" isSynthesized="0" type="_5C" num_args="2">
+        <ParmVar id="_15C" file="fC" line="122" col="31" context="_15B" name="quizId" type="_1B"/>
+        <ParmVar id="_15D" file="fC" line="122" col="58" context="_15B" name="userGuid" type="_4E"/>
+        <Body>
+          <CompoundStmt file="fC" line="123" col="1" endline="144" endcol="1" num_stmts="2">
+            <IfStmt file="fC" line="124" col="5" endline="141" endcol="5">
+              <BinaryOperator file="fC" line="124" col="9" endcol="27" type="_130" kind="assign">
+                <DeclRefExpr file="fC" line="124" col="9" type="_130" ref="_15E" name="self"/>
+                <ImplicitCastExpr file="fC" line="124" col="16" endcol="27" type="_130">
+                  <ObjCMessageExpr file="fC" line="124" col="16" endcol="27" num_args="0" selector="init"/>
+                </ImplicitCastExpr>
+              </BinaryOperator>
+              <CompoundStmt file="fC" line="125" col="5" endline="141" endcol="5" num_stmts="4">
+                <BinaryOperator file="fC" line="126" col="9" endcol="19" type="_1B" kind="assign">
+                  <ObjCIvarRefExpr file="fC" line="126" col="9" isArrow="1" isFreeIvar="1" name="_quizId" idObjCField="_126">
+                    <DeclRefExpr type="_130" ref="_15E" name="self"/>
+                  </ObjCIvarRefExpr>
+                  <DeclRefExpr file="fC" line="126" col="19" type="_1B" ref="_15C" name="quizId"/>
+                </BinaryOperator>
+                <BinaryOperator file="fC" line="128" col="9" endcol="79" type="_58" kind="assign">
+                  <ObjCIvarRefExpr file="fC" line="128" col="9" isArrow="1" isFreeIvar="1" name="_questions" idObjCField="_128">
+                    <DeclRefExpr type="_130" ref="_15E" name="self"/>
+                  </ObjCIvarRefExpr>
+                  <ObjCMessageExpr file="fC" line="128" col="22" endcol="79" idObjCMethod="_D8" num_args="1" selector="loadQuestionsForQuizId:">
+                    <ObjCMessageExpr file="fC" line="128" col="23" endcol="43" idObjCMethod="_DA" num_args="0" selector="shared" class="LLSqlHandler"/>
+                    <ObjCPropertyRefExpr file="fC" line="128" col="68" endcol="73" idObjCProperty="_74" arrow="0" name="quizId">
+                      <DeclRefExpr file="fC" line="128" col="68" type="_130" ref="_15E" name="self"/>
+                    </ObjCPropertyRefExpr>
+                  </ObjCMessageExpr>
+                </BinaryOperator>
+                <BinaryOperator file="fC" line="130" col="9" endcol="98" type="_8F" kind="assign">
+                  <ObjCIvarRefExpr file="fC" line="130" col="9" isArrow="1" isFreeIvar="1" name="_state" idObjCField="_129">
+                    <DeclRefExpr type="_130" ref="_15E" name="self"/>
+                  </ObjCIvarRefExpr>
+                  <ObjCMessageExpr file="fC" line="130" col="18" endcol="98" idObjCMethod="_C3" num_args="2" selector="getLatestQuizStateForQuizId:userGuid:">
+                    <ObjCMessageExpr file="fC" line="130" col="19" endcol="39" idObjCMethod="_DA" num_args="0" selector="shared" class="LLSqlHandler"/>
+                    <ImplicitCastExpr file="fC" line="130" col="69" endcol="74" type="_17">
+                      <ObjCPropertyRefExpr file="fC" line="130" col="69" endcol="74" idObjCProperty="_74" arrow="0" name="quizId">
+                        <DeclRefExpr file="fC" line="130" col="69" type="_130" ref="_15E" name="self"/>
+                      </ObjCPropertyRefExpr>
+                    </ImplicitCastExpr>
+                    <DeclRefExpr file="fC" line="130" col="90" type="_4E" ref="_15D" name="userGuid"/>
+                  </ObjCMessageExpr>
+                </BinaryOperator>
+                <IfStmt file="fC" line="133" col="9" endline="140" endcol="9">
+                  <UnaryOperator file="fC" line="133" col="12" endcol="18" type="_17" kind="lnot">
+                    <ObjCPropertyRefExpr file="fC" line="133" col="13" endcol="18" idObjCProperty="_76" arrow="0" name="state">
+                      <DeclRefExpr file="fC" line="133" col="13" type="_130" ref="_15E" name="self"/>
+                    </ObjCPropertyRefExpr>
+                  </UnaryOperator>
+                  <CompoundStmt file="fC" line="134" col="9" endline="140" endcol="9" num_stmts="3">
+                    <DeclStmt file="fC" line="135" col="13" endcol="51">
+                      <Var id="_15F" file="fC" line="135" col="17" context="_15B" name="numQuestions" type="_17">
+                        <ImplicitCastExpr file="fC" line="135" col="32" endcol="50" type="_17">
+                          <ObjCMessageExpr file="fC" line="135" col="32" endcol="50" idObjCMethod="_86" num_args="0" selector="numQuestions">
+                            <DeclRefExpr file="fC" line="135" col="33" type="_130" ref="_15E" name="self"/>
+                          </ObjCMessageExpr>
+                        </ImplicitCastExpr>
+                      </Var>
+                    </DeclStmt>
+                    <DeclStmt file="fC" line="137" col="13" endcol="46">
+                      <Var id="_160" file="fC" line="137" col="23" context="_15B" name="guid" type="_4E">
+                        <ObjCMessageExpr file="fC" line="137" col="30" endcol="45" idObjCMethod="_105" num_args="0" selector="getUUID" class="LLUtil"/>
+                      </Var>
+                    </DeclStmt>
+                    <BinaryOperator file="fC" line="139" col="13" endcol="200" type="_8F" kind="assign">
+                      <ObjCIvarRefExpr file="fC" line="139" col="13" isArrow="1" isFreeIvar="1" name="_state" idObjCField="_129">
+                        <DeclRefExpr type="_130" ref="_15E" name="self"/>
+                      </ObjCIvarRefExpr>
+                      <ImplicitCastExpr file="fC" line="139" col="22" endcol="200" type="_8F">
+                        <ObjCMessageExpr file="fC" line="139" col="22" endcol="200" idObjCMethod="_EC" num_args="10" selector="initWithQuizId:userGuid:currentQuestionId:started:lastactive:finished:score:numQuestions:synced:stateGuid:">
+                          <ObjCMessageExpr file="fC" line="139" col="23" endcol="41" num_args="0" selector="alloc" class="LLQuizState"/>
+                          <ImplicitCastExpr file="fC" line="139" col="58" endcol="63" type="_17">
+                            <ObjCPropertyRefExpr file="fC" line="139" col="58" endcol="63" idObjCProperty="_74" arrow="0" name="quizId">
+                              <DeclRefExpr file="fC" line="139" col="58" type="_130" ref="_15E" name="self"/>
+                            </ObjCPropertyRefExpr>
+                          </ImplicitCastExpr>
+                          <DeclRefExpr file="fC" line="139" col="79" type="_4E" ref="_15D" name="userGuid"/>
+                          <UnaryOperator file="fC" line="139" col="106" endcol="107" type="_17" kind="minus">
+                            <IntegerLiteral file="fC" line="139" col="107" type="_17" value="1"/>
+                          </UnaryOperator>
+                          <ImplicitCastExpr file="fC" line="139" col="117" type="_3B">
+                            <IntegerLiteral file="fC" line="139" col="117" type="_17" value="0"/>
+                          </ImplicitCastExpr>
+                          <ImplicitCastExpr file="fC" line="139" col="130" type="_3B">
+                            <IntegerLiteral file="fC" line="139" col="130" type="_17" value="0"/>
+                          </ImplicitCastExpr>
+                          <ImplicitCastExpr file="fC" line="139" col="141" type="_3B">
+                            <IntegerLiteral file="fC" line="139" col="141" type="_17" value="0"/>
+                          </ImplicitCastExpr>
+                          <IntegerLiteral file="fC" line="139" col="149" type="_17" value="0"/>
+                          <DeclRefExpr file="fC" line="139" col="164" type="_17" ref="_15F" name="numQuestions"/>
+                          <IntegerLiteral file="fC" line="139" col="184" type="_17" value="0"/>
+                          <DeclRefExpr file="fC" line="139" col="196" type="_4E" ref="_160" name="guid"/>
+                        </ObjCMessageExpr>
+                      </ImplicitCastExpr>
+                    </BinaryOperator>
+                  </CompoundStmt>
+                  <NULL/>
+                </IfStmt>
+              </CompoundStmt>
+              <NULL/>
+            </IfStmt>
+            <ReturnStmt file="fC" line="143" col="5" endcol="12">
+              <ImplicitCastExpr file="fC" line="143" col="12" type="_5C">
+                <DeclRefExpr file="fC" line="143" col="12" type="_130" ref="_15E" name="self"/>
+              </ImplicitCastExpr>
+            </ReturnStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+      <ObjCMethod id="_161" file="fC" line="146" col="1" name="description" context="_127" isClassMethod="0" isSynthesized="0" type="_4E" num_args="0">
+        <Body>
+          <CompoundStmt file="fC" line="147" col="1" endline="149" endcol="1" num_stmts="1">
+            <ReturnStmt file="fC" line="148" col="5" endcol="114">
+              <ImplicitCastExpr file="fC" line="148" col="12" endcol="114" type="_4E">
+                <ObjCMessageExpr file="fC" line="148" col="12" endcol="114" num_args="4" selector="stringWithFormat:" class="NSString">
+                  <ObjCStringLiteral>
+                    <StringLiteral file="fC" line="148" col="40" type="_163" value="quizId=%i, questions=%@, state=%@"/>
+                  </ObjCStringLiteral>
+                  <ObjCPropertyRefExpr file="fC" line="148" col="77" endcol="82" idObjCProperty="_74" arrow="0" name="quizId">
+                    <DeclRefExpr file="fC" line="148" col="77" type="_130" ref="_164" name="self"/>
+                  </ObjCPropertyRefExpr>
+                  <ObjCPropertyRefExpr file="fC" line="148" col="89" endcol="94" idObjCProperty="_75" arrow="0" name="questions">
+                    <DeclRefExpr file="fC" line="148" col="89" type="_130" ref="_164" name="self"/>
+                  </ObjCPropertyRefExpr>
+                  <ObjCPropertyRefExpr file="fC" line="148" col="104" endcol="109" idObjCProperty="_76" arrow="0" name="state">
+                    <DeclRefExpr file="fC" line="148" col="104" type="_130" ref="_164" name="self"/>
+                  </ObjCPropertyRefExpr>
+                </ObjCMessageExpr>
+              </ImplicitCastExpr>
+            </ReturnStmt>
+          </CompoundStmt>
+        </Body>
+      </ObjCMethod>
+    </ObjCImplementation_Decl>
+    <Function id="_148" file="fC" line="80" col="5" context="_2" name="assert" type="_5C" function_type="_147" num_args="0" hasPrototype="0" isExternC="1" isGlobal="1"/>
+    <Function id="_149" file="fC" line="82" col="5" context="_2" name="NSLog" type="_5C" function_type="_147" num_args="0" hasPrototype="0" isExternC="1" isGlobal="1"/>
+  </TranslationUnit>
+  <ReferenceSection>
+    <Types>
+      <PointerType type="_11" id="_F"/>
+      <Typedef type="_17" name="NSInteger" context="_2" id="_21"/>
+      <FundamentalType kind="void" id="_6A"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="NSDate" id="_118"/>
+      <Typedef type="_14" name="BOOL" context="_2" id="_67"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="LLQuiz" id="_130"/>
+      <FundamentalType kind="int" id="_17"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="NSString" id="_4E"/>
+      <Typedef type="_9" name="id" context="_2" id="_5C"/>
+      <Typedef type="_38" name="int64_t" context="_2" id="_3B"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="1" isQualifiedClassType="0" num_protocols="1" protocol_1="_____super_base" id="_38"/>
+      <Typedef type="_38" name="CGFloat" context="_2" id="_41"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="_____super_base" id="_31"/>
+      <FundamentalType kind="char" id="_11"/>
+      <FunctionNoProtoType id="_147"/>
+      <FundamentalType kind="signed char" id="_14"/>
+      <Typedef type="_1B" name="NSUInteger" context="_2" id="_1E"/>
+      <Typedef type="_21" name="NSComparisonResult" context="_2" id="_28"/>
+      <ArrayType type="_11" size="21" id="_14B"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="NSMutableDictionary" id="_A3"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="1" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" id="_C"/>
+      <ObjCObjectPointerType isIdType="1" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" id="_9"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="LLQuestion" id="_7E"/>
+      <ArrayType type="_11" size="18" id="_14E"/>
+      <FunctionType result_type="_28" id="_26"/>
+      <PointerType type="_147" id="_145"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="LLQuizAvailable" id="_BB"/>
+      <FundamentalType kind="objsel" id="_6"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="sqlite3" id="_95"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="LLDbQuiz" id="_AE"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="NSMutableArray" id="_BE"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="NSArray" id="_58"/>
+      <ArrayType type="_11" size="34" id="_163"/>
+      <BlockPointerType type="_26" id="_24"/>
+      <FundamentalType kind="unsigned int" id="_1B"/>
+      <PointerType type="_6" id="_4"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="LLQuestionAnswer" id="_55"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="UIFont" id="_10D"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="LLCurrentUser" id="_C9"/>
+      <ObjCObjectPointerType isIdType="0" isClassType="0" isQualifiedIdType="0" isQualifiedClassType="0" num_protocols="0" interface_name="LLQuizState" id="_8F"/>
+    </Types>
+    <Contexts>
+      <ObjCMethod id="_123" name="asyncData" context="_11A"/>
+      <ObjCMethod id="_7F" name="nextQuestionForIndex:" context="_73"/>
+      <ObjCMethod id="_11C" name="currentUsername" context="_11A"/>
+      <ObjCMethod id="_12D" name="isLastQuestionForIndex:" context="_127"/>
+      <ObjCMethod id="_81" name="currentQuestionIndex" context="_73"/>
+      <ObjCMethod id="_11B" name="isLoggedIn" context="_11A"/>
+      <ObjCMethod id="_7B" name="isCompleted" context="_73"/>
+      <ObjCMethod id="_4C" name="getTextForRowIndex:" context="_44"/>
+      <ObjCInterface id="_3C" name="NSMutableDictionary" context="_2"/>
+      <ObjCMethod id="_124" name="shared" context="_11A"/>
+      <ObjCMethod id="_79" name="hasNextQuestionForIndex:" context="_73"/>
+      <ObjCMethod id="_121" name="pushSync" context="_11A"/>
+      <ObjCInterface id="_2E" name="_____super_base" context="_2"/>
+      <ObjCMethod id="_7C" name="startQuiz" context="_73"/>
+      <ObjCInterface id="_35" name="sqlite3" context="_2"/>
+      <ObjCMethod id="_116" name="getAddDateForDate:" context="_112"/>
+      <ObjCMethod id="_122" name="syncData" context="_11A"/>
+      <ObjCMethod id="_70" name="index" context="_44"/>
+      <ObjCProtocol id="_2D" name="_____super_base" context="_2"/>
+      <ObjCMethod id="_CA" name="saveCurrentUser:" context="_A5"/>
+      <ObjCInterface id="_3D" name="NSMutableArray" context="_2"/>
+      <ObjCInterface id="_73" name="LLQuiz" context="_2"/>
+      <ObjCInterface id="_43" name="NSDate" context="_2"/>
+      <ObjCInterface id="_A5" name="LLSqlHandler" context="_2"/>
+      <ObjCMethod id="_CC" name="getUnsyncedQuestionUserAnswerWithSum:" context="_A5"/>
+      <ObjCMethod id="_77" name="isLastQuestionForIndex:" context="_73"/>
+      <ObjCInterface id="_DB" name="LLQuizState" context="_2"/>
+      <ObjCInterface id="_42" name="UIFont" context="_2"/>
+      <ObjCMethod id="_11D" name="currentUserGuid" context="_11A"/>
+      <ObjCMethod id="_11E" name="loginWithUsername:password:" context="_11A"/>
+      <ObjCMethod id="_6E" name="answers" context="_44"/>
+      <ObjCMethod id="_C3" name="getLatestQuizStateForQuizId:userGuid:" context="_A5"/>
+      <ObjCMethod id="_C6" name="getUnsyncedQuizState" context="_A5"/>
+      <ObjCInterface id="_44" name="LLQuestion" context="_2"/>
+      <ObjCMethod id="_6F" name="explanation" context="_44"/>
+      <ObjCMethod id="_C1" name="saveQuizState:" context="_A5"/>
+      <ObjCMethod id="_C7" name="getCurrentUser" context="_A5"/>
+      <ObjCInterface id="_103" name="LLUtil" context="_2"/>
+      <ObjCInterface id="_112" name="LLNoteHandler" context="_2"/>
+      <ObjCMethod id="_C0" name="getUnsyncedAvailableQuizzes" context="_A5"/>
+      <ObjCMethod id="_D8" name="loadQuestionsForQuizId:" context="_A5"/>
+      <ObjCMethod id="_68" name="setCanEdit:" context="_44"/>
+      <ObjCMethod id="_153" name="incScore" context="_127"/>
+      <ObjCMethod id="_DA" name="shared" context="_A5"/>
+      <ObjCMethod id="_6D" name="options" context="_44"/>
+      <ObjCMethod id="_BC" name="getAvailableQuizzesForUserGuid:" context="_A5"/>
+      <ObjCMethod id="_B8" name="saveQuizAvailable:" context="_A5"/>
+      <ObjCMethod id="_6C" name="text" context="_44"/>
+      <ObjCInterface id="_11A" name="LLCommunicationHandler" context="_2"/>
+      <ObjCMethod id="_64" name="questionId" context="_44"/>
+      <Function id="_149" name="NSLog" type="_147" context="_2"/>
+      <ObjCMethod id="_CE" name="saveUserAnswerSums:" context="_A5"/>
+      <ObjCMethod id="_14F" name="currentQuestionIndex" context="_127"/>
+      <ObjCMethod id="_D0" name="saveUserAnswers:" context="_A5"/>
+      <ObjCMethod id="_B6" name="getNextQuizId:" context="_A5"/>
+      <ObjCMethod id="_155" name="score" context="_127"/>
+      <ObjCMethod id="_B5" name="getMaxQuestionId" context="_A5"/>
+      <ObjCMethod id="_D2" name="saveUserAnswers:correct:quizId:questionId:stateGuid:" context="_A5"/>
+      <ObjCInterface id="_90" name="LLSqlHandlerLib" context="_2"/>
+      <ObjCMethod id="_65" name="canEdit" context="_44"/>
+      <ObjCMethod id="_151" name="numQuestions" context="_127"/>
+      <ObjCMethod id="_B3" name="saveQuestions:" context="_A5"/>
+      <ObjCMethod id="_140" name="nextQuestionForIndex:" context="_127"/>
+      <ObjCInterface id="_34" name="NSArray" context="_2"/>
+      <ObjCMethod id="_EA" name="setCompletedWithNumQuestions:" context="_DB"/>
+      <ObjCMethod id="_EC" name="initWithQuizId:userGuid:currentQuestionId:started:lastactive:finished:score:numQuestions:synced:stateGuid:" context="_DB"/>
+      <Function id="_148" name="assert" type="_147" context="_2"/>
+      <ObjCInterface id="_33" name="NSString" context="_2"/>
+      <ObjCMethod id="_B1" name="saveQuestionAnswers:" context="_A5"/>
+      <ObjCMethod id="_AF" name="saveQuestionOptions:" context="_A5"/>
+      <ObjCMethod id="_E6" name="isFinished" context="_DB"/>
+      <ObjCMethod id="_132" name="hasNextQuestionForIndex:" context="_127"/>
+      <ObjCMethod id="_137" name="isCompleted" context="_127"/>
+      <ObjCMethod id="_AB" name="saveQuiz:" context="_A5"/>
+      <ObjCMethod id="_E7" name="incScore" context="_DB"/>
+      <ObjCMethod id="_E8" name="goToQuestionAtIndex:" context="_DB"/>
+      <ObjCMethod id="_A9" name="saveQuizs:" context="_A5"/>
+      <ObjCMethod id="_139" name="startQuiz" context="_127"/>
+      <ObjCMethod id="_FA" name="currentQuestionId" context="_DB"/>
+      <ObjCMethod id="_A8" name="getStartdate" context="_A5"/>
+      <ObjCMethod id="_FB" name="started" context="_DB"/>
+      <ObjCMethod id="_A4" name="close" context="_90"/>
+      <ObjCMethod id="_A6" name="saveStartdate:" context="_A5"/>
+      <ObjCMethod id="_9F" name="checkAndCreateDatabaseWithName:updateResources:" context="_90"/>
+      <ObjCMethod id="_63" name="description" context="_44"/>
+      <ObjCMethod id="_F7" name="stateGuid" context="_DB"/>
+      <ObjCMethod id="_9D" name="doExecWithCommand:" context="_90"/>
+      <ObjCMethod id="_F9" name="userGuid" context="_DB"/>
+      <ObjCMethod id="_F8" name="quizId" context="_DB"/>
+      <ObjCMethod id="_161" name="description" context="_127"/>
+      <ObjCMethod id="_FF" name="numQuestions" context="_DB"/>
+      <ObjCMethod id="_9C" name="getLastPull" context="_90"/>
+      <ObjCMethod id="_100" name="synced" context="_DB"/>
+      <ObjCMethod id="_9A" name="saveLastPull:" context="_90"/>
+      <ObjCMethod id="_5A" name="initWithId:text:options:answers:explanation:index:" context="_44"/>
+      <TranslationUnit id="_2"/>
+      <ObjCMethod id="_97" name="saveBuildNumber:" context="_90"/>
+      <ObjCMethod id="_159" name="setCompleted" context="_127"/>
+      <ObjCMethod id="_99" name="getBuildNumber" context="_90"/>
+      <ObjCMethod id="_157" name="saveState" context="_127"/>
+      <ObjCMethod id="_FC" name="lastacive" context="_DB"/>
+      <ObjCMethod id="_96" name="getDatabasePath" context="_90"/>
+      <ObjCMethod id="_FE" name="score" context="_DB"/>
+      <ObjCMethod id="_15B" name="initWithId:userGuid:" context="_127"/>
+      <ObjCMethod id="_FD" name="finished" context="_DB"/>
+      <ObjCMethod id="_106" name="getCurrentTimeInMilliseconds" context="_103"/>
+      <ObjCMethod id="_8D" name="state" context="_73"/>
+      <ObjCMethod id="_105" name="getUUID" context="_103"/>
+      <ObjCImplementation id="_127" name="LLQuiz" context="_2"/>
+      <ObjCMethod id="_107" name="spyOnLogWithApplicationName:" context="_103"/>
+      <ObjCMethod id="_8C" name="questions" context="_73"/>
+      <ObjCCategory id="_125" name="" context="_2"/>
+      <ObjCMethod id="_8A" name="description" context="_73"/>
+      <ObjCMethod id="_101" name="setSynced:" context="_DB"/>
+      <ObjCMethod id="_8B" name="quizId" context="_73"/>
+      <ObjCMethod id="_87" name="initWithId:userGuid:" context="_73"/>
+      <ObjCMethod id="_104" name="buildNumber" context="_103"/>
+      <ObjCMethod id="_114" name="cancelReminder" context="_112"/>
+      <ObjCMethod id="_53" name="getAnswer:quizId:" context="_44"/>
+      <ObjCMethod id="_86" name="numQuestions" context="_73"/>
+      <ObjCMethod id="_113" name="schedlueNotifications" context="_112"/>
+      <ObjCMethod id="_71" name="getOptionForIndex:" context="_44"/>
+      <ObjCInterface id="_32" name="NSObject" context="_2"/>
+      <ObjCMethod id="_115" name="handleNotifications" context="_112"/>
+      <ObjCMethod id="_85" name="setCompleted" context="_73"/>
+      <ObjCMethod id="_83" name="score" context="_73"/>
+      <ObjCMethod id="_109" name="heightForRowWithText:font:" context="_103"/>
+      <ObjCMethod id="_50" name="getOptionForRowIndex:" context="_44"/>
+      <ObjCMethod id="_84" name="saveState" context="_73"/>
+      <ObjCMethod id="_82" name="incScore" context="_73"/>
+      <ObjCMethod id="_52" name="getQuestionRows" context="_44"/>
+      <ObjCMethod id="_10E" name="heightForRowWithText:font:groupedCells:" context="_103"/>
+    </Contexts>
+    <Files>
+      <File id="f1" name="&lt;built-in&gt;"/>
+      <File id="fC" name="C:/Users/lars/Dropbox/Obstrep/iphoneapp/Obstquiz/Obstquiz/LLQuiz.m"/>
+      <File id="f9" name="C:\Users\lars\Dropbox\Obstrep\iphoneapp\Obstlib\Obstlib/LLUtil.h"/>
+      <File id="f6" name="C:\Users\lars\Dropbox\Obstrep\iphoneapp\Obstlib\Obstlib\Sql/LLSqlHandlerLib.h"/>
+      <File id="fB" name="C:\Users\lars\Dropbox\Obstrep\iphoneapp\Obstquiz\Obstquiz/LLCommunicationHandler.h"/>
+      <File id="fA" name="C:\Users\lars\Dropbox\Obstrep\iphoneapp\Obstquiz\Obstquiz/LLNoteHandler.h"/>
+      <File id="f4" name="C:\Users\lars\Dropbox\Obstrep\iphoneapp\Obstquiz\Obstquiz/LLQuestion.h"/>
+      <File id="f5" name="C:\Users\lars\Dropbox\Obstrep\iphoneapp\Obstquiz\Obstquiz/LLQuiz.h"/>
+      <File id="f8" name="C:\Users\lars\Dropbox\Obstrep\iphoneapp\Obstquiz\Obstquiz/LLQuizState.h"/>
+      <File id="f7" name="C:\Users\lars\Dropbox\Obstrep\iphoneapp\Obstquiz\Obstquiz/LLSqlHandler.h"/>
+      <File id="f2" name="C:\\Program Files (x86)\\Intel\\HTML5AppPorterToolBETA\\apt_default_definitions.h"/>
+      <File id="f3" name="C:\\Users\\lars\\AppData\\Local\\Temp\\magic.header.h"/>
+    </Files>
+  </ReferenceSection>
+</CLANG_XML>
