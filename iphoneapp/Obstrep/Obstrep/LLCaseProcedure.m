@@ -1,0 +1,293 @@
+//
+//  LLCaseProcedure.m
+//  Obstrep
+//
+//  Created by Leon Ljunggren on 2013-02-19.
+//
+//
+
+#import "LLCaseProcedure.h"
+#import "ActionSheetPickerGlobalRatingDelegate.h"
+#import "LLCandidateCaseProcedure.h"
+#import "LLSqlHandler.h"
+#import "LLUtil.h"
+
+@interface LLCaseProcedure()
+{
+    NSArray *delgs;
+    BOOL edited;
+    LLCandidateCaseProcedure *cc;
+}
+
+@end
+
+@implementation LLCaseProcedure
+
+@synthesize caseId = _caseId, description = _description, options = _options, index = _index;
+
+-(int)getNumRowsForSection:(int)section
+{
+    if(section == 0)
+    {
+        return 1;
+    }
+    else if(section == 1)
+    {
+        return [self.options count];
+    }
+    else if(section == 2)
+    {
+        return 5;
+    }
+    else
+    {
+        NSLog(@"Unknown section in LLCaseProcedure: %i", section);
+        return 0;
+    }
+}
+
+-(int)getNumSections
+{
+    return 3;
+}
+
+-(NSString*)getNameForSecion:(int)section
+{
+    if(section == 0)
+    {
+        return nil;
+    }
+    else if(section == 1)
+    {
+        return @"Checklist";
+    }
+    else if(section == 2)
+    {
+        return @"Global rating";
+    }
+    else
+    {
+        NSLog(@"Unknown section in LLCaseProcedure: %i", section);
+        return nil;
+    }
+}
+
+-(NSString*)getCaseTitle
+{
+    int totGlobal = cc.getTotalGlobal;
+    int totOption = cc.getTotalOptions;
+    int numOption = [self.options count];
+    
+    return [NSString stringWithFormat:@"Case %i: %i/%i - %i", self.index+1, totOption, numOption, totGlobal];
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    static NSString *cellIdentifier = @"procedureCell";
+    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+    if (cell == nil)
+    {
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
+    }
+    
+    cell.textLabel.text = [self getTextForSection:indexPath.section index:indexPath.row];
+    cell.accessoryType = UITableViewCellAccessoryNone;
+    cell.textLabel.lineBreakMode = UILineBreakModeWordWrap;
+    cell.textLabel.numberOfLines = 0;
+    cell.textLabel.font = [UIFont fontWithName:@"Helvetica" size:17.0];
+    
+    if(indexPath.section == 0)
+    {
+        [cell setUserInteractionEnabled:NO];
+    }
+    else if(indexPath.section == 1)
+    {
+        [cell setUserInteractionEnabled:YES];
+        cell.textLabel.textAlignment = UITextAlignmentCenter;
+    }
+    else if(indexPath.section == 2)
+    {
+        [cell setUserInteractionEnabled:YES];
+        cell.textLabel.textAlignment = UITextAlignmentCenter;
+    }
+    
+    return cell;
+    
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    if (indexPath.section == 2)
+    {
+        UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
+        
+        ActionSheetPickerGlobalRatingDelegate *delg = [delgs objectAtIndex:indexPath.row];
+        
+        if(delg.selectedValue < 0)
+        {
+            delg.selectedValue = 3;
+        }
+        
+        [ActionSheetCustomPicker showPickerWithTitle:delg.name delegate:delg showCancelButton:NO origin:cell];
+    }
+    else if(indexPath.section == 1)
+    {
+        [cc setRowSelectedWithIndex:indexPath.row];
+    }
+}
+
+- (void)tableView:(UITableView *)tableView didDeselectRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    if(indexPath.section == 1)
+    {
+        [cc setRowDeselectedWithIndex:indexPath.row];
+    }
+}
+
+- (CGFloat) tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    NSString *cellText = [self getTextForSection:indexPath.section index:indexPath.row];
+    
+    UIFont *cellFont = [UIFont fontWithName:@"Helvetica" size:17.0];
+//    CGSize constraintSize = CGSizeMake(280.0f, MAXFLOAT);
+//    CGSize labelSize = [cellText sizeWithFont:cellFont constrainedToSize:constraintSize lineBreakMode:UILineBreakModeWordWrap];
+//    
+//    return labelSize.height + 20;
+    return [LLUtil heightForRowWithText:cellText font:cellFont];
+}
+
+-(NSString*)getTextForSection:(int)section index:(int)index
+{
+    if(section == 0)
+    {
+        return self.description;
+    }
+    else if(section == 1)
+    {
+        return [self.options objectAtIndex:index];
+    }
+    else if(section == 2)
+    {
+        ActionSheetPickerGlobalRatingDelegate *delg = [delgs objectAtIndex:index];
+        
+        int selectedVal = [delg selectedValue];
+        
+        if(selectedVal > 0)
+        {
+            return [NSString stringWithFormat:@"%@: %i",delg.name,selectedVal];
+        }
+        
+        return delg.name;
+    }
+    else
+    {
+        NSLog(@"Unknown section in LLCaseHead: %i", section);
+        return nil;
+    }
+}
+
+-(void)loadWithSessionId:(int)sessionId candidateGuid:(NSString*)candidateGuid opeartorId:(int)operatorId tableView:(UITableView*)tableView
+{
+    cc = [[LLSqlHandler shared] getCandidateCaseProcedureWithSessionId:sessionId candidateGuid:candidateGuid opeartorId:operatorId caseProcedureId:self.caseId];
+    
+    if(!cc)
+    {
+        cc = [[LLCandidateCaseProcedure alloc] initWithOptionsSize:[self.options count]];
+    }
+    
+    if([cc.options count] != [self.options count] || [cc.globalRating count] != 5)
+    {
+        NSLog(@"Old options/global rating does not match new. Resetting");
+        cc = [[LLCandidateCaseProcedure alloc] initWithOptionsSize:[self.options count]];
+    }
+    
+    // Set global rating
+    assert([cc.globalRating count] == 5);
+        
+    for (int i = 0; i < 5; i++)
+    {
+        ActionSheetPickerGlobalRatingDelegate *grd = [delgs objectAtIndex:i];
+        NSNumber *ans = [cc.globalRating objectAtIndex:i];
+        
+        if(ans.integerValue > 0)
+        {
+            grd.selectedValue = ans.integerValue;
+            
+            [tableView selectRowAtIndexPath:[NSIndexPath indexPathForRow:i inSection:2] animated:NO scrollPosition:0];
+        }
+        else
+        {
+            grd.selectedValue = -1;
+        }
+    }
+        
+    // Set selected options
+    for (int i = 0; i < [self.options count]; i++)
+    {
+        NSNumber *ans = [cc.options objectAtIndex:i];
+        
+        if(ans.integerValue > 0)
+        {
+            [tableView selectRowAtIndexPath:[NSIndexPath indexPathForRow:i inSection:1] animated:NO scrollPosition:0];
+        }
+    }
+}
+
+-(void)saveWithSessionId:(int)sessionId candidateGuid:(NSString*)candidateGuid opeartorId:(int)operatorId
+{    
+    NSMutableArray *globans = [[NSMutableArray alloc] initWithCapacity:5];
+    
+    for (int i = 0; i < 5; i++)
+    {
+        ActionSheetPickerGlobalRatingDelegate *delg = [delgs objectAtIndex:i];
+        
+        int ga = [delg selectedValue];
+        
+        [globans addObject:[NSNumber numberWithInt:ga]];
+    }
+    
+    cc.globalRating = globans;
+    
+    [cc saveWithSessionId:sessionId candidateGuid:candidateGuid opeartorId:operatorId caseProcedureId:self.caseId];
+    
+}
+
+-(void)skipped:(int)skipped sessionId:(int)sessionId candidateGuid:(NSString*)candidateGuid opeartorId:(int)operatorId
+{
+    [cc skipped:skipped sessionId:sessionId candidateGuid:candidateGuid opeartorId:operatorId caseProcedureId:self.caseId];
+}
+
+-(BOOL)hasAnswerWithSessionId:(int)sessionId candidateGuid:(NSString*)candidateGuid opeartorId:(int)operatorId
+{
+    cc = [[LLSqlHandler shared] getCandidateCaseProcedureWithSessionId:sessionId candidateGuid:candidateGuid opeartorId:operatorId caseProcedureId:self.caseId];
+    
+    if(cc)
+    {
+        return YES;
+    }
+    else
+    {
+        return NO;
+    }
+}
+
+-(id)initWithId:(int)caseId description:(NSString *)description options:(NSArray *)options index:(int)index
+{
+    if((self = [super init]))
+    {
+        _caseId = caseId;
+        _description = description;
+        _options = options;
+        
+        _index = index;
+        
+        delgs = [NSArray arrayWithObjects:[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"1. Kunnskap om prosedyren"],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"2. Flyt"],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"3. Kommunikasjon"],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"4. Selvtillit/ro "],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"5. Teknisk ferdighet"], nil];
+        
+        cc = [[LLCandidateCaseProcedure alloc] initWithOptionsSize:[self.options count]];
+        
+    }
+    
+    return self;
+}
+
+@end

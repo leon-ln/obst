@@ -1,0 +1,1 @@
+alter table CandidateCase add column skipped int(11) not null default 0;
