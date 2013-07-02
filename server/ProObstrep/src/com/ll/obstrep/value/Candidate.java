@@ -11,6 +11,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import com.ll.obstrep.servlet.Obstrep;
+import com.ll.obstrep.tools.ParseVal;
 
 
 
@@ -61,7 +62,7 @@ public class Candidate {
              
             st = con.prepareStatement("SELECT * FROM Candidate WHERE modified >  ?");
            
-            st.setLong(1, time);
+            st.setString(1, ParseVal.longToDateString(time));
             
             rs = st.executeQuery();
 
@@ -111,7 +112,7 @@ public class Candidate {
             st.setString(2, candidate.getFirstname());
             st.setString(3, candidate.getLastname());
             st.setInt(4, candidate.getHospitalId());
-            st.setTimestamp(5, new Timestamp(1000));
+            st.setTimestamp(5, new Timestamp(candidate.getLastactive()));
             
             st.execute();
 

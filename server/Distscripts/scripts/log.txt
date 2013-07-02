@@ -1932,3 +1932,57 @@ Going to /home/leon/gitspace/obst/server/ProObstquizLib/bin
 Packing all subdirs
 Created ProObstquizLib.jar
 
+Using workspace /home/leon/gitspace/obst/server
+Using workspace /home/leon/gitspace/obst/server
+Creating ProObstquiz.jar
+Found directory ProObstquiz
+Going to /home/leon/gitspace/obst/server/ProObstquiz/bin
+Packing all subdirs
+Created ProObstquiz.jar
+
+Using workspace /home/leon/gitspace/obst/server
+Creating ProObstquizLib.jar
+Found directory ProObstquizLib
+Going to /home/leon/gitspace/obst/server/ProObstquizLib/bin
+Packing all subdirs
+Created ProObstquizLib.jar
+
+Using workspace /home/leon/gitspace/obst/server
+Using workspace /home/leon/gitspace/obst/server
+Creating ProObstquiz.jar
+Found directory ProObstquiz
+Going to /home/leon/gitspace/obst/server/ProObstquiz/bin
+Packing all subdirs
+Created ProObstquiz.jar
+
+Using workspace /home/leon/gitspace/obst/server
+Creating ProObstquizLib.jar
+Found directory ProObstquizLib
+Going to /home/leon/gitspace/obst/server/ProObstquizLib/bin
+Packing all subdirs
+Created ProObstquizLib.jar
+
+Using workspace /home/leon/gitspace/obst/server
+Using workspace /home/leon/gitspace/obst/server
+Creating ProObstrep.jar
+Found directory ProObstrep
+Going to /home/leon/gitspace/obst/server/ProObstrep/bin
+Packing all subdirs
+Created ProObstrep.jar
+
+Using workspace /home/leon/gitspace/obst/server
+Using workspace /home/leon/gitspace/obst/server
+Creating ProObstrep.jar
+Found directory ProObstrep
+Going to /home/leon/gitspace/obst/server/ProObstrep/bin
+Packing all subdirs
+Created ProObstrep.jar
+
+Using workspace /home/leon/gitspace/obst/server
+Using workspace /home/leon/gitspace/obst/server
+Creating ProObstrep.jar
+Found directory ProObstrep
+Going to /home/leon/gitspace/obst/server/ProObstrep/bin
+Packing all subdirs
+Created ProObstrep.jar
+
