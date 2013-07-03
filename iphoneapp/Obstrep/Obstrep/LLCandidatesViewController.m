@@ -67,6 +67,9 @@
     self.detailViewController = (LLCaseViewController *)[[self.splitViewController.viewControllers lastObject] topViewController];
     
     self.title = @"Kandidater";
+    
+    [_candidates sortUsingSelector:@selector(comparePrio:)];
+    [self.tableView reloadData];
 }
 
 -(void)updateView
