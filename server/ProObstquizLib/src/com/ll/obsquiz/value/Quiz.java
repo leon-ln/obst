@@ -51,9 +51,11 @@ public class Quiz {
 			}
 			else
 			{
+				quiz.cindex = getNextQuizIndex();
+				
 				st = con.prepareStatement("INSERT INTO Quiz(deployed,enabled,name, cindex, numquestions) values(?,?,?,?,?)", Statement.RETURN_GENERATED_KEYS);
-				st.setInt(5, quiz.cindex);
-				st.setInt(4, quiz.numquestions);
+				st.setInt(4, quiz.cindex);
+				st.setInt(5, quiz.numquestions);
 			}
 			st.setBoolean(1, quiz.deployed);
 			st.setBoolean(2, quiz.enabled);
@@ -67,9 +69,9 @@ public class Quiz {
 				if(rs.next())
 				{
 					quiz.quizid = rs.getInt(1);
-					st = con.prepareStatement("UPDATE Quiz set cindex=? WHERE quiz_id = ?");
-					st.setInt(1, quiz.quizid);
-					st.setInt(2, quiz.quizid);
+//					st = con.prepareStatement("UPDATE Quiz set cindex=? WHERE quiz_id = ?");
+//					st.setInt(1, quiz.quizid);
+//					st.setInt(2, quiz.quizid);
 				}
 				
 			}
@@ -111,29 +113,52 @@ public class Quiz {
 
 			if(superuser)
 			{
-				st = con.prepareStatement("SELECT q.*, count(qu.quiz_id) as realnumquestions FROM Quiz as q, Question as qu WHERE q.quiz_id = qu.quiz_id group by qu.quiz_id");
+				st = con.prepareStatement("SELECT * from Quiz");
+//				st = con.prepareStatement("SELECT q.*, count(qu.quiz_id) as realnumquestions FROM Quiz as q, Question as qu WHERE q.quiz_id = qu.quiz_id group by qu.quiz_id");
+				rs = st.executeQuery();
+
+				System.err.println("Super users get quizes");
+				
+				while (rs.next()) 
+				{
+					Quiz q = new Quiz();
+					q.deployed = rs.getBoolean("deployed");
+					q.enabled = rs.getBoolean("enabled");
+					q.modified = rs.getTimestamp("modified").getTime();
+					q.name = rs.getString("name");
+					q.quizid = rs.getInt("quiz_id");
+					q.cindex = rs.getInt("cindex");
+					q.numquestions = rs.getInt("numquestions");
+
+					quizes.add(q);
+				}
 			}
 			else
 			{
 				st = con.prepareStatement("SELECT q.*, count(qu.quiz_id) as realnumquestions FROM Quiz as q, Question as qu WHERE  q.deployed = ? AND q.modified > ? AND q.quiz_id = qu.quiz_id group by qu.quiz_id");
 				st.setBoolean(1, true);
 				st.setString(2, ParseVal.longToDateString(lastSync));
-			}
-			rs = st.executeQuery();
+				
+				rs = st.executeQuery();
 
-			while (rs.next()) 
-			{
-				Quiz q = new Quiz();
-				q.deployed = rs.getBoolean("deployed");
-				q.enabled = rs.getBoolean("enabled");
-				q.modified = rs.getTimestamp("modified").getTime();
-				q.name = rs.getString("name");
-				q.quizid = rs.getInt("quiz_id");
-				q.cindex = rs.getInt("cindex");
-				q.numquestions = rs.getInt("realnumquestions");
+				System.err.println("Regular users get quizes");
 
-				quizes.add(q);
+				
+				while (rs.next()) 
+				{
+					Quiz q = new Quiz();
+					q.deployed = rs.getBoolean("deployed");
+					q.enabled = rs.getBoolean("enabled");
+					q.modified = rs.getTimestamp("modified").getTime();
+					q.name = rs.getString("name");
+					q.quizid = rs.getInt("quiz_id");
+					q.cindex = rs.getInt("cindex");
+					q.numquestions = rs.getInt("realnumquestions");
+
+					quizes.add(q);
+				}
 			}
+			
 		} 
 		finally 
 		{
@@ -202,6 +227,47 @@ public class Quiz {
 		}
 
 		return quizes;    
+	}
+	
+	public static int getNextQuizIndex()
+	{
+		Connection con = null;
+		PreparedStatement st = null;
+		ResultSet rs = null;
+
+		try {
+			con = DriverManager.getConnection(DataBaseSettings.url, DataBaseSettings.user, DataBaseSettings.pwd);
+
+			st = con.prepareStatement("SELECT MAX(cindex) FROM Quiz");
+
+			rs = st.executeQuery();
+
+			if (rs.next()) 
+			{
+				return rs.getInt(1) + 1;
+			}
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} finally {
+			try {
+				if (rs != null) {
+					rs.close();
+				}
+				if (st != null) {
+					st.close();
+				}
+				if (con != null) {
+					con.close();
+				}
+
+			} catch (SQLException ex) {
+				Logger lgr = Logger.getLogger("");
+				lgr.log(Level.WARNING, ex.getMessage(), ex);
+			}
+		}
+
+		return -1;    
 	}
 
 	public int getQuizid() {

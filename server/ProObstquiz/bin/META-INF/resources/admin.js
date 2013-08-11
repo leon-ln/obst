@@ -40,7 +40,7 @@ function addQuiz()
 function updateQuizTable()
 {
 
-	$.getJSON('http://obstrep.2ldev.com/obstquiz/obstquiz.ap?action=pullquizes', 
+	$.getJSON('http://obstrep.2ldev.com/obstquiz2/obstquiz.ap?action=pullquizes', 
 			
 			function(data) {
 				
@@ -184,7 +184,7 @@ function selectQuestion(quizid, questionid, caller)
 	
 	drawQuizQuestions();
 	
-	$.getJSON('http://obstrep.2ldev.com/obstquiz/obstquiz.ap?action=pullquestion&quizid='+quizid+'&questionid='+questionid, 
+	$.getJSON('http://obstrep.2ldev.com/obstquiz2/obstquiz.ap?action=pullquestion&quizid='+quizid+'&questionid='+questionid, 
 	
 	//Loading Quiz Question
 	function(data) {
@@ -219,7 +219,7 @@ function selectQuestion(quizid, questionid, caller)
 	});
 	
 	//Loading Question options
-	$.getJSON('http://obstrep.2ldev.com/obstquiz/obstquiz.ap?action=pullquestionoptionsbyquestion&questionid='+questionid, 
+	$.getJSON('http://obstrep.2ldev.com/obstquiz2/obstquiz.ap?action=pullquestionoptionsbyquestion&questionid='+questionid, 
 			
 			function(data) {
 		  		var items = [];
@@ -273,7 +273,7 @@ function selectQuestion(quizid, questionid, caller)
 				}
 				
 				//Loading Question Answers
-				$.getJSON('http://obstrep.2ldev.com/obstquiz/obstquiz.ap?action=pullquestionanswersbyquestion&questionid='+questionid, 
+				$.getJSON('http://obstrep.2ldev.com/obstquiz2/obstquiz.ap?action=pullquestionanswersbyquestion&questionid='+questionid, 
 						
 						function(data) {
 					  		var items = [];
@@ -305,7 +305,7 @@ function selectQuiz(id, questionid)
 	
 	$(".liqselected").attr('class', 'liq');
 	clearQuizQuestions();
-	$.getJSON('http://obstrep.2ldev.com/obstquiz/obstquiz.ap?action=pullquiz&quizid='+id, 
+	$.getJSON('http://obstrep.2ldev.com/obstquiz2/obstquiz.ap?action=pullquiz&quizid='+id, 
 			
 			function(data) {
 		  		var items = [];
@@ -338,7 +338,7 @@ function selectQuiz(id, questionid)
 		  		
 				console.log(items.join(''));
 				
-				$.getJSON('http://obstrep.2ldev.com/obstquiz/obstquiz.ap?action=pullquestionsbyquiz&quizid='+id, 
+				$.getJSON('http://obstrep.2ldev.com/obstquiz2/obstquiz.ap?action=pullquestionsbyquiz&quizid='+id, 
 						
 						function(data) {
 					  		var items = [];
@@ -390,7 +390,7 @@ $.ajaxSetup({
 	401: function(){
 	 
 	// Redirec the to the login page.
-	location.href = "http://obstrep.2ldev.com/obstquiz/admin.jsp";
+	location.href = "http://obstrep.2ldev.com/obstquiz2/admin.jsp";
 	 
 	}
 	}

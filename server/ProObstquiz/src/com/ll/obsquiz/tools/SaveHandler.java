@@ -145,6 +145,12 @@ Value: on
 			Question.save(question);
 //			System.err.println("Saved: " + question.getQuestionid());
 
+			/*
+			 * Setting the correcy amount of Questions for a quiz
+			 */
+			quiz.setNumquestions(Question.getQuizQuestions(quiz.getQuizid()).size());
+			Quiz.save(quiz);
+			
 			ArrayList<QuestionOption> qosFromDb = QuestionOption.getQuestionOptionsByQuestion(question.getQuestionid());
 			HashMap<Integer, QuestionOption> qosMap = new HashMap<Integer, QuestionOption>();
 			ArrayList<QuestionAnswer> qasFromDb = QuestionAnswer.getQuestionAnswersByQuestion(question.getQuestionid());
@@ -152,6 +158,8 @@ Value: on
 
 			int nextOptionId = 0;
 
+		
+			
 			/**
 			 * todo: In the future when deleting an option, 
 			 * we must run through every answer an update answer_id
