@@ -10,6 +10,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import com.ll.obstrep.servlet.Obstrep;
+import com.ll.obstrep.tools.ParseVal;
 
 public class CandidateCaseHead {
 
@@ -85,7 +86,8 @@ public class CandidateCaseHead {
             st = con.prepareStatement("SELECT * FROM CandidateCaseHead WHERE operator_id = ? AND modified > ? AND devicesession_guid NOT LIKE ?");
             
             st.setInt(1, operatorid);
-            st.setLong(2, lastupdated);
+            //st.setLong(2, lastupdated);
+            st.setString(2, ParseVal.longToDateString(lastupdated));
             st.setString(3, session);
             
             rs = st.executeQuery();

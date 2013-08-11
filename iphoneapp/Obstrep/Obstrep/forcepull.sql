@@ -1,0 +1,1 @@
+update LastPull set lastpull = 0;

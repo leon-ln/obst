@@ -1,0 +1,1 @@
+alter table Session add column cindex INTEGER NOT NULL default 0;

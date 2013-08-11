@@ -10,6 +10,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import com.ll.obstrep.servlet.Obstrep;
+import com.ll.obstrep.tools.ParseVal;
 
 public class CandidateCaseProcedureOption {
 
@@ -95,7 +96,8 @@ public class CandidateCaseProcedureOption {
 					"o.candidate_guid LIKE p.candidate_guid AND o.caseprocedure_id = p.caseprocedure_id");
 
 			st.setInt(1, operatorid);
-			st.setLong(2, lastupdated);
+//			st.setLong(2, lastupdated);
+			st.setString(2, ParseVal.longToDateString(lastupdated));
 			st.setString(3, session);
 
 			rs = st.executeQuery();
