@@ -41,22 +41,24 @@ public class Quiz {
 
 		try {
 			con = DriverManager.getConnection(DataBaseSettings.url, DataBaseSettings.user, DataBaseSettings.pwd);
-
+			
 			if(quiz.quizid > 0)
 			{
-				st = con.prepareStatement("UPDATE Quiz set deployed=?, enabled=?, name=? WHERE quiz_id=?");
-				st.setInt(4, quiz.quizid);
+				st = con.prepareStatement("UPDATE Quiz set deployed=?, enabled=?, name=?, numquestions=? WHERE quiz_id=?");
+				st.setInt(5, quiz.quizid);
+				st.setInt(4, quiz.numquestions);
 
 			}
 			else
 			{
-				st = con.prepareStatement("INSERT INTO Quiz(deployed,enabled,name) values(?,?,?)", Statement.RETURN_GENERATED_KEYS);
+				st = con.prepareStatement("INSERT INTO Quiz(deployed,enabled,name, cindex, numquestions) values(?,?,?,?,?)", Statement.RETURN_GENERATED_KEYS);
+				st.setInt(5, quiz.cindex);
+				st.setInt(4, quiz.numquestions);
 			}
 			st.setBoolean(1, quiz.deployed);
 			st.setBoolean(2, quiz.enabled);
 			st.setString(3, quiz.name);
-
-
+			
 			st.execute();
 
 			if(quiz.quizid < 1)
@@ -65,7 +67,11 @@ public class Quiz {
 				if(rs.next())
 				{
 					quiz.quizid = rs.getInt(1);
+					st = con.prepareStatement("UPDATE Quiz set cindex=? WHERE quiz_id = ?");
+					st.setInt(1, quiz.quizid);
+					st.setInt(2, quiz.quizid);
 				}
+				
 			}
 
 

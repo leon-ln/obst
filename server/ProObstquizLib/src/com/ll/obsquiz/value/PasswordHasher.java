@@ -154,5 +154,6 @@ public class PasswordHasher
 		System.out.println("hash: " + new BigInteger("003ff", 16).toString(16));
 
 
+		System.err.println("Correct:" + isCorrect("123abc", "7096a44ca1b9f2def20fadca3ecbe7fc", "d5f39039103564b2bd108af965c8113339e7087a6a266a71aa7e4f868340c67e"));
 	}
 }

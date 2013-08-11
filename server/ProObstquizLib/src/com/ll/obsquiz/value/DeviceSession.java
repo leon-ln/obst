@@ -136,5 +136,6 @@ public class DeviceSession {
 		{
 			System.out.println("GUID: " + UUID.randomUUID().toString());
 		}
+		
 	}
 }
