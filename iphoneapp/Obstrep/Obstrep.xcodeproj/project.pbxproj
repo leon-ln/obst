@@ -59,6 +59,7 @@
 		35FC0B9316C729140019CE26 /* LLJsonHandler.h in Resources */ = {isa = PBXBuildFile; fileRef = 35FC0B9216C729140019CE26 /* LLJsonHandler.h */; };
 		35FC0B9916C72AF60019CE26 /* LLUtil.h in Resources */ = {isa = PBXBuildFile; fileRef = 35FC0B9816C72AF60019CE26 /* LLUtil.h */; };
 		35FC0B9D16C730510019CE26 /* ActionSheetPicker.h in Resources */ = {isa = PBXBuildFile; fileRef = 35FC0B9C16C730510019CE26 /* ActionSheetPicker.h */; };
+		35FF2A0517E7AAD9002E3AB8 /* ActionSheetPickerMasteryRatingDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 35FF2A0417E7AAD9002E3AB8 /* ActionSheetPickerMasteryRatingDelegate.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -148,6 +149,8 @@
 		35FC0B9216C729140019CE26 /* LLJsonHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLJsonHandler.h; sourceTree = "<group>"; };
 		35FC0B9816C72AF60019CE26 /* LLUtil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLUtil.h; sourceTree = "<group>"; };
 		35FC0B9C16C730510019CE26 /* ActionSheetPicker.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = ActionSheetPicker.h; path = Pickers/ActionSheetPicker.h; sourceTree = "<group>"; };
+		35FF2A0317E7AAD9002E3AB8 /* ActionSheetPickerMasteryRatingDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ActionSheetPickerMasteryRatingDelegate.h; sourceTree = "<group>"; };
+		35FF2A0417E7AAD9002E3AB8 /* ActionSheetPickerMasteryRatingDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ActionSheetPickerMasteryRatingDelegate.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -193,6 +196,8 @@
 		353D226B15D2CAB80094FA4B /* ActionPicker */ = {
 			isa = PBXGroup;
 			children = (
+				35FF2A0317E7AAD9002E3AB8 /* ActionSheetPickerMasteryRatingDelegate.h */,
+				35FF2A0417E7AAD9002E3AB8 /* ActionSheetPickerMasteryRatingDelegate.m */,
 				35C0DD7115D2D7A400BD5361 /* ActionSheetPickerStationPositionDelegate.h */,
 				35C0DD6215D2D72500BD5361 /* ActionSheetPickerStationPositionDelegate.m */,
 				3504401716D6989700F7216A /* ActionSheetPickerGlobalRatingDelegate.h */,
@@ -472,6 +477,7 @@
 				35781C4B16D9487300E69C90 /* LLDbCaseProcedure.m in Sources */,
 				35781C4E16D9494A00E69C90 /* LLDbCaseProcedureOption.m in Sources */,
 				3544BCD81722DD6B0059AFA1 /* LLDbSession.m in Sources */,
+				35FF2A0517E7AAD9002E3AB8 /* ActionSheetPickerMasteryRatingDelegate.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

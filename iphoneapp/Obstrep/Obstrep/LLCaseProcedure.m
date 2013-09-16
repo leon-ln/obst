@@ -8,6 +8,7 @@
 
 #import "LLCaseProcedure.h"
 #import "ActionSheetPickerGlobalRatingDelegate.h"
+#import "ActionSheetPickerMasteryRatingDelegate.h"
 #import "LLCandidateCaseProcedure.h"
 #import "LLSqlHandler.h"
 #import "LLUtil.h"
@@ -39,6 +40,10 @@
     {
         return 5;
     }
+    else if(section == 3)
+    {
+        return 1;
+    }
     else
     {
         NSLog(@"Unknown section in LLCaseProcedure: %i", section);
@@ -48,7 +53,7 @@
 
 -(int)getNumSections
 {
-    return 3;
+    return 4;
 }
 
 -(NSString*)getNameForSecion:(int)section
@@ -64,6 +69,10 @@
     else if(section == 2)
     {
         return @"Global rating";
+    }
+    else if(section == 3)
+    {
+        return @"Mastery";
     }
     else
     {
@@ -110,6 +119,11 @@
         [cell setUserInteractionEnabled:YES];
         cell.textLabel.textAlignment = UITextAlignmentCenter;
     }
+    else if(indexPath.section == 3)
+    {
+        [cell setUserInteractionEnabled:YES];
+        cell.textLabel.textAlignment = UITextAlignmentCenter;
+    }
     
     return cell;
     
@@ -126,6 +140,19 @@
         if(delg.selectedValue < 0)
         {
             delg.selectedValue = 3;
+        }
+        
+        [ActionSheetCustomPicker showPickerWithTitle:delg.name delegate:delg showCancelButton:NO origin:cell];
+    }
+    if (indexPath.section == 3)
+    {
+        UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
+        
+        ActionSheetPickerGlobalRatingDelegate *delg = [delgs objectAtIndex:5];
+        
+        if(delg.selectedValue < 0)
+        {
+            delg.selectedValue = 0;
         }
         
         [ActionSheetCustomPicker showPickerWithTitle:delg.name delegate:delg showCancelButton:NO origin:cell];
@@ -179,9 +206,22 @@
         
         return delg.name;
     }
+    else if(section == 3)
+    {
+        ActionSheetPickerMasteryRatingDelegate *delg = [delgs objectAtIndex:5];
+        
+        int selectedVal = [delg selectedValue];
+        
+        if(selectedVal > 0)
+        {
+            return [NSString stringWithFormat:@"%@: %i",delg.name,selectedVal];
+        }
+        
+        return delg.name;
+    }
     else
     {
-        NSLog(@"Unknown section in LLCaseHead: %i", section);
+        NSLog(@"Unknown section in LLCaseProcedure: %i", section);
         return nil;
     }
 }
@@ -195,14 +235,15 @@
         cc = [[LLCandidateCaseProcedure alloc] initWithOptionsSize:[self.options count]];
     }
     
-    if([cc.options count] != [self.options count] || [cc.globalRating count] != 5)
+    /* Support old global rating that had 5, now has 6 with mastery tacked on */
+    if([cc.options count] != [self.options count] || ([cc.globalRating count] != 6 && [cc.globalRating count] != 5))
     {
         NSLog(@"Old options/global rating does not match new. Resetting");
         cc = [[LLCandidateCaseProcedure alloc] initWithOptionsSize:[self.options count]];
     }
     
     // Set global rating
-    assert([cc.globalRating count] == 5);
+    assert(([cc.globalRating count] == 5 || [cc.globalRating count] == 6));
         
     for (int i = 0; i < 5; i++)
     {
@@ -214,6 +255,23 @@
             grd.selectedValue = ans.integerValue;
             
             [tableView selectRowAtIndexPath:[NSIndexPath indexPathForRow:i inSection:2] animated:NO scrollPosition:0];
+        }
+        else
+        {
+            grd.selectedValue = -1;
+        }
+    }
+    
+    if([cc.globalRating count] == 6)
+    {
+        ActionSheetPickerGlobalRatingDelegate *grd = [delgs objectAtIndex:5];
+        NSNumber *ans = [cc.globalRating objectAtIndex:5];
+        
+        if(ans.integerValue > 0)
+        {
+            grd.selectedValue = ans.integerValue;
+            
+            [tableView selectRowAtIndexPath:[NSIndexPath indexPathForRow:0 inSection:3] animated:NO scrollPosition:0];
         }
         else
         {
@@ -235,8 +293,9 @@
 
 -(void)saveWithSessionId:(int)sessionId candidateGuid:(NSString*)candidateGuid opeartorId:(int)operatorId
 {    
-    NSMutableArray *globans = [[NSMutableArray alloc] initWithCapacity:5];
+    NSMutableArray *globans = [[NSMutableArray alloc] initWithCapacity:6];
     
+    /* Save global rating */
     for (int i = 0; i < 5; i++)
     {
         ActionSheetPickerGlobalRatingDelegate *delg = [delgs objectAtIndex:i];
@@ -245,6 +304,15 @@
         
         [globans addObject:[NSNumber numberWithInt:ga]];
     }
+    
+    /* Save rating */
+    ActionSheetPickerMasteryRatingDelegate *delg = [delgs objectAtIndex:5];
+    
+    int ga = [delg selectedValue];
+    
+    [globans addObject:[NSNumber numberWithInt:ga]];
+    
+    
     
     cc.globalRating = globans;
     
@@ -281,7 +349,7 @@
         
         _index = index;
         
-        delgs = [NSArray arrayWithObjects:[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"1. Kunnskap om prosedyren"],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"2. Flyt"],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"3. Kommunikasjon"],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"4. Selvtillit/ro "],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"5. Teknisk ferdighet"], nil];
+        delgs = [NSArray arrayWithObjects:[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"1. Kunnskap om prosedyren"],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"2. Flyt"],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"3. Kommunikasjon"],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"4. Selvtillit/ro "],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"5. Teknisk ferdighet"],[[ActionSheetPickerMasteryRatingDelegate alloc] initWithName:@"Mestringsnivå"], nil];
         
         cc = [[LLCandidateCaseProcedure alloc] initWithOptionsSize:[self.options count]];
         
