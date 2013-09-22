@@ -14,6 +14,7 @@
 #import "LLSqlHandler.h"
 #import "LLCommunicationHandler.h"
 
+
 @implementation LLCandidateCaseProcedure
 
 @synthesize globalRating = _globalRating, options = _options, skipped = _skipped;

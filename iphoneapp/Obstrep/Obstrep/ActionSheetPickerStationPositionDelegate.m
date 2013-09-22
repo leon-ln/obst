@@ -48,7 +48,11 @@
 
 - (void)actionSheetPickerDidSucceed:(AbstractActionSheetPicker *)actionSheetPicker origin:(id)origin
 {    
-    if ([origin respondsToSelector:@selector(setText:)]) {
+    if([origin respondsToSelector:@selector(setHTMLString:)])
+    {
+        [origin performSelector:@selector(setHTMLString:) withObject:[NSString stringWithFormat:@"<span style=\"font-size:14pt;\">%@ --- %@</span>", strSelectedStation, strSelectedPosition]];
+    }
+    else if ([origin respondsToSelector:@selector(setText:)]) {
         [origin performSelector:@selector(setText:) withObject:[NSString stringWithFormat:@"%@ --- %@", strSelectedStation, strSelectedPosition]];
     }
 }

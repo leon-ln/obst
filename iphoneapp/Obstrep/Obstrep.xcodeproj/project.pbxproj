@@ -41,6 +41,12 @@
 		357C6A4815DD0876002D45AA /* iPhoneIcon_Big.png in Resources */ = {isa = PBXBuildFile; fileRef = 357C6A4715DD0876002D45AA /* iPhoneIcon_Big.png */; };
 		357C6A4A15DD089F002D45AA /* iPhoneIcon_Small.png in Resources */ = {isa = PBXBuildFile; fileRef = 357C6A4915DD089F002D45AA /* iPhoneIcon_Small.png */; };
 		357C6A4C15DD08E9002D45AA /* iPhoneIcon_Medium.png in Resources */ = {isa = PBXBuildFile; fileRef = 357C6A4B15DD08E9002D45AA /* iPhoneIcon_Medium.png */; };
+		3581F4FE17EF557800CD42E4 /* libDTCoreText.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 3581F4FD17EF557800CD42E4 /* libDTCoreText.a */; settings = {ATTRIBUTES = (Required, ); }; };
+		3581F50017EF56C600CD42E4 /* libxml2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 3581F4FF17EF56C600CD42E4 /* libxml2.dylib */; };
+		3581F50217EF56DF00CD42E4 /* CoreText.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3581F50117EF56DF00CD42E4 /* CoreText.framework */; };
+		3581F50417EF570500CD42E4 /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3581F50317EF570500CD42E4 /* ImageIO.framework */; };
+		3581F50617EF571A00CD42E4 /* MobileCoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3581F50517EF571A00CD42E4 /* MobileCoreServices.framework */; };
+		3581F50817EF5A5100CD42E4 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3581F50717EF5A5100CD42E4 /* QuartzCore.framework */; };
 		3585304316D297F600B4B3AF /* LLSessionsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 3585304216D297F600B4B3AF /* LLSessionsViewController.m */; };
 		3585304616D2B03100B4B3AF /* LLCaseTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 3585304516D2B03100B4B3AF /* LLCaseTableViewController.m */; };
 		35984CD715D911FE00C8394A /* LLCommunicationHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 35984CD615D911FE00C8394A /* LLCommunicationHandler.m */; };
@@ -123,6 +129,12 @@
 		357C6A4715DD0876002D45AA /* iPhoneIcon_Big.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = iPhoneIcon_Big.png; path = ../iPhoneIcon_Big.png; sourceTree = "<group>"; };
 		357C6A4915DD089F002D45AA /* iPhoneIcon_Small.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = iPhoneIcon_Small.png; path = ../iPhoneIcon_Small.png; sourceTree = "<group>"; };
 		357C6A4B15DD08E9002D45AA /* iPhoneIcon_Medium.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = iPhoneIcon_Medium.png; path = ../iPhoneIcon_Medium.png; sourceTree = "<group>"; };
+		3581F4FD17EF557800CD42E4 /* libDTCoreText.a */ = {isa = PBXFileReference; lastKnownFileType = file; name = libDTCoreText.a; path = "../Externals/DTCoreText/build/Release-iphoneos/libDTCoreText.a"; sourceTree = "<group>"; };
+		3581F4FF17EF56C600CD42E4 /* libxml2.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libxml2.dylib; path = usr/lib/libxml2.dylib; sourceTree = SDKROOT; };
+		3581F50117EF56DF00CD42E4 /* CoreText.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreText.framework; path = System/Library/Frameworks/CoreText.framework; sourceTree = SDKROOT; };
+		3581F50317EF570500CD42E4 /* ImageIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ImageIO.framework; path = System/Library/Frameworks/ImageIO.framework; sourceTree = SDKROOT; };
+		3581F50517EF571A00CD42E4 /* MobileCoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MobileCoreServices.framework; path = System/Library/Frameworks/MobileCoreServices.framework; sourceTree = SDKROOT; };
+		3581F50717EF5A5100CD42E4 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
 		3585304116D297F600B4B3AF /* LLSessionsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLSessionsViewController.h; sourceTree = "<group>"; };
 		3585304216D297F600B4B3AF /* LLSessionsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLSessionsViewController.m; sourceTree = "<group>"; };
 		3585304416D2B03100B4B3AF /* LLCaseTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLCaseTableViewController.h; sourceTree = "<group>"; };
@@ -158,6 +170,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3581F4FE17EF557800CD42E4 /* libDTCoreText.a in Frameworks */,
+				3581F50817EF5A5100CD42E4 /* QuartzCore.framework in Frameworks */,
+				3581F50617EF571A00CD42E4 /* MobileCoreServices.framework in Frameworks */,
+				3581F50217EF56DF00CD42E4 /* CoreText.framework in Frameworks */,
+				3581F50417EF570500CD42E4 /* ImageIO.framework in Frameworks */,
+				3581F50017EF56C600CD42E4 /* libxml2.dylib in Frameworks */,
 				35F3F23C16C6F9BA007BD383 /* libObstlib.a in Frameworks */,
 				3525A6D615DF00DD00262061 /* MessageUI.framework in Frameworks */,
 				35D222FE15D7C77F0000D887 /* libsqlite3.0.dylib in Frameworks */,
@@ -241,6 +259,12 @@
 		356C1C7815D28B5000D67D5D /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				3581F50717EF5A5100CD42E4 /* QuartzCore.framework */,
+				3581F50517EF571A00CD42E4 /* MobileCoreServices.framework */,
+				3581F50317EF570500CD42E4 /* ImageIO.framework */,
+				3581F50117EF56DF00CD42E4 /* CoreText.framework */,
+				3581F4FF17EF56C600CD42E4 /* libxml2.dylib */,
+				3581F4FD17EF557800CD42E4 /* libDTCoreText.a */,
 				35F3F23B16C6F9BA007BD383 /* libObstlib.a */,
 				3525A6D515DF00DD00262061 /* MessageUI.framework */,
 				35D222FD15D7C77F0000D887 /* libsqlite3.0.dylib */,
@@ -567,11 +591,11 @@
 				GCC_PREFIX_HEADER = "Obstrep/Obstrep-Prefix.pch";
 				INFOPLIST_FILE = "Obstrep/Obstrep-Info.plist";
 				ONLY_ACTIVE_ARCH = NO;
-				OTHER_LDFLAGS = "";
+				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
-				"USER_HEADER_SEARCH_PATHS[arch=*]" = "$(BUILT_PRODUCTS_DIR)/**";
+				"USER_HEADER_SEARCH_PATHS[arch=*]" = "$(BUILT_PRODUCTS_DIR)/** ../Externals/DTCoreText/Core/**";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Debug;
@@ -585,11 +609,11 @@
 				GCC_PREFIX_HEADER = "Obstrep/Obstrep-Prefix.pch";
 				INFOPLIST_FILE = "Obstrep/Obstrep-Info.plist";
 				ONLY_ACTIVE_ARCH = NO;
-				OTHER_LDFLAGS = "";
+				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
-				"USER_HEADER_SEARCH_PATHS[arch=*]" = "$(BUILT_PRODUCTS_DIR)/**";
+				"USER_HEADER_SEARCH_PATHS[arch=*]" = "$(BUILT_PRODUCTS_DIR)/** ../Externals/DTCoreText/Core/**";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Release;
