@@ -33,7 +33,7 @@
     
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
         self.clearsSelectionOnViewWillAppear = NO;
-        self.contentSizeForViewInPopover = CGSizeMake(320.0, 600.0);
+        //self.contentSizeForViewInPopover = CGSizeMake(320.0, 600.0);
     }
     
     [super awakeFromNib];
@@ -221,13 +221,13 @@
         [mailController addAttachmentData:logData mimeType:@"text/text" fileName:@"consolelog.txt"];
         
         
-        [self presentModalViewController:mailController animated:YES];
+        [self presentViewController:mailController animated:YES completion:nil];
     }
 }
 
 -(void)mailComposeController:(MFMailComposeViewController*)controller didFinishWithResult:(MFMailComposeResult)result error:(NSError*)error
 {
-    [self dismissModalViewControllerAnimated:YES];
+    [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 
