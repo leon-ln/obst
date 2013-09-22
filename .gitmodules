@@ -1,0 +1,3 @@
+[submodule "iphoneapp/Externals/DTCoreText"]
+	path = iphoneapp/Externals/DTCoreText
+	url = https://github.com/Cocoanetics/DTCoreText.git
