@@ -128,11 +128,8 @@
     
 	if (!cell)
 	{
-		if (!cell)
-		{
-			cell = [[DTAttributedTextCell alloc] initWithReuseIdentifier:questionTextCell];
-		}
-        
+        cell = [[DTAttributedTextCell alloc] initWithReuseIdentifier:questionTextCell];
+		
 		cell.hasFixedRowHeight = NO;
         
         [cellCache setObject:cell forKey:key];
@@ -179,7 +176,7 @@
     {
         UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
         
-        ActionSheetPickerGlobalRatingDelegate *delg = [delgs objectAtIndex:5];
+        ActionSheetPickerMasteryRatingDelegate *delg = [delgs objectAtIndex:5];
         
         if(delg.selectedValue < 0)
         {
@@ -206,6 +203,7 @@
 {
     DTAttributedTextCell *cell = (DTAttributedTextCell *)[self tableView:tableView preparedCellForIndexPath:indexPath];
     
+    NSLog(@"FUUUUUUUUUUUUUUUUUU: %f %i", [cell requiredRowHeightInTableView:tableView], rand());
 	return [cell requiredRowHeightInTableView:tableView];
 }
 
@@ -240,7 +238,8 @@
         
         if(selectedVal > 0)
         {
-            return [NSString stringWithFormat:@"%@: %i",delg.name,selectedVal];
+            //return [NSString stringWithFormat:@"%@: %i",delg.name,selectedVal];
+            return [delg titleForSelectedRow];
         }
         
         return delg.name;
@@ -290,7 +289,7 @@
     
     if([cc.globalRating count] == 6)
     {
-        ActionSheetPickerGlobalRatingDelegate *grd = [delgs objectAtIndex:5];
+        ActionSheetPickerMasteryRatingDelegate *grd = [delgs objectAtIndex:5];
         NSNumber *ans = [cc.globalRating objectAtIndex:5];
         
         if(ans.integerValue > 0)

@@ -15,5 +15,7 @@
 @property (strong) NSString *name;
 
 - (id)initWithName:(NSString*)pickerName;
+- (NSString *)titleForRow:(int)row;
+- (NSString*)titleForSelectedRow;
 
 @end

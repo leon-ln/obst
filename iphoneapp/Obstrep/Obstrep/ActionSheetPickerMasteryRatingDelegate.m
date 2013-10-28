@@ -36,10 +36,10 @@
 {
     if([origin respondsToSelector:@selector(setHTMLString:)])
     {
-        [origin performSelector:@selector(setHTMLString:) withObject:[NSString stringWithFormat:@"<span style=\"font-size:14pt;\">%@: %i</span>", self.name, selectedValue]];
+        [origin performSelector:@selector(setHTMLString:) withObject:[NSString stringWithFormat:@"<span style=\"font-size:14pt;\">%@</span>", self.titleForSelectedRow]];
     }
     else if ([origin respondsToSelector:@selector(setText:)]) {
-        [origin performSelector:@selector(setText:) withObject:[NSString stringWithFormat:@"%@: %i", self.name, selectedValue]];
+        [origin performSelector:@selector(setText:) withObject:[NSString stringWithFormat:@"%@", self.titleForSelectedRow]];
     }
 }
 
@@ -80,6 +80,11 @@
 // If you return back a different object, the old one will be released. the view will be centered in the row rect
 - (NSString *)pickerView:(UIPickerView *)pickerView titleForRow:(NSInteger)row forComponent:(NSInteger)component
 {
+    return [self titleForRow:row];
+}
+
+-(NSString *)titleForRow:(int)row
+{
     switch (row)
     {
         case 0: return @"1. Kan assistere";
@@ -89,6 +94,11 @@
         case 4: return @"5. Kunne utført prosedyren alene uten supervisjon.";
     }
     return nil;
+}
+
+-(NSString*)titleForSelectedRow
+{
+    return [self titleForRow:selectedValue-1];
 }
 
 /////////////////////////////////////////////////////////////////////////
