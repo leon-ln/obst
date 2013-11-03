@@ -10,7 +10,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import com.ll.obstrep.servlet.Obstrep;
-import com.ll.obstrep.tools.ParseVal;
 
 public class CandidateCaseProcedureOption {
 
@@ -91,13 +90,12 @@ public class CandidateCaseProcedureOption {
 			con = DriverManager.getConnection(Obstrep.url, Obstrep.user, Obstrep.pwd);
 
 			st = con.prepareStatement("SELECT o.* FROM CandidateCaseProcedureOption as o, CandidateCaseProcedure as p " +
-					"WHERE p.operator_id = ? AND p.modified > ? AND p.devicesession_guid NOT LIKE ? AND " +
+					"WHERE p.operator_id = ? AND o.synced > ? AND p.devicesession_guid NOT LIKE ? AND " +
 					"o.session_id LIKE p.session_id AND o.operator_id = p.operator_id AND " +
 					"o.candidate_guid LIKE p.candidate_guid AND o.caseprocedure_id = p.caseprocedure_id");
 
 			st.setInt(1, operatorid);
-//			st.setLong(2, lastupdated);
-			st.setString(2, ParseVal.longToDateString(lastupdated));
+			st.setLong(2, lastupdated);
 			st.setString(3, session);
 
 			rs = st.executeQuery();

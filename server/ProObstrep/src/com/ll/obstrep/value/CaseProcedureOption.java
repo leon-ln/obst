@@ -11,72 +11,93 @@ import java.util.logging.Logger;
 
 import com.ll.obstrep.servlet.Obstrep;
 
-public class CaseProcedureOption {
-
-
+public class CaseProcedureOption
+{
 	private int caseprocedureid;
 	private int optionid;
 	private String otext;
-	
-	protected CaseProcedureOption(){}
-	
-	public CaseProcedureOption(int caseprocedureid, int optionid, String otext) {
+
+	protected CaseProcedureOption()
+	{
+	}
+
+	public CaseProcedureOption(int caseprocedureid, int optionid, String otext)
+	{
 		super();
 		this.caseprocedureid = caseprocedureid;
 		this.optionid = optionid;
 		this.otext = otext;
 	}
-	
-	public int getId() {
+
+	public int getId()
+	{
 		return caseprocedureid;
 	}
-	
+
+	public int getOptionid()
+	{
+		return optionid;
+	}
+
+	public String getOtext()
+	{
+		return otext;
+	}
 
 	public static ArrayList<CaseProcedureOption> getCaseProcedureOptions() throws SQLException
 	{
 		ArrayList<CaseProcedureOption> testcases = new ArrayList<CaseProcedureOption>();
-		
+
 		Connection con = null;
-        PreparedStatement st = null;
-        ResultSet rs = null;
+		PreparedStatement st = null;
+		ResultSet rs = null;
 
-        try {
-            con = DriverManager.getConnection(Obstrep.url, Obstrep.user, Obstrep.pwd);
-             
-            st = con.prepareStatement("SELECT * FROM CaseProcedureOption");
-            
-            rs = st.executeQuery();
+		try
+		{
+			con = DriverManager.getConnection(Obstrep.url, Obstrep.user, Obstrep.pwd);
 
-            while (rs.next()) {
-                
-            	CaseProcedureOption testcase = new CaseProcedureOption();
-            	
-            	testcase.otext = rs.getString("otext");
-            	testcase.caseprocedureid = rs.getInt("caseprocedure_id");
-            	testcase.optionid = rs.getInt("option_id");
-            
-            	testcases.add(testcase);
-            }
+			st = con.prepareStatement("SELECT * FROM CaseProcedureOption");
 
-        }
-        finally {
-            try {
-                if (rs != null) {
-                    rs.close();
-                }
-                if (st != null) {
-                    st.close();
-                }
-                if (con != null) {
-                    con.close();
-                }
+			rs = st.executeQuery();
 
-            } catch (SQLException ex) {
-                Logger lgr = Logger.getLogger("");
-                lgr.log(Level.WARNING, ex.getMessage(), ex);
-            }
-        }
-        
-        return testcases;    
+			while (rs.next())
+			{
+
+				CaseProcedureOption testcase = new CaseProcedureOption();
+
+				testcase.otext = rs.getString("otext");
+				testcase.caseprocedureid = rs.getInt("caseprocedure_id");
+				testcase.optionid = rs.getInt("option_id");
+
+				testcases.add(testcase);
+			}
+
+		}
+		finally
+		{
+			try
+			{
+				if (rs != null)
+				{
+					rs.close();
+				}
+				if (st != null)
+				{
+					st.close();
+				}
+				if (con != null)
+				{
+					con.close();
+				}
+
+			}
+			catch (SQLException ex)
+			{
+				Logger lgr = Logger.getLogger("");
+				lgr.log(Level.WARNING, ex.getMessage(), ex);
+			}
+		}
+
+		return testcases;
 	}
 }

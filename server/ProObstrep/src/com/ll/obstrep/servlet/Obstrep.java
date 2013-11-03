@@ -163,7 +163,7 @@ public class Obstrep extends HttpServlet
 					}
 					else if(p.getHospitalid() > 0)
 					{
-							sessiondata = DeviceSession.instance.authenticate(p.getHospitalid(), p.getPassword());	
+						sessiondata = DeviceSession.instance.authenticate(p.getHospitalid(), p.getPassword());	
 					}
 
 					if(sessiondata != null)

@@ -1,0 +1,41 @@
+Using workspace /home/leon/gitspace/obst/server
+Using workspace /home/leon/gitspace/obst/server
+Creating ProObstrep.jar
+Found directory ProObstrep
+Going to /home/leon/gitspace/obst/server/ProObstrep/bin
+Packing all subdirs
+Created ProObstrep.jar
+
+Using workspace /home/leon/gitspace/obst/server
+Using workspace /home/leon/gitspace/obst/server
+Creating ProObstrep.jar
+Found directory ProObstrep
+Going to /home/leon/gitspace/obst/server/ProObstrep/bin
+Packing all subdirs
+Created ProObstrep.jar
+
+Using workspace /home/leon/gitspace/obst/server
+Using workspace /home/leon/gitspace/obst/server
+Using workspace /home/leon/gitspace/obst/server
+Creating ProObstrep.jar
+Found directory ProObstrep
+Going to /home/leon/gitspace/obst/server/ProObstrep/bin
+Packing all subdirs
+Created ProObstrep.jar
+
+Using workspace /home/leon/gitspace/obst/server
+Using workspace /home/leon/gitspace/obst/server
+Creating ProObstrep.jar
+Found directory ProObstrep
+Going to /home/leon/gitspace/obst/server/ProObstrep/bin
+Packing all subdirs
+Created ProObstrep.jar
+
+Using workspace /home/leon/gitspace/obst/server
+Using workspace /home/leon/gitspace/obst/server
+Creating ProObstrep.jar
+Found directory ProObstrep
+Going to /home/leon/gitspace/obst/server/ProObstrep/bin
+Packing all subdirs
+Created ProObstrep.jar
+
