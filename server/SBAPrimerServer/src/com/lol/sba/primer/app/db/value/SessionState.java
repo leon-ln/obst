@@ -2,6 +2,7 @@ package com.lol.sba.primer.app.db.value;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import com.lol.sba.db.util.Read;
@@ -46,6 +47,44 @@ public class SessionState implements Value<SessionState>
 		return st;
 		
 	}
+	
+	public SessionState(ResultSet rs) throws SQLException
+	{
+		this(
+				rs.getInt("session_id"),
+				rs.getString("candidate_guid"),
+				rs.getInt("operator_id"),
+				rs.getLong("started"),
+				rs.getLong("lastactive"),
+				rs.getLong("finished"),
+				rs.getString("devicesession_guid")
+				);
+	}
+
+	
+	
+	public SessionState(int sessionid, String candidateguid, int operatorid,
+			long started, long lastactive, long finished,
+			String devicesessionguid) {
+		super();
+		this.sessionid = sessionid;
+		this.candidateguid = candidateguid;
+		this.operatorid = operatorid;
+		this.started = started;
+		this.lastactive = lastactive;
+		this.finished = finished;
+		this.devicesessionguid = devicesessionguid;
+	}
+
+
+
+
+
+	public void setDevicesessionguid(String devicesessionguid) {
+		this.devicesessionguid = devicesessionguid;
+	}
+
+
 
 	@Override
 	public PreparedStatement createUpdate(Connection con) throws SQLException 

@@ -7,31 +7,39 @@ import java.sql.SQLException;
 
 import com.lol.sba.db.util.Read;
 import com.lol.sba.db.util.StatementFactory;
-import com.lol.sba.db.util.value.Value;
+import com.lol.sba.db.util.value.ValueKey;
 
-public class Session implements Value<Session>{
+public class Session extends ValueKey<Session>{
 	
-	private static final String INSERT = "INSERT INTO Session(session_id, cindex) VALUES (?,?) ON DUPLICATE KEY UPDATE cindex = VALUES(cindex)";
+	private static final String INSERT = "INSERT INTO Session(cindex) VALUES (?)";
+	
+	private static final String UPDATE = "UPDATE Session SET cindex = ? WHERE session_ID = ?";
 	
 	private static final String SELECT_ALL = "SELECT * FROM Session";
 	
-	private int sessionid;
 	private int cindex;
 	
 	public Session(ResultSet rs) throws SQLException
 	{
-		this.sessionid = rs.getInt("session_id");
-		this.cindex = rs.getInt("cindex");
+		this(rs.getInt("session_id"), rs.getInt("cindex"));
 	}
+	
 
 	
+	public Session(int sessionid, int cindex) {
+		super(sessionid);
+		this.cindex = cindex;
+	}
+
+
+
+
 	@Override
 	public PreparedStatement createInsert(Connection con) throws SQLException 
 	{
-		PreparedStatement st = con.prepareStatement(INSERT);
+		PreparedStatement st = con.prepareStatement(INSERT, PreparedStatement.RETURN_GENERATED_KEYS);
 		
-		st.setInt(1, sessionid);
-		st.setInt(2, cindex);
+		st.setInt(1, cindex);
 		
 		return st;
 	}
@@ -39,7 +47,12 @@ public class Session implements Value<Session>{
 	@Override
 	public PreparedStatement createUpdate(Connection con) throws SQLException 
 	{
-		return this.createInsert(con);
+		PreparedStatement st = con.prepareStatement(UPDATE);
+		
+		st.setInt(1, getId());
+		st.setInt(2, cindex);
+		
+		return st;
 	}
 
 

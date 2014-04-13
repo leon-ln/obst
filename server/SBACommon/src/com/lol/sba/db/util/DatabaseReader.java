@@ -8,7 +8,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
-import com.lol.sba.quiz.common.flyway.DatabaseAsserter;
 import com.lol.sba.quiz.common.util.Log;
 
 public class DatabaseReader

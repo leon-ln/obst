@@ -39,6 +39,32 @@ public class CandidateCaseProcedure implements Value<CandidateCaseProcedure>
 		this.devicesessionguid = rs.getString("devicesession_guid");
 	}
 	
+	
+	/**
+	 * 
+	 * @param sessionid 		-	from client
+	 * @param candidateguid		-	from client
+	 * @param operatorid		-	from client
+	 * @param caseprocedureid	- 	from client
+	 * @param modified			-	from client
+	 * @param skipped			-	from client
+	 * @param devicesessionguid	-	from server
+	 */
+	public CandidateCaseProcedure(int sessionid, String candidateguid,
+			int operatorid, int caseprocedureid, long modified, int skipped,
+			String devicesessionguid) {
+		super();
+		this.sessionid = sessionid;
+		this.candidateguid = candidateguid;
+		this.operatorid = operatorid;
+		this.caseprocedureid = caseprocedureid;
+		this.modified = modified;
+		this.skipped = skipped;
+		this.devicesessionguid = devicesessionguid;
+	}
+
+
+
 	@Override
 	public PreparedStatement createInsert(Connection con) throws SQLException 
 	{
@@ -78,5 +104,12 @@ public class CandidateCaseProcedure implements Value<CandidateCaseProcedure>
 	public long getModified() {
 		return modified;
 	}
+
+
+	public void setDevicesessionguid(String devicesessionguid) {
+		this.devicesessionguid = devicesessionguid;
+	}
+	
+	
 
 }

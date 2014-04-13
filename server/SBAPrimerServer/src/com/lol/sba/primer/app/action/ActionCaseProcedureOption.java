@@ -11,12 +11,12 @@ import javax.servlet.http.HttpServletResponse;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
-import com.ll.obstrep.session.DeviceSession;
-import com.ll.obstrep.value.CandidateCaseProcedure;
-import com.ll.obstrep.value.CandidateCaseProcedureOption;
-import com.ll.obstrep.value.CaseProcedure;
-import com.ll.obstrep.value.CaseProcedureOption;
-import com.ll.obstrep.value.ObstrepSession;
+import com.lol.sba.db.util.DatabaseReader;
+import com.lol.sba.db.util.DatabaseWriter;
+import com.lol.sba.primer.app.db.value.CandidateCaseProcedureOption;
+import com.lol.sba.primer.app.db.value.CaseProcedureOption;
+import com.lol.sba.primer.app.db.value.ObstrepSession;
+import com.lol.sba.primer.app.misc.DeviceSession;
 
 public class ActionCaseProcedureOption {
 	
@@ -37,10 +37,12 @@ public class ActionCaseProcedureOption {
 				Type arrayCcType = new TypeToken<ArrayList<CandidateCaseProcedureOption>>(){}.getType();
 				ArrayList<CandidateCaseProcedureOption> candidatecaseprocedureoptions = gson.fromJson(p.getData(),arrayCcType);
 
-				for(CandidateCaseProcedureOption ccpo : candidatecaseprocedureoptions)
-				{
-					CandidateCaseProcedureOption.addCandidateCaseProcedureOption(ccpo);
-				}
+//				for(CandidateCaseProcedureOption ccpo : candidatecaseprocedureoptions)
+//				{
+//					CandidateCaseProcedureOption.addCandidateCaseProcedureOption(ccpo);
+//				}
+				
+				DatabaseWriter.save(candidatecaseprocedureoptions);
 			}
 			catch(JsonSyntaxException ex)
 			{
@@ -57,8 +59,10 @@ public class ActionCaseProcedureOption {
 
 			int operatorid = os.getRefId();
 			
-			ArrayList<CandidateCaseProcedureOption> cases = CandidateCaseProcedureOption.getCandidateCaseProcedureOptions(operatorid, p.getSession(), p.getTime());
+//			ArrayList<CandidateCaseProcedureOption> cases = CandidateCaseProcedureOption.getCandidateCaseProcedureOptions(operatorid, p.getSession(), p.getTime());
 
+			ArrayList<CandidateCaseProcedureOption> cases = DatabaseReader.readMulti(CandidateCaseProcedureOption.getByOperatorExcludeDeviceThenAfter(operatorid, p.getSession(), p.getTime()));
+			
 			Gson gson = new Gson();
 			String result = gson.toJson(cases);
 
@@ -74,8 +78,10 @@ public class ActionCaseProcedureOption {
 		}
 		else if(ACTION_PULLCASEPROCEDUREOPTIONS.equals(p.getAction()))
 		{
-			ArrayList<CaseProcedureOption> cases = CaseProcedureOption.getCaseProcedureOptions();
+//			ArrayList<CaseProcedureOption> cases = CaseProcedureOption.getCaseProcedureOptions();
 
+			ArrayList<CaseProcedureOption> cases = DatabaseReader.readMulti(CaseProcedureOption.getReadAll());
+			
 			Gson gson = new Gson();
 			String result = gson.toJson(cases);
 

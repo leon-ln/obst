@@ -11,10 +11,12 @@ import javax.servlet.http.HttpServletResponse;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
-import com.ll.obstrep.session.DeviceSession;
-import com.ll.obstrep.value.CandidateCaseProcedure;
-import com.ll.obstrep.value.CaseProcedure;
-import com.ll.obstrep.value.ObstrepSession;
+import com.lol.sba.db.util.DatabaseReader;
+import com.lol.sba.db.util.DatabaseWriter;
+import com.lol.sba.primer.app.db.value.CandidateCaseProcedure;
+import com.lol.sba.primer.app.db.value.CaseProcedure;
+import com.lol.sba.primer.app.db.value.ObstrepSession;
+import com.lol.sba.primer.app.misc.DeviceSession;
 
 public class ActionCaseProcedure {
 
@@ -37,8 +39,11 @@ public class ActionCaseProcedure {
 
 				for(CandidateCaseProcedure ccp : candidatecaseprocedures)
 				{
-					CandidateCaseProcedure.addCandidateCaseProcedure(ccp, p.getSession());
+//					CandidateCaseProcedure.addCandidateCaseProcedure(ccp, p.getSession());
+					ccp.setDevicesessionguid(p.getSession());
 				}
+				
+				DatabaseWriter.save(candidatecaseprocedures);
 			}
 			catch(JsonSyntaxException ex)
 			{
@@ -55,8 +60,10 @@ public class ActionCaseProcedure {
 
 			int operatorid = os.getRefId();
 
-			ArrayList<CandidateCaseProcedure> cases = CandidateCaseProcedure.getCandidateCaseProcedures(operatorid,p.getSession(), p.getTime());
+//			ArrayList<CandidateCaseProcedure> cases = CandidateCaseProcedure.getCandidateCaseProcedures(operatorid,p.getSession(), p.getTime());
 
+			ArrayList<CandidateCaseProcedure> cases = DatabaseReader.readMulti(CandidateCaseProcedure.getByOperatorExcludeDeviceThenAfter(operatorid, p.getSession(), p.getTime()));
+			
 			Gson gson = new Gson();
 			String result = gson.toJson(cases);
 
@@ -72,8 +79,10 @@ public class ActionCaseProcedure {
 		}
 		else if(ACTION_PULLCASEPROCEDURES.equals(p.getAction()))
 		{
-			ArrayList<CaseProcedure> cases = CaseProcedure.getCaseProcedures();
+//			ArrayList<CaseProcedure> cases = CaseProcedure.getCaseProcedures();
 
+			ArrayList<CaseProcedure> cases = DatabaseReader.readMulti(CaseProcedure.getReadAll());
+			
 			Gson gson = new Gson();
 			String result = gson.toJson(cases);
 

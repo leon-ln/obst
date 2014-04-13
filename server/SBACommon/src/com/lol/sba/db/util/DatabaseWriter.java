@@ -10,7 +10,6 @@ import java.util.Collection;
 import com.lol.sba.db.util.value.Value;
 import com.lol.sba.db.util.value.ValueKey;
 import com.lol.sba.db.util.value.ValueUniqueKey;
-import com.lol.sba.quiz.common.flyway.DatabaseAsserter;
 import com.lol.sba.quiz.common.util.Log;
 
 public class DatabaseWriter

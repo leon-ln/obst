@@ -113,6 +113,8 @@ public class DeviceSession {
 		
 		Operator operator = DatabaseReader.readSingle(Operator.getReadByUsername(username));
 		
+		System.out.println("DeviceSession: operator: " + operator);
+		
 		if(operator != null)
 		{
 			if(PasswordHasher.isCorrect(password, operator.getPwdsalt(), operator.getPwdhash()))
@@ -127,6 +129,7 @@ public class DeviceSession {
 				
 				return session.getSessionData();
 			}
+			System.out.println("Not correct pwd");
 		}
 		
 		return null;

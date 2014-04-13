@@ -27,6 +27,15 @@ public class Hospital extends ValueKey<Hospital>
 		this.name = rs.getString("name");
 	}
 	
+	
+	
+	public Hospital(String name) {
+		super();
+		this.name = name;
+	}
+
+
+
 	public String getName() {
 		return name;
 	}

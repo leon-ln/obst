@@ -8,7 +8,10 @@ public abstract class ValueKey<T> implements Value<T>
 {
 	private int id;
 	
-	protected ValueKey(){}
+	protected ValueKey()
+	{
+		id = -1;
+	}
 	
 	public ValueKey(int id)
 	{

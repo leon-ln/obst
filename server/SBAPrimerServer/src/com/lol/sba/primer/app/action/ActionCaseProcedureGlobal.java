@@ -11,12 +11,11 @@ import javax.servlet.http.HttpServletResponse;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
-import com.ll.obstrep.session.DeviceSession;
-import com.ll.obstrep.value.CandidateCaseProcedure;
-import com.ll.obstrep.value.CandidateCaseProcedureGlobal;
-import com.ll.obstrep.value.CandidateCaseProcedureOption;
-import com.ll.obstrep.value.CaseProcedure;
-import com.ll.obstrep.value.ObstrepSession;
+import com.lol.sba.db.util.DatabaseReader;
+import com.lol.sba.db.util.DatabaseWriter;
+import com.lol.sba.primer.app.db.value.CandidateCaseProcedureGlobal;
+import com.lol.sba.primer.app.db.value.ObstrepSession;
+import com.lol.sba.primer.app.misc.DeviceSession;
 
 public class ActionCaseProcedureGlobal {
 	
@@ -36,10 +35,12 @@ public class ActionCaseProcedureGlobal {
 				Type arrayCcType = new TypeToken<ArrayList<CandidateCaseProcedureGlobal>>(){}.getType();
 				ArrayList<CandidateCaseProcedureGlobal> candidatecaseprocedureglobals = gson.fromJson(p.getData(),arrayCcType);
 
-				for(CandidateCaseProcedureGlobal ccpg : candidatecaseprocedureglobals)
-				{
-					CandidateCaseProcedureGlobal.addCandidateCaseProcedure(ccpg);
-				}
+//				for(CandidateCaseProcedureGlobal ccpg : candidatecaseprocedureglobals)
+//				{
+//					CandidateCaseProcedureGlobal.addCandidateCaseProcedure(ccpg);
+//				}
+				
+				DatabaseWriter.save(candidatecaseprocedureglobals);
 			}
 			catch(JsonSyntaxException ex)
 			{
@@ -56,8 +57,10 @@ public class ActionCaseProcedureGlobal {
 
 			int operatorid = os.getRefId();
 			
-			ArrayList<CandidateCaseProcedureGlobal> cases = CandidateCaseProcedureGlobal.getCandidateCaseProcedureGlobals(operatorid, p.getSession(), p.getTime());
+//			ArrayList<CandidateCaseProcedureGlobal> cases = CandidateCaseProcedureGlobal.getCandidateCaseProcedureGlobals(operatorid, p.getSession(), p.getTime());
 
+			ArrayList<CandidateCaseProcedureGlobal> cases = DatabaseReader.readMulti(CandidateCaseProcedureGlobal.getByOperatorExcludeDeviceThenAfter(operatorid, p.getSession(), p.getTime()));
+			
 			Gson gson = new Gson();
 			String result = gson.toJson(cases);
 

@@ -21,7 +21,7 @@ public class CaseProcedure extends ValueKey<CaseProcedure>{
 	
 	private String description;
 	
-	protected CaseProcedure(ResultSet rs) throws SQLException
+	public CaseProcedure(ResultSet rs) throws SQLException
 	{
 		super(rs.getInt("caseprocedure_id"));
 		
@@ -65,7 +65,7 @@ public class CaseProcedure extends ValueKey<CaseProcedure>{
 		throw new SQLException("Not implemented");
 	}
 	
-	public Read<CaseProcedure> getReadAll()
+	public static Read<CaseProcedure> getReadAll()
 	{
 		return StatementFactory.create(SELECT_ALL, CaseProcedure.class);
 	}

@@ -15,6 +15,23 @@ public class SessionData {
 		this.session = session;
 		this.persistent = persistent;
 	}
+
+	public int getOperatorid() {
+		return operatorid;
+	}
+
+	public int getHospitalid() {
+		return hospitalid;
+	}
+
+	public String getSession() {
+		return session;
+	}
+
+	public int getPersistent() {
+		return persistent;
+	}
+	
 	
 	
 }

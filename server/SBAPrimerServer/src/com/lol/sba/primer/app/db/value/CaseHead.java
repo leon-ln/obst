@@ -12,9 +12,9 @@ import com.lol.sba.db.util.value.ValueKey;
 
 public class CaseHead extends ValueKey<CaseHead>{
 
-	private static final String INSERT = "INSERT INTO CaseHead(fixPostion, fixStation, description) VALUES (?,?,?)";
+	private static final String INSERT = "INSERT INTO CaseHead(fixPosition, fixStation, description) VALUES (?,?,?)";
 	
-	private static final String UPDATE = "UPDATE CaseHead SET fixPostion = ?, fixStation = ?, description = ? WHERE casehead_id = ?";
+	private static final String UPDATE = "UPDATE CaseHead SET fixPosition = ?, fixStation = ?, description = ? WHERE casehead_id = ?";
 	
 	private static final String SELECT_ALL = "SELECT * FROM CaseHead";
 	

@@ -18,7 +18,7 @@ import com.lol.sba.quiz.common.util.ParseVal;
 public class Candidate implements Value<Candidate>
 {
 
-	private static final String INSERT = "INSERT INTO Candidate(candidate_guid, firstname, lastname, hospital_id, lastactive) VALUES (?,?,?,?,?) ON DUPLICATE KEY UPDATE hospital_id = hospital_id";
+	private static final String INSERT = "INSERT INTO Candidate(candidate_guid, firstname, lastname, hospital_id, lastactive, synced) VALUES (?,?,?,?,?,?) ON DUPLICATE KEY UPDATE hospital_id = hospital_id";
 	
 	private static final String SELECT_AFTER_MODIFIED = "SELECT * FROM Candidate WHERE modified >  ?";
 	
@@ -40,6 +40,21 @@ public class Candidate implements Value<Candidate>
         this.lastactive = rs.getTimestamp("lastactive").getTime();
 	}
 	
+	
+	
+	public Candidate(String guid, String firstname, String lastname,
+			int hospitalid, long modified, long lastactive) {
+		super();
+		this.guid = guid;
+		this.firstname = firstname;
+		this.lastname = lastname;
+		this.hospitalid = hospitalid;
+		this.modified = modified;
+		this.lastactive = lastactive;
+	}
+
+
+
 	public String getGuid() {
 		return guid;
 	}
@@ -74,6 +89,7 @@ public class Candidate implements Value<Candidate>
         st.setString(3, this.getLastname());
         st.setInt(4, this.getHospitalId());
         st.setTimestamp(5, new Timestamp(this.getLastactive()));
+        st.setLong(6, System.currentTimeMillis());
         
         return st;
 	}

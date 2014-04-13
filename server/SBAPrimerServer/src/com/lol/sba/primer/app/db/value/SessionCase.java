@@ -12,7 +12,7 @@ import com.lol.sba.db.util.value.Value;
 public class SessionCase implements Value<SessionCase>
 {
 
-	private static final String INSERT = "INSERT INTO SessionCase(session_id, case_id, casetype, cidex)VALUES(?,?,?,?) ON DUPLICATE KEY UPDATE cindex = VALUES(cindex)";
+	private static final String INSERT = "INSERT INTO SessionCase(session_id, case_id, casetype, cindex)VALUES(?,?,?,?) ON DUPLICATE KEY UPDATE cindex = VALUES(cindex)";
 	
 	private static final String SELECT_ALL = "SELECT * FROM SessionCase";
 	
@@ -30,6 +30,19 @@ public class SessionCase implements Value<SessionCase>
 	}
 	
 	
+	
+	
+	public SessionCase(int sessionid, int caseid, int casetype, int cindex) {
+		super();
+		this.sessionid = sessionid;
+		this.caseid = caseid;
+		this.casetype = casetype;
+		this.cindex = cindex;
+	}
+
+
+
+
 	@Override
 	public PreparedStatement createInsert(Connection con) throws SQLException 
 	{

@@ -11,11 +11,13 @@ import javax.servlet.http.HttpServletResponse;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
-import com.ll.obstrep.session.DeviceSession;
-import com.ll.obstrep.value.ObstrepSession;
-import com.ll.obstrep.value.Session;
-import com.ll.obstrep.value.SessionCase;
-import com.ll.obstrep.value.SessionState;
+import com.lol.sba.db.util.DatabaseReader;
+import com.lol.sba.db.util.DatabaseWriter;
+import com.lol.sba.primer.app.db.value.ObstrepSession;
+import com.lol.sba.primer.app.db.value.Session;
+import com.lol.sba.primer.app.db.value.SessionCase;
+import com.lol.sba.primer.app.db.value.SessionState;
+import com.lol.sba.primer.app.misc.DeviceSession;
 
 public class ActionSession {
 	
@@ -30,12 +32,10 @@ public class ActionSession {
 		
 		if(ACTION_PULLSESSIONS.equals(p.getAction()))
 		{
-//			ObstrepSession os = DeviceSession.instance.getSession(p.getSession());
-			
-//			int operatorid = os.getRefId();
-			
-			ArrayList<Session> sessions = Session.getSessions();
+//			ArrayList<Session> sessions = Session.getSessions();
 
+			ArrayList<Session> sessions = DatabaseReader.readMulti(Session.getReadAll()); 
+			
 			Gson gson = new Gson();
 			String result = gson.toJson(sessions);
 
@@ -60,8 +60,11 @@ public class ActionSession {
 
 				for(SessionState ss : sss)
 				{
-					SessionState.addSessionState(ss, p.getSession());
+//					SessionState.addSessionState(ss, p.getSession());
+					ss.setDevicesessionguid(p.getSession());
 				}
+				
+				DatabaseWriter.save(sss);
 			}
 			catch(JsonSyntaxException ex)
 			{
@@ -78,8 +81,9 @@ public class ActionSession {
 			
 			int operatorid = os.getRefId();
 			
-			ArrayList<SessionState> cases = SessionState.getSessionStates(operatorid, p.getSession(), p.getTime());
-
+//			ArrayList<SessionState> cases = SessionState.getSessionStates(operatorid, p.getSession(), p.getTime());
+			ArrayList<SessionState> cases = DatabaseReader.readMulti(SessionState.getByOperatorExcludeDeviceThenAfter(operatorid, p.getSession(), p.getTime())); 
+					
 			Gson gson = new Gson();
 			String result = gson.toJson(cases);
 
@@ -95,7 +99,8 @@ public class ActionSession {
 		}
 		else if(ACTION_PULLSESSIONCASES.equals(p.getAction()))
 		{
-			ArrayList<SessionCase> cases = SessionCase.getSessionCases();
+//			ArrayList<SessionCase> cases = SessionCase.getSessionCases();
+			ArrayList<SessionCase> cases = DatabaseReader.readMulti(SessionCase.getReadAll());
 
 			Gson gson = new Gson();
 			String result = gson.toJson(cases);

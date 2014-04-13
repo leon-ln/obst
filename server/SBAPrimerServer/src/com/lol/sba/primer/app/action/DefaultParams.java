@@ -89,6 +89,13 @@ public class DefaultParams {
 	public String getAction() {
 		return action;
 	}
+
+	@Override
+	public String toString() {
+		return "DefaultParams [username=" + username + ", password=" + password
+				+ ", hospitalid=" + hospitalid + ", time=" + time + ", data="
+				+ data + ", session=" + session + ", action=" + action + "]";
+	}
 	
 	
 	

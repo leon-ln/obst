@@ -30,6 +30,19 @@ public class Operator extends ValueKey<Operator>
 	private String pwdsalt;
 	private int hospitalid;
 	
+	
+	
+	public Operator(String firstname, String lastname, String username,
+			String pwdhash, String pwdsalt, int hospitalid) {
+		super();
+		this.firstname = firstname;
+		this.lastname = lastname;
+		this.username = username;
+		this.pwdhash = pwdhash;
+		this.pwdsalt = pwdsalt;
+		this.hospitalid = hospitalid;
+	}
+
 	public Operator(ResultSet rs) throws SQLException
 	{
 		super(rs.getInt("operator_id"));

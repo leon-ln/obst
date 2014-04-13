@@ -8,10 +8,11 @@ import java.util.ArrayList;
 import javax.servlet.http.HttpServletResponse;
 
 import com.google.gson.Gson;
-import com.ll.obstrep.session.DeviceSession;
-import com.ll.obstrep.value.ObstrepSession;
-import com.ll.obstrep.value.Operator;
-import com.ll.obstrep.value.ObstrepSession.SessionType;
+import com.lol.sba.db.util.DatabaseReader;
+import com.lol.sba.primer.app.db.value.ObstrepSession;
+import com.lol.sba.primer.app.db.value.ObstrepSession.SessionType;
+import com.lol.sba.primer.app.db.value.Operator;
+import com.lol.sba.primer.app.misc.DeviceSession;
 
 public class ActionOperator {
 
@@ -29,11 +30,13 @@ public class ActionOperator {
 
 			if(osession.getSessionType() == SessionType.HOSPITAL)
 			{
-				operators = Operator.getOperators(osession.getRefId());
+//				operators = Operator.getOperators(osession.getRefId());
+				operators = DatabaseReader.readMulti(Operator.getReadByHospital(osession.getRefId()));
 			}
 			else
 			{
-				operators = Operator.getOperators(Operator.getHospitalId(osession.getRefId()));
+//				operators = Operator.getOperators(Operator.getHospitalId(osession.getRefId()));
+				operators = DatabaseReader.readMulti(Operator.getReadById(osession.getRefId()));
 			}
 
 

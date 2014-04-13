@@ -12,6 +12,8 @@ import javax.crypto.spec.PBEKeySpec;
 import org.apache.commons.codec.DecoderException;
 import org.apache.commons.codec.binary.Hex;
 
+
+
 public class PasswordHasher
 {
 	private static final SecureRandom random = new SecureRandom();
