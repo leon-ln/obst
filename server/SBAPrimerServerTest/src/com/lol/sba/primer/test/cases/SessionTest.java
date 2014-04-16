@@ -3,8 +3,10 @@ package com.lol.sba.primer.test.cases;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Properties;
+import java.util.Set;
 
 import javax.servlet.ServletException;
 
@@ -21,6 +23,14 @@ import com.lol.sba.primer.test.Messages;
 
 public class SessionTest extends JsonTestCase
 {
+	private static Set<String> IGNORE = null;
+	
+	static
+	{
+		IGNORE = new HashSet<>();
+		
+		IGNORE.add("devicesessionguid");
+	}
 	@Test
 	public void pull() throws ServletException, IOException
 	{
@@ -74,7 +84,7 @@ public class SessionTest extends JsonTestCase
 		
 		resp = doRequest(p);
 
-		JsonEqualsResult res = JsonEquals.equals(resp, Messages.getString("sessionStatesPullExpectEmpty"));
+		JsonEqualsResult res = JsonEquals.equals(IGNORE, resp, Messages.getString("sessionStatesPullExpectEmpty"));
 				
 		assertTrue(res);
 	}
@@ -102,7 +112,7 @@ public class SessionTest extends JsonTestCase
 		
 		resp = doRequest(p);
 
-		JsonEqualsResult res = JsonEquals.equals(resp, Messages.getString("sessionStatesPullExpectFew"));
+		JsonEqualsResult res = JsonEquals.equals(IGNORE, resp, Messages.getString("sessionStatesPullExpectFew"));
 				
 		assertTrue(res);
 	}
@@ -126,14 +136,15 @@ public class SessionTest extends JsonTestCase
 		p = new Properties();
 		p.put(DefaultParams.ACTION, ActionSession.ACTION_PULLSESSIONSTATES);
 		p.put(DefaultParams.SESSION,session);
-		p.put(DefaultParams.TIME, ""+(DefaultData.getBeforeCenter()-100000));
+		p.put(DefaultParams.TIME, ""+(DefaultData.getBeforeCenter()-1000000000));
 		
 		resp = doRequest(p);
 
-		JsonEqualsResult res = JsonEquals.equals(resp, Messages.getString("sessionStatesPullExpectAll"));
+		JsonEqualsResult res = JsonEquals.equals(IGNORE, resp, Messages.getString("sessionStatesPullExpectAll"));
 				
 		assertTrue(res);
 	}
+	
 	
 	
 	public static void main(String [] args) throws IllegalArgumentException, IllegalAccessException, InvocationTargetException, InstantiationException, ClassNotFoundException, IOException, SQLException

@@ -45,6 +45,23 @@ public class CandidateCaseProcedureGlobal implements Value<CandidateCaseProcedur
 	
 	
 	
+	
+	
+	public CandidateCaseProcedureGlobal(int sessionid, String candidateguid,
+			int operatorid, int caseprocedureid, int ratingindex, int answer) {
+		super();
+		this.sessionid = sessionid;
+		this.candidateguid = candidateguid;
+		this.operatorid = operatorid;
+		this.caseprocedureid = caseprocedureid;
+		this.ratingindex = ratingindex;
+		this.answer = answer;
+	}
+
+
+
+
+
 	@Override
 	public PreparedStatement createInsert(Connection con) throws SQLException 
 	{
@@ -76,7 +93,7 @@ public class CandidateCaseProcedureGlobal implements Value<CandidateCaseProcedur
 
 	public static Read<CandidateCaseProcedureGlobal> getByOperatorExcludeDeviceThenAfter(int operatorid, String devicesession, long lastupdated)
 	{
-		return StatementFactory.create(SELECT_BY_OPERATOR_EXCLUDE_DEVICE_AFTER_TIME, CandidateCaseProcedureGlobal.class, operatorid, devicesession, ParseVal.longToDateString(lastupdated));
+		return StatementFactory.create(SELECT_BY_OPERATOR_EXCLUDE_DEVICE_AFTER_TIME, CandidateCaseProcedureGlobal.class, operatorid, lastupdated, devicesession);
 	}
 
 }

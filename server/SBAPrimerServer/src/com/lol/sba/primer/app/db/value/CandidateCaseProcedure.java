@@ -97,7 +97,8 @@ public class CandidateCaseProcedure implements Value<CandidateCaseProcedure>
 
 	public static Read<CandidateCaseProcedure> getByOperatorExcludeDeviceThenAfter(int operatorid, String devicesession, long lastupdated)
 	{
-		return StatementFactory.create(SELECT_BY_OPERATOR_EXCLUDE_DEVICE_AFTER_TIME, CandidateCaseProcedure.class, operatorid, devicesession, ParseVal.longToDateString(lastupdated));
+		System.out.println("CadidateCaseProcedure: oid:" + operatorid + "se:" + devicesession + "lu:" + lastupdated);
+		return StatementFactory.create(SELECT_BY_OPERATOR_EXCLUDE_DEVICE_AFTER_TIME, CandidateCaseProcedure.class, operatorid, lastupdated, devicesession);
 	}
 
 	

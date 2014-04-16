@@ -37,10 +37,11 @@ public class ActionCaseHead {
 				Type arrayCcType = new TypeToken<ArrayList<CandidateCaseHead>>(){}.getType();
 				ArrayList<CandidateCaseHead> ccases = gson.fromJson(p.getData(),arrayCcType);
 				
-//				for(CandidateCaseHead cc : ccases)
-//				{
+				for(CandidateCaseHead cc : ccases)
+				{
 //					CandidateCaseHead.addCandidateCaseHead(cc, p.getSession());
-//				}
+					cc.setDevicesessionguid(p.getSession());
+				}
 				
 				DatabaseWriter.save(ccases);
 			}

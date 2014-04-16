@@ -55,10 +55,7 @@ public class CandidateCaseProcedureOption implements Value<CandidateCaseProcedur
 	@Override
 	public PreparedStatement createInsert(Connection con) throws SQLException 
 	{
-		PreparedStatement st = con.prepareStatement("INSERT INTO " +
-				"CandidateCaseProcedureOption(session_id, candidate_guid, operator_id, caseprocedure_id, option_id, answer, synced) " +
-				"VALUES(?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE " +
-				"synced=VALUES(synced), answer=VALUES(answer)");
+		PreparedStatement st = con.prepareStatement(INSERT);
 
 		st.setInt(1, this.sessionid);
 		st.setString(2, this.candidateguid);
@@ -87,7 +84,7 @@ public class CandidateCaseProcedureOption implements Value<CandidateCaseProcedur
 
 	public static Read<CandidateCaseProcedureOption> getByOperatorExcludeDeviceThenAfter(int operatorid, String devicesession, long lastupdated)
 	{
-		return StatementFactory.create(SELECT_BY_OPERATOR_EXCLUDE_DEVICE_AFTER_TIME, CandidateCaseProcedureOption.class, operatorid, devicesession, ParseVal.longToDateString(lastupdated));
+		return StatementFactory.create(SELECT_BY_OPERATOR_EXCLUDE_DEVICE_AFTER_TIME, CandidateCaseProcedureOption.class, operatorid, lastupdated, devicesession);
 	}
 
 }

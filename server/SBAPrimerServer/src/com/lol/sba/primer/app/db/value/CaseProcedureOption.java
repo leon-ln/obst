@@ -13,13 +13,13 @@ public class CaseProcedureOption implements Value<CaseProcedureOption>{
 
 	private static final String INSERT = "INSERT INTO CaseProcedureOption(caseprocedure_id, option_id, otext) VALUES (?,?,?) ON DUPLICATE KEY UPDATE otext=VALUES(otext)";
 
-	private static final String SELECT_ALL = "SELECT * FROM CasePorcedureOption";
+	private static final String SELECT_ALL = "SELECT * FROM CaseProcedureOption";
 	
 	private int caseprocedureid;
 	private int optionid;
 	private String otext;
 	
-	protected CaseProcedureOption(ResultSet rs) throws SQLException
+	public CaseProcedureOption(ResultSet rs) throws SQLException
 	{
 		this.caseprocedureid = rs.getInt("caseprocedure_id");
 		this.optionid = rs.getInt("option_id");
