@@ -8,15 +8,19 @@
 
 #import "LLCaseProcedure.h"
 #import "ActionSheetPickerGlobalRatingDelegate.h"
+#import "ActionSheetPickerMasteryRatingDelegate.h"
 #import "LLCandidateCaseProcedure.h"
 #import "LLSqlHandler.h"
 #import "LLUtil.h"
+#import "DTCoreText.h"
+#import "UIView+DTDebug.h"
 
 @interface LLCaseProcedure()
 {
     NSArray *delgs;
     BOOL edited;
     LLCandidateCaseProcedure *cc;
+    NSCache *cellCache;
 }
 
 @end
@@ -39,6 +43,10 @@
     {
         return 5;
     }
+    else if(section == 3)
+    {
+        return 1;
+    }
     else
     {
         NSLog(@"Unknown section in LLCaseProcedure: %i", section);
@@ -48,7 +56,7 @@
 
 -(int)getNumSections
 {
-    return 3;
+    return 4;
 }
 
 -(NSString*)getNameForSecion:(int)section
@@ -64,6 +72,10 @@
     else if(section == 2)
     {
         return @"Global rating";
+    }
+    else if(section == 3)
+    {
+        return @"Mastery";
     }
     else
     {
@@ -81,38 +93,68 @@
     return [NSString stringWithFormat:@"Case %i: %i/%i - %i", self.index+1, totOption, numOption, totGlobal];
 }
 
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+-(bool)isHtml:(NSString*)text
 {
-    static NSString *cellIdentifier = @"procedureCell";
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
-    if (cell == nil)
-    {
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
-    }
+    return [text rangeOfString:@"<p"].location != NSNotFound || [text rangeOfString:@"<br>"].location != NSNotFound || [text rangeOfString:@"<span"].location != NSNotFound || [text rangeOfString:@"<div"].location != NSNotFound;
+}
+
+- (void)configureCell:(DTAttributedTextCell *)cell forIndexPath:(NSIndexPath *)indexPath
+{
+	NSString *html;
     
-    cell.textLabel.text = [self getTextForSection:indexPath.section index:indexPath.row];
-    cell.accessoryType = UITableViewCellAccessoryNone;
-    cell.textLabel.lineBreakMode = UILineBreakModeWordWrap;
-    cell.textLabel.numberOfLines = 0;
-    cell.textLabel.font = [UIFont fontWithName:@"Helvetica" size:17.0];
+    NSString *text = [self getTextForSection:indexPath.section index:indexPath.row];
+    
+    if(![self isHtml:text])
+    {
+        // For non html questions we have to translate newline to brs.
+        text = [text stringByReplacingOccurrencesOfString:@"\n" withString:@"<br>\n"];
+    }
+
+    html = [NSString stringWithFormat:@"<span style=\"font-size:14pt;\">%@</span>", text];
+    
+	[cell setHTMLString:html];
+	
+	cell.attributedTextContextView.shouldDrawImages = YES;
+}
+
+- (DTAttributedTextCell *)tableView:(UITableView *)tableView preparedCellForIndexPath:(NSIndexPath *)indexPath
+{
+    static NSString *questionTextCell = @"questionText";
+    
+	// workaround for iOS 5 bug
+	NSString *key = [NSString stringWithFormat:@"%d-%d", indexPath.section, indexPath.row];
+	
+	DTAttributedTextCell *cell = [cellCache objectForKey:key];
+    
+	if (!cell)
+	{
+        cell = [[DTAttributedTextCell alloc] initWithReuseIdentifier:questionTextCell];
+		
+		cell.hasFixedRowHeight = NO;
+        
+        [cellCache setObject:cell forKey:key];
+	}
+	
+	[self configureCell:cell forIndexPath:indexPath];
     
     if(indexPath.section == 0)
     {
         [cell setUserInteractionEnabled:NO];
     }
-    else if(indexPath.section == 1)
+    else if(indexPath.section == 1 || indexPath.section == 2 || indexPath.section == 3)
     {
         [cell setUserInteractionEnabled:YES];
-        cell.textLabel.textAlignment = UITextAlignmentCenter;
+//        cell.textLabel.textAlignment = UITextAlignmentCenter;
     }
-    else if(indexPath.section == 2)
-    {
-        [cell setUserInteractionEnabled:YES];
-        cell.textLabel.textAlignment = UITextAlignmentCenter;
-    }
-    
-    return cell;
-    
+	
+	return cell;
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    DTAttributedTextCell *cell = (DTAttributedTextCell *)[self tableView:tableView preparedCellForIndexPath:indexPath];
+	
+	return cell;
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
@@ -126,6 +168,19 @@
         if(delg.selectedValue < 0)
         {
             delg.selectedValue = 3;
+        }
+        
+        [ActionSheetCustomPicker showPickerWithTitle:delg.name delegate:delg showCancelButton:NO origin:cell];
+    }
+    if (indexPath.section == 3)
+    {
+        UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
+        
+        ActionSheetPickerMasteryRatingDelegate *delg = [delgs objectAtIndex:5];
+        
+        if(delg.selectedValue < 0)
+        {
+            delg.selectedValue = 0;
         }
         
         [ActionSheetCustomPicker showPickerWithTitle:delg.name delegate:delg showCancelButton:NO origin:cell];
@@ -146,14 +201,10 @@
 
 - (CGFloat) tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    NSString *cellText = [self getTextForSection:indexPath.section index:indexPath.row];
+    DTAttributedTextCell *cell = (DTAttributedTextCell *)[self tableView:tableView preparedCellForIndexPath:indexPath];
     
-    UIFont *cellFont = [UIFont fontWithName:@"Helvetica" size:17.0];
-//    CGSize constraintSize = CGSizeMake(280.0f, MAXFLOAT);
-//    CGSize labelSize = [cellText sizeWithFont:cellFont constrainedToSize:constraintSize lineBreakMode:UILineBreakModeWordWrap];
-//    
-//    return labelSize.height + 20;
-    return [LLUtil heightForRowWithText:cellText font:cellFont];
+    NSLog(@"FUUUUUUUUUUUUUUUUUU: %f %i", [cell requiredRowHeightInTableView:tableView], rand());
+	return [cell requiredRowHeightInTableView:tableView];
 }
 
 -(NSString*)getTextForSection:(int)section index:(int)index
@@ -179,9 +230,23 @@
         
         return delg.name;
     }
+    else if(section == 3)
+    {
+        ActionSheetPickerMasteryRatingDelegate *delg = [delgs objectAtIndex:5];
+        
+        int selectedVal = [delg selectedValue];
+        
+        if(selectedVal > 0)
+        {
+            //return [NSString stringWithFormat:@"%@: %i",delg.name,selectedVal];
+            return [delg titleForSelectedRow];
+        }
+        
+        return delg.name;
+    }
     else
     {
-        NSLog(@"Unknown section in LLCaseHead: %i", section);
+        NSLog(@"Unknown section in LLCaseProcedure: %i", section);
         return nil;
     }
 }
@@ -195,14 +260,15 @@
         cc = [[LLCandidateCaseProcedure alloc] initWithOptionsSize:[self.options count]];
     }
     
-    if([cc.options count] != [self.options count] || [cc.globalRating count] != 5)
+    /* Support old global rating that had 5, now has 6 with mastery tacked on */
+    if([cc.options count] != [self.options count] || ([cc.globalRating count] != 6 && [cc.globalRating count] != 5))
     {
         NSLog(@"Old options/global rating does not match new. Resetting");
         cc = [[LLCandidateCaseProcedure alloc] initWithOptionsSize:[self.options count]];
     }
     
     // Set global rating
-    assert([cc.globalRating count] == 5);
+    assert(([cc.globalRating count] == 5 || [cc.globalRating count] == 6));
         
     for (int i = 0; i < 5; i++)
     {
@@ -214,6 +280,23 @@
             grd.selectedValue = ans.integerValue;
             
             [tableView selectRowAtIndexPath:[NSIndexPath indexPathForRow:i inSection:2] animated:NO scrollPosition:0];
+        }
+        else
+        {
+            grd.selectedValue = -1;
+        }
+    }
+    
+    if([cc.globalRating count] == 6)
+    {
+        ActionSheetPickerMasteryRatingDelegate *grd = [delgs objectAtIndex:5];
+        NSNumber *ans = [cc.globalRating objectAtIndex:5];
+        
+        if(ans.integerValue > 0)
+        {
+            grd.selectedValue = ans.integerValue;
+            
+            [tableView selectRowAtIndexPath:[NSIndexPath indexPathForRow:0 inSection:3] animated:NO scrollPosition:0];
         }
         else
         {
@@ -235,8 +318,9 @@
 
 -(void)saveWithSessionId:(int)sessionId candidateGuid:(NSString*)candidateGuid opeartorId:(int)operatorId
 {    
-    NSMutableArray *globans = [[NSMutableArray alloc] initWithCapacity:5];
+    NSMutableArray *globans = [[NSMutableArray alloc] initWithCapacity:6];
     
+    /* Save global rating */
     for (int i = 0; i < 5; i++)
     {
         ActionSheetPickerGlobalRatingDelegate *delg = [delgs objectAtIndex:i];
@@ -245,6 +329,15 @@
         
         [globans addObject:[NSNumber numberWithInt:ga]];
     }
+    
+    /* Save rating */
+    ActionSheetPickerMasteryRatingDelegate *delg = [delgs objectAtIndex:5];
+    
+    int ga = [delg selectedValue];
+    
+    [globans addObject:[NSNumber numberWithInt:ga]];
+    
+    
     
     cc.globalRating = globans;
     
@@ -281,7 +374,7 @@
         
         _index = index;
         
-        delgs = [NSArray arrayWithObjects:[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"1. Kunnskap om prosedyren"],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"2. Flyt"],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"3. Kommunikasjon"],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"4. Selvtillit/ro "],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"5. Teknisk ferdighet"], nil];
+        delgs = [NSArray arrayWithObjects:[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"1. Kunnskap om prosedyren"],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"2. Flyt"],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"3. Kommunikasjon"],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"4. Selvtillit/ro "],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"5. Teknisk ferdighet"],[[ActionSheetPickerMasteryRatingDelegate alloc] initWithName:@"Mestringsnivå"], nil];
         
         cc = [[LLCandidateCaseProcedure alloc] initWithOptionsSize:[self.options count]];
         

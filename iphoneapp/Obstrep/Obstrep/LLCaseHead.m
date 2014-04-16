@@ -13,12 +13,15 @@
 #import "LLCandidateCaseHead.h"
 #import "LLSqlHandler.h"
 #import "LLUtil.h"
+#import "DTCoreText.h"
+#import "UIView+DTDebug.h"
 
 @interface LLCaseHead()
 {
     ActionSheetPickerStationPositionDelegate *delg;
     BOOL edited;
     LLCandidateCaseHead *cc;
+    NSCache *cellCache;
 }
 @end
 
@@ -70,37 +73,70 @@
     return [NSString stringWithFormat:@"Case %i: %@ - %@", self.index + 1, fixStation, fixPosition];
 }
 
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+-(bool)isHtml:(NSString*)text
 {
-    static NSString *cellIdentifier = @"sessionCell";
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
-    if (cell == nil)
+    return [text rangeOfString:@"<p"].location != NSNotFound || [text rangeOfString:@"<br>"].location != NSNotFound || [text rangeOfString:@"<span"].location != NSNotFound || [text rangeOfString:@"<div"].location != NSNotFound;
+}
+
+- (void)configureCell:(DTAttributedTextCell *)cell forIndexPath:(NSIndexPath *)indexPath
+{
+	NSString *html;
+    
+    NSString *text = [self getTextForSection:indexPath.section index:indexPath.row];
+    
+    if(![self isHtml:text])
     {
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
+        // For non html questions we have to translate newline to brs.
+        text = [text stringByReplacingOccurrencesOfString:@"\n" withString:@"<br>\n"];
     }
     
-    cell.textLabel.text = [self getTextForSection:indexPath.section index:indexPath.row];
-    cell.accessoryType = UITableViewCellAccessoryNone;
-    cell.textLabel.lineBreakMode = UILineBreakModeWordWrap;
-    cell.textLabel.numberOfLines = 0;
-    cell.textLabel.font = [UIFont fontWithName:@"Helvetica" size:17.0];
+    html = [NSString stringWithFormat:@"<span style=\"font-size:14pt;\">%@</span>", text];
     
-    if(indexPath.section == 0)
+	[cell setHTMLString:html];
+	
+	cell.attributedTextContextView.shouldDrawImages = YES;
+}
+
+- (DTAttributedTextCell *)tableView:(UITableView *)tableView preparedCellForIndexPath:(NSIndexPath *)indexPath
+{
+    static NSString *questionTextCell = @"questionText";
+    
+	// workaround for iOS 5 bug
+	NSString *key = [NSString stringWithFormat:@"%d-%d", indexPath.section, indexPath.row];
+	
+	DTAttributedTextCell *cell = [cellCache objectForKey:key];
+    
+	if (!cell)
+	{
+		if (!cell)
+		{
+			cell = [[DTAttributedTextCell alloc] initWithReuseIdentifier:questionTextCell];
+		}
+        
+		cell.hasFixedRowHeight = NO;
+        
+        [cellCache setObject:cell forKey:key];
+	}
+	
+	[self configureCell:cell forIndexPath:indexPath];
+    
+    if(indexPath.section == 0 || indexPath.section == 1)
     {
         [cell setUserInteractionEnabled:NO];
-    }
-    else if(indexPath.section == 1)
-    {
-        [cell setUserInteractionEnabled:NO];
-        cell.textLabel.textAlignment = UITextAlignmentCenter;
     }
     else if(indexPath.section == 2)
     {
-        cell.textLabel.textAlignment = UITextAlignmentCenter;
+        [cell setUserInteractionEnabled:YES];
     }
-    
-    return cell;
+	
+	return cell;
+}
 
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    DTAttributedTextCell *cell = (DTAttributedTextCell *)[self tableView:tableView preparedCellForIndexPath:indexPath];
+	
+	return cell;
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
@@ -119,14 +155,9 @@
 
 - (CGFloat) tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    NSString *cellText = [self getTextForSection:indexPath.section index:indexPath.row];
+    DTAttributedTextCell *cell = (DTAttributedTextCell *)[self tableView:tableView preparedCellForIndexPath:indexPath];
     
-    UIFont *cellFont = [UIFont fontWithName:@"Helvetica" size:17.0];
-//    CGSize constraintSize = CGSizeMake(280.0f, MAXFLOAT);
-//    CGSize labelSize = [cellText sizeWithFont:cellFont constrainedToSize:constraintSize lineBreakMode:UILineBreakModeWordWrap];
-//    
-//    return labelSize.height + 20;
-    return [LLUtil heightForRowWithText:cellText font:cellFont];
+	return [cell requiredRowHeightInTableView:tableView];
 }
 
 -(NSString*)getTextForSection:(int)section index:(int)index

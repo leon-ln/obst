@@ -14,6 +14,7 @@
 #import "LLSqlHandler.h"
 #import "LLCommunicationHandler.h"
 
+
 @implementation LLCandidateCaseProcedure
 
 @synthesize globalRating = _globalRating, options = _options, skipped = _skipped;
@@ -69,7 +70,7 @@
     
     [[LLSqlHandler shared] saveCandidateCaseProcedure:cc];
     
-    for (int i = 0; i < 5; i++)
+    for (int i = 0; i < 6; i++)
     {
         NSNumber *num = [self.globalRating objectAtIndex:i];
         
@@ -104,9 +105,9 @@
 {
     if(self = [super init])
     {
-        _globalRating = [[NSMutableArray alloc] initWithCapacity:5];
+        _globalRating = [[NSMutableArray alloc] initWithCapacity:6];
         
-        for (int i = 0; i < 5; i++)
+        for (int i = 0; i < 6; i++)
         {
             [_globalRating addObject:[NSNumber numberWithInt:-1]];
         }
