@@ -1,0 +1,75 @@
+package com.lol.sba.primer.app.db.value;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+import com.lol.sba.db.util.Read;
+import com.lol.sba.db.util.StatementFactory;
+import com.lol.sba.db.util.value.ValueKey;
+
+public class Hospital extends ValueKey<Hospital>
+{
+	private static final String INSERT = "INSERT INTO Hospital(name) VALUES (?)";
+	
+	private static final String UPDATE = "UPDATE Hospital SET name = ? WHERE hospital_id = ?";
+	
+	private static final String SELECT_BY_ID = "SELECT * FROM Hospital WHERE hospital_id = ?";
+	
+	private String name;
+	
+	public Hospital(ResultSet rs) throws SQLException
+	{
+		super(rs.getInt("hospital_id"));
+		
+		this.name = rs.getString("name");
+	}
+	
+	
+	
+	public Hospital(String name) {
+		super();
+		this.name = name;
+	}
+
+
+
+	public String getName() {
+		return name;
+	}
+	
+	@Override
+	public PreparedStatement createInsert(Connection con) throws SQLException 
+	{
+		PreparedStatement st = con.prepareStatement(INSERT, Statement.RETURN_GENERATED_KEYS);
+		
+		st.setString(1, name);
+		
+		return st;
+	}
+
+	@Override
+	public PreparedStatement createUpdate(Connection con) throws SQLException 
+	{
+		PreparedStatement st = con.prepareStatement(UPDATE);
+		
+		st.setString(1, name);
+		st.setInt(2, getId());
+		
+		return st;
+	}
+
+	@Override
+	public PreparedStatement createDelete(Connection con) throws SQLException 
+	{
+		throw new SQLException("Not implemented");
+	}
+
+	public static Read<Hospital> getReadById(int id)
+	{
+		return StatementFactory.create(SELECT_BY_ID, Hospital.class, id);
+	}
+
+}

@@ -1,0 +1,1 @@
+ALTER TABLE Session MODIFY session_id int(11) NOT NULL AUTO_INCREMENT;
