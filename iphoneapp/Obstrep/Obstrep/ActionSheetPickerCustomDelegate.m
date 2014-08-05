@@ -37,7 +37,10 @@
 {
     if([origin respondsToSelector:@selector(setHTMLString:)])
     {
-        [origin performSelector:@selector(setHTMLString:) withObject:[NSString stringWithFormat:@"<span style=\"font-size:14pt;\">%@</span>", self.titleForSelectedRow]];
+        if(self.selectedValue > 0)
+        {
+            [origin performSelector:@selector(setHTMLString:) withObject:[NSString stringWithFormat:@"<span style=\"font-size:14pt;\">%@</span>", self.titleForSelectedRow]];
+        }
     }
     else if ([origin respondsToSelector:@selector(setText:)]) {
         [origin performSelector:@selector(setText:) withObject:[NSString stringWithFormat:@"%@", self.titleForSelectedRow]];
