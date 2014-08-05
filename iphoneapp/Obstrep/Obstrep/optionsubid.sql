@@ -1,0 +1,1 @@
+alter table CaseProcedureOption add column sub_id INTEGER NOT NULL default 0;

@@ -14,6 +14,7 @@
 @property (strong,readonly) NSMutableArray *options;
 @property (assign,readonly) int skipped;
 
+-(void)setRowAnswerWithIndex:(int)index answer:(int)answer;
 -(void)setRowSelectedWithIndex:(int)index;
 -(void)setRowDeselectedWithIndex:(int)index;
 

@@ -9,11 +9,14 @@
 #import "LLCaseProcedure.h"
 #import "ActionSheetPickerGlobalRatingDelegate.h"
 #import "ActionSheetPickerMasteryRatingDelegate.h"
+#import "ActionSheetPickerCustomDelegate.h"
 #import "LLCandidateCaseProcedure.h"
 #import "LLSqlHandler.h"
 #import "LLUtil.h"
 #import "DTCoreText.h"
 #import "UIView+DTDebug.h"
+#import "LLDbCaseProcedureOption.h"
+#import "LLCaseProcedureOption.h"
 
 @interface LLCaseProcedure()
 {
@@ -144,7 +147,6 @@
     else if(indexPath.section == 1 || indexPath.section == 2 || indexPath.section == 3)
     {
         [cell setUserInteractionEnabled:YES];
-//        cell.textLabel.textAlignment = UITextAlignmentCenter;
     }
 	
 	return cell;
@@ -187,7 +189,24 @@
     }
     else if(indexPath.section == 1)
     {
-        [cc setRowSelectedWithIndex:indexPath.row];
+        LLCaseProcedureOption *opt = [self.options objectAtIndex:indexPath.row];
+        
+        if([opt isSimple])
+        {
+            [cc setRowSelectedWithIndex:indexPath.row];
+        }
+        else
+        {
+            UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
+            ActionSheetPickerCustomDelegate *delg = [opt actionPicker];
+            
+            if(delg.selectedValue < 0)
+            {
+                delg.selectedValue = 0;
+            }
+            
+            [ActionSheetCustomPicker showPickerWithTitle:delg.name delegate:delg showCancelButton:NO origin:cell];
+        }
     }
 }
 
@@ -195,7 +214,12 @@
 {
     if(indexPath.section == 1)
     {
-        [cc setRowDeselectedWithIndex:indexPath.row];
+        LLCaseProcedureOption *opt = [self.options objectAtIndex:indexPath.row];
+        
+        if([opt isSimple])
+        {
+            [cc setRowDeselectedWithIndex:indexPath.row];
+        }
     }
 }
 
@@ -203,7 +227,6 @@
 {
     DTAttributedTextCell *cell = (DTAttributedTextCell *)[self tableView:tableView preparedCellForIndexPath:indexPath];
     
-    NSLog(@"FUUUUUUUUUUUUUUUUUU: %f %i", [cell requiredRowHeightInTableView:tableView], rand());
 	return [cell requiredRowHeightInTableView:tableView];
 }
 
@@ -215,7 +238,23 @@
     }
     else if(section == 1)
     {
-        return [self.options objectAtIndex:index];
+        LLCaseProcedureOption *opt = [self.options objectAtIndex:index];
+        
+        if([opt isSimple])
+        {
+            return [opt text];
+        }
+        else
+        {
+            ActionSheetPickerCustomDelegate *delg = [opt actionPicker];
+            
+            if(delg.selectedValue > 0)
+            {
+                return [delg titleForSelectedRow];
+            }
+            
+            return delg.name;
+        }
     }
     else if(section == 2)
     {
@@ -238,7 +277,6 @@
         
         if(selectedVal > 0)
         {
-            //return [NSString stringWithFormat:@"%@: %i",delg.name,selectedVal];
             return [delg titleForSelectedRow];
         }
         
@@ -307,7 +345,20 @@
     // Set selected options
     for (int i = 0; i < [self.options count]; i++)
     {
+        LLCaseProcedureOption *opt = [self.options objectAtIndex:i];
         NSNumber *ans = [cc.options objectAtIndex:i];
+        
+        if(![opt isSimple])
+        {
+            ActionSheetPickerCustomDelegate *delg = [opt actionPicker];
+            
+            delg.selectedValue = ans.integerValue;
+            
+            if(ans.integerValue <= 0)
+            {
+                delg.selectedValue = -1;
+            }
+        }
         
         if(ans.integerValue > 0)
         {
@@ -337,12 +388,22 @@
     
     [globans addObject:[NSNumber numberWithInt:ga]];
     
-    
-    
     cc.globalRating = globans;
     
-    [cc saveWithSessionId:sessionId candidateGuid:candidateGuid opeartorId:operatorId caseProcedureId:self.caseId];
+    /* Save new option values */
+    for(int i = 0; i < _options.count; i++)
+    {
+        LLCaseProcedureOption *opt = [_options objectAtIndex:i];
+        
+        if(![opt isSimple])
+        {
+            int answer = [opt.actionPicker selectedValue];
+            
+            [cc setRowAnswerWithIndex:i answer:answer];
+        }
+    }
     
+    [cc saveWithSessionId:sessionId candidateGuid:candidateGuid opeartorId:operatorId caseProcedureId:self.caseId];
 }
 
 -(void)skipped:(int)skipped sessionId:(int)sessionId candidateGuid:(NSString*)candidateGuid opeartorId:(int)operatorId
@@ -371,6 +432,33 @@
         _caseId = caseId;
         _description = description;
         _options = options;
+        
+        NSMutableArray *tmpOptions = [NSMutableArray array];
+        NSMutableDictionary *dict = [NSMutableDictionary dictionary];
+        
+        for(LLDbCaseProcedureOption *opt in options)
+        {
+            id foundArray = [dict objectForKey: @(opt.optionId)];
+            
+            if ( nil == foundArray )
+            {
+                foundArray = [NSMutableArray array];
+                [dict setObject: foundArray forKey: @(opt.optionId)];
+            }
+            
+            [foundArray addObject: opt];
+        }
+        
+        for(NSNumber *num in dict)
+        {
+            NSArray *subOpts = [dict objectForKey:num];
+            
+            [tmpOptions addObject:[[LLCaseProcedureOption alloc] initWithId:[num integerValue] options:subOpts]];
+        }
+        
+        _options = [tmpOptions sortedArrayUsingSelector:@selector(compare:)];
+        
+        NSLog(@"Options: %@", _options);
         
         _index = index;
         

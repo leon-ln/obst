@@ -104,7 +104,6 @@
     sqlite3_stmt *compiledStatement;
     if(sqlite3_prepare_v2(database, sqlStatement, -1, &compiledStatement, NULL) == SQLITE_OK)
     {
-        // Loop through the results and add them to the feeds array
         if(sqlite3_step(compiledStatement) == SQLITE_ROW)
         {
             buildnum = sqlite3_column_int64(compiledStatement, 0);

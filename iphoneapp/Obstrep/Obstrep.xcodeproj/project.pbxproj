@@ -23,6 +23,8 @@
 		352E479416D564CF0079C4DF /* LLSummationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 352E479316D564CF0079C4DF /* LLSummationViewController.m */; };
 		3544BCD81722DD6B0059AFA1 /* LLDbSession.m in Sources */ = {isa = PBXBuildFile; fileRef = 3544BCD71722DD6B0059AFA1 /* LLDbSession.m */; };
 		3544BCDA1722E1790059AFA1 /* supportorder.sql in Resources */ = {isa = PBXBuildFile; fileRef = 3544BCD91722E1790059AFA1 /* supportorder.sql */; };
+		3544D614190138BB000A3B44 /* LLCaseProcedureOption.m in Sources */ = {isa = PBXBuildFile; fileRef = 3544D613190138BB000A3B44 /* LLCaseProcedureOption.m */; };
+		3544D61619028E75000A3B44 /* optionsubid.sql in Resources */ = {isa = PBXBuildFile; fileRef = 3544D61519028E75000A3B44 /* optionsubid.sql */; };
 		356229D915D3DF3500FEC4AC /* LLTranslationTable.m in Sources */ = {isa = PBXBuildFile; fileRef = 356229D815D3DF3500FEC4AC /* LLTranslationTable.m */; };
 		356C1C7A15D28B5000D67D5D /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 356C1C7915D28B5000D67D5D /* UIKit.framework */; };
 		356C1C7C15D28B5000D67D5D /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 356C1C7B15D28B5000D67D5D /* Foundation.framework */; };
@@ -50,9 +52,11 @@
 		3581F50817EF5A5100CD42E4 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3581F50717EF5A5100CD42E4 /* QuartzCore.framework */; };
 		3585304316D297F600B4B3AF /* LLSessionsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 3585304216D297F600B4B3AF /* LLSessionsViewController.m */; };
 		3585304616D2B03100B4B3AF /* LLCaseTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 3585304516D2B03100B4B3AF /* LLCaseTableViewController.m */; };
+		358A908F1903DBED00CC2B7F /* optionsubidkey.sql in Resources */ = {isa = PBXBuildFile; fileRef = 358A908E1903DBED00CC2B7F /* optionsubidkey.sql */; };
 		35984CD715D911FE00C8394A /* LLCommunicationHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 35984CD615D911FE00C8394A /* LLCommunicationHandler.m */; };
 		359A05AF16C702200083021F /* LLSqlHandlerLib.h in Resources */ = {isa = PBXBuildFile; fileRef = 359A05AD16C702200083021F /* LLSqlHandlerLib.h */; };
 		35C0DD6C15D2D72500BD5361 /* ActionSheetPickerStationPositionDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 35C0DD6215D2D72500BD5361 /* ActionSheetPickerStationPositionDelegate.m */; };
+		35C8E67D18FB00CC00981F28 /* ActionSheetPickerCustomDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 35C8E67C18FB00CC00981F28 /* ActionSheetPickerCustomDelegate.m */; };
 		35CC723D16C67A65003A0934 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 35CC723C16C67A65003A0934 /* Default-568h@2x.png */; };
 		35D222F615D698B10000D887 /* LLAddCandidateViewControler.m in Sources */ = {isa = PBXBuildFile; fileRef = 35D222F515D698B10000D887 /* LLAddCandidateViewControler.m */; };
 		35D222FA15D6BE790000D887 /* LLViewData.m in Sources */ = {isa = PBXBuildFile; fileRef = 35D222F915D6BE790000D887 /* LLViewData.m */; };
@@ -100,6 +104,9 @@
 		3544BCD61722DD6B0059AFA1 /* LLDbSession.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLDbSession.h; sourceTree = "<group>"; };
 		3544BCD71722DD6B0059AFA1 /* LLDbSession.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLDbSession.m; sourceTree = "<group>"; };
 		3544BCD91722E1790059AFA1 /* supportorder.sql */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = supportorder.sql; sourceTree = "<group>"; };
+		3544D612190138BB000A3B44 /* LLCaseProcedureOption.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLCaseProcedureOption.h; sourceTree = "<group>"; };
+		3544D613190138BB000A3B44 /* LLCaseProcedureOption.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLCaseProcedureOption.m; sourceTree = "<group>"; };
+		3544D61519028E75000A3B44 /* optionsubid.sql */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = optionsubid.sql; sourceTree = "<group>"; };
 		354A6B4716C6A55F00F6B183 /* Obstrep copy-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Obstrep copy-Info.plist"; path = "/Users/leon/Dropbox/Obstrep/iphoneapp/Obstrep/Obstrep copy-Info.plist"; sourceTree = "<absolute>"; };
 		356229D715D3DF3500FEC4AC /* LLTranslationTable.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLTranslationTable.h; sourceTree = "<group>"; };
 		356229D815D3DF3500FEC4AC /* LLTranslationTable.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLTranslationTable.m; sourceTree = "<group>"; };
@@ -141,11 +148,14 @@
 		3585304216D297F600B4B3AF /* LLSessionsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLSessionsViewController.m; sourceTree = "<group>"; };
 		3585304416D2B03100B4B3AF /* LLCaseTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLCaseTableViewController.h; sourceTree = "<group>"; };
 		3585304516D2B03100B4B3AF /* LLCaseTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLCaseTableViewController.m; sourceTree = "<group>"; };
+		358A908E1903DBED00CC2B7F /* optionsubidkey.sql */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = optionsubidkey.sql; sourceTree = "<group>"; };
 		35984CD515D911FE00C8394A /* LLCommunicationHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLCommunicationHandler.h; sourceTree = "<group>"; };
 		35984CD615D911FE00C8394A /* LLCommunicationHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLCommunicationHandler.m; sourceTree = "<group>"; };
 		359A05AD16C702200083021F /* LLSqlHandlerLib.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = LLSqlHandlerLib.h; path = Sql/LLSqlHandlerLib.h; sourceTree = "<group>"; };
 		35C0DD6215D2D72500BD5361 /* ActionSheetPickerStationPositionDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ActionSheetPickerStationPositionDelegate.m; path = Obstrep/ActionSheetPickerStationPositionDelegate.m; sourceTree = SOURCE_ROOT; };
 		35C0DD7115D2D7A400BD5361 /* ActionSheetPickerStationPositionDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ActionSheetPickerStationPositionDelegate.h; sourceTree = "<group>"; };
+		35C8E67B18FB00CC00981F28 /* ActionSheetPickerCustomDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ActionSheetPickerCustomDelegate.h; sourceTree = "<group>"; };
+		35C8E67C18FB00CC00981F28 /* ActionSheetPickerCustomDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ActionSheetPickerCustomDelegate.m; sourceTree = "<group>"; };
 		35CC723C16C67A65003A0934 /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Default-568h@2x.png"; path = "../Default-568h@2x.png"; sourceTree = "<group>"; };
 		35D222F415D698B10000D887 /* LLAddCandidateViewControler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLAddCandidateViewControler.h; sourceTree = "<group>"; };
 		35D222F515D698B10000D887 /* LLAddCandidateViewControler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLAddCandidateViewControler.m; sourceTree = "<group>"; };
@@ -222,6 +232,8 @@
 				35C0DD6215D2D72500BD5361 /* ActionSheetPickerStationPositionDelegate.m */,
 				3504401716D6989700F7216A /* ActionSheetPickerGlobalRatingDelegate.h */,
 				3504401816D6989700F7216A /* ActionSheetPickerGlobalRatingDelegate.m */,
+				35C8E67B18FB00CC00981F28 /* ActionSheetPickerCustomDelegate.h */,
+				35C8E67C18FB00CC00981F28 /* ActionSheetPickerCustomDelegate.m */,
 			);
 			name = ActionPicker;
 			sourceTree = "<group>";
@@ -343,6 +355,8 @@
 				352B204515D547410020B6D5 /* LLCandidateCaseHead.m */,
 				3522D43B16D41BFB005629AA /* LLCaseProcedure.h */,
 				3522D43C16D41BFB005629AA /* LLCaseProcedure.m */,
+				3544D612190138BB000A3B44 /* LLCaseProcedureOption.h */,
+				3544D613190138BB000A3B44 /* LLCaseProcedureOption.m */,
 				3504401A16D6AD4000F7216A /* LLCandidateCaseProcedure.h */,
 				3504401B16D6AD4000F7216A /* LLCandidateCaseProcedure.m */,
 				356C506815DBED86009C509D /* LLCurrentUser.h */,
@@ -376,6 +390,8 @@
 				357431E915DF2AAE002838B7 /* supportskipped.sql */,
 				3544BCD91722E1790059AFA1 /* supportorder.sql */,
 				35F76FB817834FE60088A7EB /* forcepull.sql */,
+				3544D61519028E75000A3B44 /* optionsubid.sql */,
+				358A908E1903DBED00CC2B7F /* optionsubidkey.sql */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -441,11 +457,13 @@
 				357431EA15DF2AAE002838B7 /* supportskipped.sql in Resources */,
 				35CC723D16C67A65003A0934 /* Default-568h@2x.png in Resources */,
 				359A05AF16C702200083021F /* LLSqlHandlerLib.h in Resources */,
+				3544D61619028E75000A3B44 /* optionsubid.sql in Resources */,
 				35FC0B8B16C714450019CE26 /* Default.png in Resources */,
 				35FC0B8D16C714560019CE26 /* Default@2x.png in Resources */,
 				35705B9017EF8A300015067A /* Images.xcassets in Resources */,
 				35FC0B9316C729140019CE26 /* LLJsonHandler.h in Resources */,
 				35FC0B9916C72AF60019CE26 /* LLUtil.h in Resources */,
+				358A908F1903DBED00CC2B7F /* optionsubidkey.sql in Resources */,
 				35FC0B9D16C730510019CE26 /* ActionSheetPicker.h in Resources */,
 				3544BCDA1722E1790059AFA1 /* supportorder.sql in Resources */,
 				35F76FB917834FE60088A7EB /* forcepull.sql in Resources */,
@@ -497,7 +515,9 @@
 				3522D43D16D41BFB005629AA /* LLCaseProcedure.m in Sources */,
 				3522D44016D43436005629AA /* LLSessionHandler.m in Sources */,
 				352E479416D564CF0079C4DF /* LLSummationViewController.m in Sources */,
+				35C8E67D18FB00CC00981F28 /* ActionSheetPickerCustomDelegate.m in Sources */,
 				3504401916D6989700F7216A /* ActionSheetPickerGlobalRatingDelegate.m in Sources */,
+				3544D614190138BB000A3B44 /* LLCaseProcedureOption.m in Sources */,
 				3504401C16D6AD4100F7216A /* LLCandidateCaseProcedure.m in Sources */,
 				3504402216D6C64D00F7216A /* LLDbCandidateCaseProcedure.m in Sources */,
 				3504402516D6CF3300F7216A /* LLDbCandidateCaseProcedureOption.m in Sources */,
@@ -596,7 +616,7 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Obstrep/Obstrep-Prefix.pch";
 				INFOPLIST_FILE = "Obstrep/Obstrep-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 7.1;
 				ONLY_ACTIVE_ARCH = NO;
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -617,7 +637,7 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Obstrep/Obstrep-Prefix.pch";
 				INFOPLIST_FILE = "Obstrep/Obstrep-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 7.1;
 				ONLY_ACTIVE_ARCH = NO;
 				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";

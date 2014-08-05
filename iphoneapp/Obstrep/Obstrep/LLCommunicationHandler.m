@@ -34,7 +34,7 @@
 
 @implementation LLCommunicationHandler
 
-static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep/obstrep.ap";
+static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
 
 
 -(int)getCurrentHospitalId
@@ -89,7 +89,6 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep/obstrep.ap";
 
 -(LLCurrentUser*)doLoginWithUsername:(NSString*)username password:(NSString*)password
 {
-    //obstrep/obstrep
     NSString *resp = [LLJsonHandler doHttpRequestWithUsername:username password:password url:SEVER_URL];
     
     if([resp length] == 0)
@@ -165,7 +164,7 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep/obstrep.ap";
         
         for(NSDictionary *item in jsonArray)
         {
-            NSNumber *num = [item valueForKey:@"sessionid"];
+            NSNumber *num = [item valueForKey:@"id"];
             int sessionId = [num intValue];
             num = [item valueForKey:@"cindex"];
             int cindex = [num intValue];
@@ -271,7 +270,7 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep/obstrep.ap";
         
         for(NSDictionary *item in jsonArray)
         {
-            NSNumber *num = [item valueForKey:@"caseprocedureid"];
+            NSNumber *num = [item valueForKey:@"id"];
             int caseId = [num intValue];
             
             NSString *description = [item valueForKey:@"description"];
@@ -329,7 +328,10 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep/obstrep.ap";
             
             NSString *otext = [item valueForKey:@"otext"];
             
-            cas = [[LLDbCaseProcedureOption alloc] initWithCaseProcedureId:caseId optionId:optionID otext:otext];
+            num = [item valueForKey:@"subid"];
+            int subId = [num intValue];
+            
+            cas = [[LLDbCaseProcedureOption alloc] initWithCaseProcedureId:caseId optionId:optionID subId:subId otext:otext];
             
             [cases addObject:cas];
         }
@@ -426,8 +428,6 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep/obstrep.ap";
             return YES;
         }
         
-        
-        
         NSMutableArray *cases = [[NSMutableArray alloc] init];
         
         LLCandidate *cas;
@@ -485,15 +485,9 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep/obstrep.ap";
     
     int returnCode = [LLJsonHandler uploadObjects:jsonable action:@"pushcandidates" session:session url:SEVER_URL];
     
-    if(returnCode == 200)// || returnCode == 400)
+    if(returnCode == 200)
     {
         int synced = 1;
-        
-//        if(returnCode == 400)
-//        {
-//            // Bad request synced, don't try to sync this again
-//            synced = 2;
-//        }
         
         // Upload suncceeded, mark candidates as synced.
         for(LLCandidate *cand in candidates)
@@ -539,15 +533,9 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep/obstrep.ap";
     
     int returnCode = [LLJsonHandler uploadObjects:jsonable action:@"pushccprocedure" session:session url:SEVER_URL];
     
-    if(returnCode == 200)// || returnCode == 400)
+    if(returnCode == 200)
     {
         int synced = 1;
-        
-//        if(returnCode == 400)
-//        {
-//            // Bad request synced, don't try to sync this again
-//            synced = 2;
-//        }
         
         // Upload suncceeded, mark candidates as synced.
         for(LLDbCandidateCaseProcedure *cand in candCases)
@@ -654,15 +642,9 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep/obstrep.ap";
     
     int returnCode = [LLJsonHandler uploadObjects:jsonable action:@"pushccprocedureglobal" session:session url:SEVER_URL];
     
-    if(returnCode == 200)// || returnCode == 400)
+    if(returnCode == 200)
     {
         int synced = 1;
-        
-//        if(returnCode == 400)
-//        {
-//            // Bad request synced, don't try to sync this again
-//            synced = 2;
-//        }
         
         // Upload suncceeded, mark candidates as synced.
         for(LLDbCandidateCaseProcedureGlobal *cand in candCases)
@@ -769,15 +751,9 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep/obstrep.ap";
     
     int returnCode = [LLJsonHandler uploadObjects:jsonable action:@"pushccprocedureoption" session:session url:SEVER_URL];
     
-    if(returnCode == 200)// || returnCode == 400)
+    if(returnCode == 200)
     {
         int synced = 1;
-        
-//        if(returnCode == 400)
-//        {
-//            // Bad request synced, don't try to sync this again
-//            synced = 2;
-//        }
         
         // Upload suncceeded, mark candidates as synced.
         for(LLDbCandidateCaseProcedureOption *cand in candCases)
@@ -884,15 +860,9 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep/obstrep.ap";
     
     int returnCode = [LLJsonHandler uploadObjects:jsonable action:@"pushsessionstates" session:session url:SEVER_URL];
     
-    if(returnCode == 200)// || returnCode == 400)
+    if(returnCode == 200)
     {
         int synced = 1;
-        
-//        if(returnCode == 400)
-//        {
-//            // Bad request synced, don't try to sync this again
-//            synced = 2;
-//        }
         
         // Upload suncceeded, mark candidates as synced.
         for(LLSessionState *cand in candCases)
@@ -1005,15 +975,9 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep/obstrep.ap";
     
     int returnCode = [LLJsonHandler uploadObjects:jsonable action:@"pushcchead" session:session url:SEVER_URL];
     
-    if(returnCode == 200)// || returnCode == 400)
+    if(returnCode == 200)
     {
         int synced = 1;
-        
-//        if(returnCode == 400)
-//        {
-//            // Bad request synced, don't try to sync this again
-//            synced = 2;
-//        }
         
         // Upload suncceeded, mark candidates as synced.
         for(LLCandidateCaseHead *cand in candCases)
@@ -1199,9 +1163,6 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep/obstrep.ap";
         success = [self pullSyncCandidateCaseProcedureGlobalRatingWithSession:[currentUser session] modified:lastModified] && success;
         success = [self pullSyncSessionStatesWithSession:[currentUser session] modified:lastModified] && success;
         
-//        // Build the session table
-//        [[LLSqlHandler shared] fixSessionTable];
-        
         if(success)
         {
             [[LLSqlHandler shared] saveLastPull:nowPull];
@@ -1235,11 +1196,6 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep/obstrep.ap";
     }
 }
 
-//-(void)setDirtyData
-//{
-//    dirtyData = YES;
-//}
-
 -(void)syncData
 {
     currentUser = [[LLSqlHandler shared] getCurrentUser];
@@ -1270,42 +1226,6 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep/obstrep.ap";
     }
 }
 
-//-(void)pushTimer
-//{
-//    dispatch_async(serialQueue, ^{
-//        [self doPushSync];
-//    });
-//    @synchronized(self)
-//    {
-//        if(dirtyData && [self haveConnection])
-//        {
-//            if([self doPushSync])
-//            {
-//                dirtyData = NO;
-//            }
-//            else 
-//            {
-//                NSLog(@"Push sync failed, trying again next timer fire.");
-//            }
-//        }
-//    }
-//}
-//
-//-(void)pullTimer
-//{
-//    dispatch_async(serialQueue, ^{
-//        [self doPullSync];
-//    });
-//    
-//    if([self haveConnection])
-//    {
-//        if(![self doPullSync])
-//        {
-//            NSLog(@"Pull sync failed, trying again next timer fire");
-//        }
-//    }
-//}
-
 #pragma mark Singleton Methods
 
 + (id)shared {
@@ -1322,22 +1242,8 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep/obstrep.ap";
     if (self = [super init]) 
     {
         serialQueue = dispatch_queue_create("com.2ldev.obstrep.commhandler", DISPATCH_QUEUE_SERIAL);
-        
-//        // Timer fo pushing out data to the server, such as the candidate cases and new candidates
-//        [NSTimer scheduledTimerWithTimeInterval:1.0
-//                                         target:self
-//                                       selector:@selector(pushTimer)
-//                                       userInfo:nil
-//                                        repeats:YES];
-//        
-//        // Timer for puling data form the server, such as new cases and candidates from other persons
-//        [NSTimer scheduledTimerWithTimeInterval:300.0
-//                                         target:self
-//                                       selector:@selector(pullTimer)
-//                                       userInfo:nil
-//                                        repeats:YES];
-
     }
+    
     return self;
 }
 

@@ -42,13 +42,27 @@
         {
             cas = [self getCaseHeadForId:scase.caseId index:[cases count]];
             
-            [cases addObject:cas];
+            if(cas != nil)
+            {
+                [cases addObject:cas];
+            }
+            else
+            {
+                NSLog(@"Did not find CaseHead for caseid = %i", scase.caseId);
+            }
         }
         else if(scase.caseType == 1)
         {
             cas = [self getCaseProcedureForId:scase.caseId index:[cases count]];
             
-            [cases addObject:cas];
+            if(cas != nil)
+            {
+                [cases addObject:cas];
+            }
+            else
+            {
+                NSLog(@"Did not find CaseProcedure for caseid = %i", scase.caseId);
+            }
         }
         else
         {
@@ -251,13 +265,14 @@
 {
     sqlite3_stmt *stmt=nil;
     
-    NSString *sql = @"INSERT OR REPLACE INTO CaseProcedureOption(caseprocedure_id, option_id, otext) VALUES(?,?,?)";
+    NSString *sql = @"INSERT OR REPLACE INTO CaseProcedureOption(caseprocedure_id, option_id, otext, sub_id) VALUES(?,?,?,?)";
     
     if(sqlite3_prepare_v2(database,[sql UTF8String], -1, &stmt, NULL) == SQLITE_OK)
     {
         sqlite3_bind_int(stmt, 1, cas.caseProcedureId);
         sqlite3_bind_int(stmt, 2, cas.optionId);
         sqlite3_bind_text(stmt, 3, [cas.otext UTF8String], -1, SQLITE_TRANSIENT);
+        sqlite3_bind_int(stmt, 4, cas.subId);
         
         if (sqlite3_step(stmt) == SQLITE_DONE) {
         }
@@ -320,9 +335,10 @@
 -(NSArray*)getCaseProcedureOptionsForId:(unsigned int)caseId
 {
     NSMutableArray *options = [[NSMutableArray alloc] init];
+    LLDbCaseProcedureOption *cas;
     
     // Setup the SQL Statement and compile it for faster access
-    const char *sqlStatement = "select otext from CaseProcedureOption where caseprocedure_id = ? order by option_id;";
+    const char *sqlStatement = "select option_id, otext, sub_id from CaseProcedureOption where caseprocedure_id = ? order by option_id, sub_id;";
     sqlite3_stmt *compiledStatement;
     if(sqlite3_prepare_v2(database, sqlStatement, -1, &compiledStatement, NULL) == SQLITE_OK)
     {
@@ -331,11 +347,17 @@
         // Loop through the results and add them to the feeds array
         while(sqlite3_step(compiledStatement) == SQLITE_ROW)
         {
-            NSString *optionText = [NSString stringWithUTF8String:(const char*)sqlite3_column_text(compiledStatement, 0)];
+            int optionId = sqlite3_column_int(compiledStatement, 0);
+            NSString *optionText = [NSString stringWithUTF8String:(const char*)sqlite3_column_text(compiledStatement, 1)];
+         
+            int subId = sqlite3_column_int(compiledStatement, 2);
             
             NSString *fixedLines = [optionText stringByReplacingOccurrencesOfString:@"\\n" withString:@"\n"];
             
-            [options addObject:fixedLines];
+            cas = [[LLDbCaseProcedureOption alloc] initWithCaseProcedureId:caseId optionId:optionId subId:subId otext:fixedLines];
+
+            
+            [options addObject:cas];
         }
     }
     else
@@ -1319,6 +1341,9 @@
         [buildToResource setObject:@"supportskipped" forKey:[NSNumber numberWithInt:44]];
         [buildToResource setObject:@"supportorder" forKey:[NSNumber numberWithInt:321]];
         [buildToResource setObject:@"forcepull" forKey:[NSNumber numberWithInt:336]];
+        [buildToResource setObject:@"optionsubid" forKey:[NSNumber numberWithInt:411]];
+        [buildToResource setObject:@"optionsubidkey" forKey:[NSNumber numberWithInt:423]];
+        
         
         [self checkAndCreateDatabaseWithName:@"obstrep.db" updateResources:buildToResource];
 

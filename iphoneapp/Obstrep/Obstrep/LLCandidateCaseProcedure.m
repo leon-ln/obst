@@ -19,14 +19,19 @@
 
 @synthesize globalRating = _globalRating, options = _options, skipped = _skipped;
 
+-(void)setRowAnswerWithIndex:(int)index answer:(int)answer
+{
+    [_options setObject:[NSNumber numberWithInt:answer] atIndexedSubscript:index];
+}
+
 -(void)setRowSelectedWithIndex:(int)index
 {
-    [_options setObject:[NSNumber numberWithInt:1] atIndexedSubscript:index];
+    [self setRowAnswerWithIndex:index answer:1];
 }
 
 -(void)setRowDeselectedWithIndex:(int)index
 {
-    [_options setObject:[NSNumber numberWithInt:0] atIndexedSubscript:index];
+    [self setRowAnswerWithIndex:index answer:0];
 }
 
 -(int)getTotalGlobal
