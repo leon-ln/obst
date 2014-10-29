@@ -10,7 +10,7 @@
 
 @implementation LLJsonHandler
 
-+(int)uploadObjects:(NSMutableArray*)objects action:(NSString*)action session:(NSString*)session url:(NSString *)url
++(NSInteger)uploadObjects:(NSMutableArray*)objects action:(NSString*)action session:(NSString*)session url:(NSString *)url
 {
     NSError *e = nil;
     NSData *data = [NSJSONSerialization dataWithJSONObject:objects options:0 error:&e];
@@ -91,11 +91,11 @@
         return @"";
     }
     
-    int responseStatusCode = [theResponse statusCode];
+    NSInteger responseStatusCode = [theResponse statusCode];
     
     if(responseStatusCode != 200)
     {
-        NSLog(@"Bad response code %i for request %@", responseStatusCode, requestString);
+        NSLog(@"Bad response code %zd for request %@", responseStatusCode, requestString);
         
         return @"";
     }
@@ -103,7 +103,7 @@
     return theResponseString;
 }
 
-+(int)doPostWithJson:(NSString *)json action:(NSString *)action session:(NSString *)session url:(NSString *)url
++(NSInteger)doPostWithJson:(NSString *)json action:(NSString *)action session:(NSString *)session url:(NSString *)url
 {
     NSURL *theURL = [NSURL URLWithString:url];
     NSMutableURLRequest *theRequest = [NSMutableURLRequest requestWithURL:theURL cachePolicy:NSURLRequestReloadIgnoringCacheData timeoutInterval:10.0f];
@@ -135,11 +135,11 @@
         return -1;
     }
     
-    int responseStatusCode = [theResponse statusCode];
+    NSInteger responseStatusCode = [theResponse statusCode];
     
     if(responseStatusCode != 200)
     {
-        NSLog(@"Bad response code %i for request %@", responseStatusCode, myRequestString);
+        NSLog(@"Bad response code %tu for request %@", responseStatusCode, myRequestString);
     }
     
     return responseStatusCode;

@@ -102,7 +102,7 @@
     static NSString *questionTextCell = @"questionText";
     
 	// workaround for iOS 5 bug
-	NSString *key = [NSString stringWithFormat:@"%d-%d", indexPath.section, indexPath.row];
+	NSString *key = [NSString stringWithFormat:@"%ld-%ld", (long)indexPath.section, (long)indexPath.row];
 	
 	DTAttributedTextCell *cell = [cellCache objectForKey:key];
     
@@ -160,7 +160,7 @@
 	return [cell requiredRowHeightInTableView:tableView];
 }
 
--(NSString*)getTextForSection:(int)section index:(int)index
+-(NSString*)getTextForSection:(NSInteger)section index:(NSInteger)index
 {
     if(section == 0)
     {
@@ -189,7 +189,7 @@
     }
     else
     {
-        NSLog(@"Unknown section in LLCaseHead: %i", section);
+        NSLog(@"Unknown section in LLCaseHead: %li", (long)section);
         return nil;
     }
 }

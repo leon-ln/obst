@@ -7,6 +7,7 @@
 //
 
 #import "ActionSheetPickerCustomDelegate.h"
+#import "DTCoreText.h"
 
 @implementation ActionSheetPickerCustomDelegate
 @synthesize selectedValue, name, options = _options;
@@ -35,16 +36,20 @@
 
 - (void)actionSheetPickerDidSucceed:(AbstractActionSheetPicker *)actionSheetPicker origin:(id)origin
 {
-    if([origin respondsToSelector:@selector(setHTMLString:)])
-    {
-        if(self.selectedValue > 0)
-        {
-            [origin performSelector:@selector(setHTMLString:) withObject:[NSString stringWithFormat:@"<span style=\"font-size:14pt;\">%@</span>", self.titleForSelectedRow]];
-        }
+    DTAttributedTextCell *cell = (DTAttributedTextCell*)origin;
+    
+    [cell setHTMLString:[self fullText]];
+    
+    id view = [cell superview];
+    
+    while (view && [view isKindOfClass:[UITableView class]] == NO) {
+        view = [view superview];
     }
-    else if ([origin respondsToSelector:@selector(setText:)]) {
-        [origin performSelector:@selector(setText:) withObject:[NSString stringWithFormat:@"%@", self.titleForSelectedRow]];
-    }
+    
+    UITableView *tableView = (UITableView *)view;
+    
+    [cell setNeedsLayout];
+    [tableView reloadData];
 }
 
 /////////////////////////////////////////////////////////////////////////
@@ -58,7 +63,6 @@
 
 - (NSInteger)pickerView:(UIPickerView *)pickerView numberOfRowsInComponent:(NSInteger)component
 {
-    // Returns
     switch (component) {
         case 0: return [self.options count];
     }
@@ -95,6 +99,18 @@
 -(NSString*)titleForSelectedRow
 {
     return [self titleForRow:selectedValue-1];
+}
+
+-(NSString*)fullText
+{
+    if(selectedValue > 0)
+    {
+        return [NSString stringWithFormat:@"<span style=\"font-size:14pt;\"><b>%@:</b><br>%@</span>", self.name, self.titleForSelectedRow];
+    }
+    else
+    {
+        return [NSString stringWithFormat:@"<span style=\"font-size:14pt;\"><b>%@</b></span>", self.name];
+    }
 }
 
 /////////////////////////////////////////////////////////////////////////

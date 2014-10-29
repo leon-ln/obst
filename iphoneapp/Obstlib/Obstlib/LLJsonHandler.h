@@ -10,7 +10,7 @@
 
 @interface LLJsonHandler : NSObject
 
-+(int)uploadObjects:(NSMutableArray*)objects action:(NSString*)action session:(NSString*)session url:(NSString *)url;
++(NSInteger)uploadObjects:(NSMutableArray*)objects action:(NSString*)action session:(NSString*)session url:(NSString *)url;
 
 +(NSString*)doHttpRequestWithUsername:(NSString*)username password:(NSString*)password url:(NSString *)url;
 
@@ -24,6 +24,6 @@
 
 +(NSString*)doHTTpRequestWithRequestString:(NSString*)requestString url:(NSString *)url;
 
-+(int)doPostWithJson:(NSString *)json action:(NSString *)action session:(NSString *)session url:(NSString *)url;
++(NSInteger)doPostWithJson:(NSString *)json action:(NSString *)action session:(NSString *)session url:(NSString *)url;
 
 @end

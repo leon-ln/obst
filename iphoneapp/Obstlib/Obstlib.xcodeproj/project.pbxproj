@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		359890EE16C7E59500E832C4 /* LLLocalNotificationHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 359890ED16C7E59500E832C4 /* LLLocalNotificationHandler.m */; };
+		35B9572419E1A9E300A470F1 /* ActionSheetLocalePicker.m in Sources */ = {isa = PBXBuildFile; fileRef = 35B9572119E1A9E300A470F1 /* ActionSheetLocalePicker.m */; };
+		35B9572519E1A9E300A470F1 /* SWActionSheet.m in Sources */ = {isa = PBXBuildFile; fileRef = 35B9572319E1A9E300A470F1 /* SWActionSheet.m */; };
 		35F3F22116C6F5AF007BD383 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 35F3F22016C6F5AF007BD383 /* Foundation.framework */; };
 		35F3F23316C6F5D9007BD383 /* LLSqlHandlerLib.m in Sources */ = {isa = PBXBuildFile; fileRef = 35F3F23016C6F5D9007BD383 /* LLSqlHandlerLib.m */; };
 		35F3F23416C6F5D9007BD383 /* LLSqlUpdaterLib.m in Sources */ = {isa = PBXBuildFile; fileRef = 35F3F23216C6F5D9007BD383 /* LLSqlUpdaterLib.m */; };
@@ -36,6 +38,10 @@
 /* Begin PBXFileReference section */
 		359890EC16C7E59500E832C4 /* LLLocalNotificationHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLLocalNotificationHandler.h; sourceTree = "<group>"; };
 		359890ED16C7E59500E832C4 /* LLLocalNotificationHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLLocalNotificationHandler.m; sourceTree = "<group>"; };
+		35B9572019E1A9E300A470F1 /* ActionSheetLocalePicker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ActionSheetLocalePicker.h; path = Pickers/ActionSheetLocalePicker.h; sourceTree = "<group>"; };
+		35B9572119E1A9E300A470F1 /* ActionSheetLocalePicker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ActionSheetLocalePicker.m; path = Pickers/ActionSheetLocalePicker.m; sourceTree = "<group>"; };
+		35B9572219E1A9E300A470F1 /* SWActionSheet.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWActionSheet.h; path = Pickers/SWActionSheet.h; sourceTree = "<group>"; };
+		35B9572319E1A9E300A470F1 /* SWActionSheet.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWActionSheet.m; path = Pickers/SWActionSheet.m; sourceTree = "<group>"; };
 		35F3F21D16C6F5AF007BD383 /* libObstlib.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libObstlib.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		35F3F22016C6F5AF007BD383 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		35F3F22416C6F5AF007BD383 /* Obstlib-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Obstlib-Prefix.pch"; sourceTree = "<group>"; };
@@ -171,6 +177,10 @@
 		35FC0B9E16C7307C0019CE26 /* Pickers */ = {
 			isa = PBXGroup;
 			children = (
+				35B9572019E1A9E300A470F1 /* ActionSheetLocalePicker.h */,
+				35B9572119E1A9E300A470F1 /* ActionSheetLocalePicker.m */,
+				35B9572219E1A9E300A470F1 /* SWActionSheet.h */,
+				35B9572319E1A9E300A470F1 /* SWActionSheet.m */,
 				35FC0B9F16C7309E0019CE26 /* AbstractActionSheetPicker.h */,
 				35FC0BA016C7309E0019CE26 /* AbstractActionSheetPicker.m */,
 				35FC0BA116C7309E0019CE26 /* ActionSheetCustomPicker.h */,
@@ -248,6 +258,8 @@
 				35FC0BAF16C7309E0019CE26 /* ActionSheetDatePicker.m in Sources */,
 				35FC0BB016C7309E0019CE26 /* ActionSheetDistancePicker.m in Sources */,
 				35FC0BB116C7309E0019CE26 /* ActionSheetStringPicker.m in Sources */,
+				35B9572419E1A9E300A470F1 /* ActionSheetLocalePicker.m in Sources */,
+				35B9572519E1A9E300A470F1 /* SWActionSheet.m in Sources */,
 				35FC0BB216C7309E0019CE26 /* DistancePickerView.m in Sources */,
 				359890EE16C7E59500E832C4 /* LLLocalNotificationHandler.m in Sources */,
 			);

@@ -18,7 +18,7 @@
     return [self initWithStation:0 position:0];
 }
 
-- (id)initWithStation:(int)station position:(int)position
+- (id)initWithStation:(NSInteger)station position:(NSInteger)position
 {
     if(self = [super init]) {
         stations = [[LLTranslationTable shared] stations];

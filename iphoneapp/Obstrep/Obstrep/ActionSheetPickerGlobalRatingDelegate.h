@@ -11,7 +11,7 @@
 
 @interface ActionSheetPickerGlobalRatingDelegate : NSObject <ActionSheetCustomPickerDelegate>
 
-@property (assign) int selectedValue;
+@property (assign) NSInteger selectedValue;
 @property (strong) NSString *name;
 
 - (id)initWithName:(NSString*)pickerName;

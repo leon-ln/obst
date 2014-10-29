@@ -1,0 +1,1 @@
+alter table CaseProcedure add column globalrating_id INTEGER NOT NULL default 0;

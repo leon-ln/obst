@@ -18,9 +18,9 @@
 @property (nonatomic, strong) NSString *strSelectedStation;
 @property (nonatomic, strong) NSString *strSelectedPosition;
 
-@property (assign) int selectedStation;
-@property (assign) int selectedPosition;
+@property (assign) NSInteger selectedStation;
+@property (assign) NSInteger selectedPosition;
 
-- (id)initWithStation:(int)station position:(int)position;
+- (id)initWithStation:(NSInteger)station position:(NSInteger)position;
 
 @end

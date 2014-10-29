@@ -239,12 +239,13 @@
     sqlite3_stmt *stmt=nil;
     
     //insert
-    NSString *sql = @"INSERT OR REPLACE INTO CaseProcedure(caseprocedure_id, description) VALUES(?,?)";
+    NSString *sql = @"INSERT OR REPLACE INTO CaseProcedure(caseprocedure_id, description, globalrating_id) VALUES(?,?,?)";
     
     if(sqlite3_prepare_v2(database,[sql UTF8String], -1, &stmt, NULL) == SQLITE_OK)
     {
         sqlite3_bind_int(stmt, 1, cas.caseProcedureId);
         sqlite3_bind_text(stmt, 2, [cas.description UTF8String], -1, SQLITE_TRANSIENT);
+        sqlite3_bind_int(stmt, 3, cas.globalRatingId);
         
         if (sqlite3_step(stmt) == SQLITE_DONE) {
         }
@@ -380,7 +381,7 @@
 	LLCaseProcedure *cas = nil;
     
     // Setup the SQL Statement and compile it for faster access
-    const char *sqlStatement = "select caseprocedure_id, description from CaseProcedure where caseprocedure_id = ?";
+    const char *sqlStatement = "select caseprocedure_id, description, globalrating_id from CaseProcedure where caseprocedure_id = ?";
     sqlite3_stmt *compiledStatement;
     if(sqlite3_prepare_v2(database, sqlStatement, -1, &compiledStatement, NULL) == SQLITE_OK)
     {
@@ -391,13 +392,14 @@
         {
             int caseId = sqlite3_column_int(compiledStatement, 0);
             NSString *desc = [NSString stringWithUTF8String:(const char*)sqlite3_column_text(compiledStatement, 1)];
+            int globalRatingId = sqlite3_column_int(compiledStatement, 2);
             
             NSString *fixedLines = [desc stringByReplacingOccurrencesOfString:@"\\n" withString:@"\n"];
             
             NSArray *options = [self getCaseProcedureOptionsForId:caseId];
             
             // Create a new animal object with the data from the database
-            cas = [[LLCaseProcedure alloc] initWithId:caseId description:fixedLines options:options index:index];
+            cas = [[LLCaseProcedure alloc] initWithId:caseId description:fixedLines options:options index:index globalRatingId:globalRatingId];
         }
     }
     else
@@ -1343,7 +1345,7 @@
         [buildToResource setObject:@"forcepull" forKey:[NSNumber numberWithInt:336]];
         [buildToResource setObject:@"optionsubid" forKey:[NSNumber numberWithInt:411]];
         [buildToResource setObject:@"optionsubidkey" forKey:[NSNumber numberWithInt:423]];
-        
+        [buildToResource setObject:@"supportmultipleglobal" forKey:[NSNumber numberWithInt:433]];
         
         [self checkAndCreateDatabaseWithName:@"obstrep.db" updateResources:buildToResource];
 

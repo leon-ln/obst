@@ -10,29 +10,53 @@
 	<string>Obst</string>
 	<key>IDESourceControlProjectOriginsDictionary</key>
 	<dict>
-		<key>5DCF0BDE-DA5C-424A-A021-A8DA09C6B90F</key>
+		<key>2CC69C7EFC439AC727F09E33B49EFBD1D2365CBA</key>
+		<string>https://github.com/Cocoanetics/DTCoreText.git</string>
+		<key>EABE7DF1460E9425D3BADB6BC96DE3AD609F327D</key>
 		<string>https://bitbucket.org/2ldevelopment/obst.git</string>
+		<key>F501F6253A6AEB746530F92C6B0EA8E3AD06410B</key>
+		<string>https://github.com/Cocoanetics/DTFoundation.git</string>
 	</dict>
 	<key>IDESourceControlProjectPath</key>
 	<string>iphoneapp/Obst.xcworkspace</string>
 	<key>IDESourceControlProjectRelativeInstallPathDictionary</key>
 	<dict>
-		<key>5DCF0BDE-DA5C-424A-A021-A8DA09C6B90F</key>
+		<key>2CC69C7EFC439AC727F09E33B49EFBD1D2365CBA</key>
+		<string>../../iphoneapp/Externals/DTCoreText</string>
+		<key>EABE7DF1460E9425D3BADB6BC96DE3AD609F327D</key>
 		<string>../..</string>
+		<key>F501F6253A6AEB746530F92C6B0EA8E3AD06410B</key>
+		<string>../../iphoneapp/Externals/DTCoreText/Externals/DTFoundation</string>
 	</dict>
 	<key>IDESourceControlProjectURL</key>
 	<string>https://bitbucket.org/2ldevelopment/obst.git</string>
 	<key>IDESourceControlProjectVersion</key>
-	<integer>110</integer>
+	<integer>111</integer>
 	<key>IDESourceControlProjectWCCIdentifier</key>
-	<string>5DCF0BDE-DA5C-424A-A021-A8DA09C6B90F</string>
+	<string>EABE7DF1460E9425D3BADB6BC96DE3AD609F327D</string>
 	<key>IDESourceControlProjectWCConfigurations</key>
 	<array>
 		<dict>
 			<key>IDESourceControlRepositoryExtensionIdentifierKey</key>
 			<string>public.vcs.git</string>
 			<key>IDESourceControlWCCIdentifierKey</key>
-			<string>5DCF0BDE-DA5C-424A-A021-A8DA09C6B90F</string>
+			<string>2CC69C7EFC439AC727F09E33B49EFBD1D2365CBA</string>
+			<key>IDESourceControlWCCName</key>
+			<string>DTCoreText</string>
+		</dict>
+		<dict>
+			<key>IDESourceControlRepositoryExtensionIdentifierKey</key>
+			<string>public.vcs.git</string>
+			<key>IDESourceControlWCCIdentifierKey</key>
+			<string>F501F6253A6AEB746530F92C6B0EA8E3AD06410B</string>
+			<key>IDESourceControlWCCName</key>
+			<string>DTFoundation</string>
+		</dict>
+		<dict>
+			<key>IDESourceControlRepositoryExtensionIdentifierKey</key>
+			<string>public.vcs.git</string>
+			<key>IDESourceControlWCCIdentifierKey</key>
+			<string>EABE7DF1460E9425D3BADB6BC96DE3AD609F327D</string>
 			<key>IDESourceControlWCCName</key>
 			<string>obst</string>
 		</dict>

@@ -7,8 +7,6 @@
 //
 
 #import "LLCaseProcedure.h"
-#import "ActionSheetPickerGlobalRatingDelegate.h"
-#import "ActionSheetPickerMasteryRatingDelegate.h"
 #import "ActionSheetPickerCustomDelegate.h"
 #import "LLCandidateCaseProcedure.h"
 #import "LLSqlHandler.h"
@@ -30,7 +28,7 @@
 
 @implementation LLCaseProcedure
 
-@synthesize caseId = _caseId, description = _description, options = _options, index = _index;
+@synthesize caseId = _caseId, description = _description, options = _options, index = _index, globalRatingId = _globalRatingId;
 
 -(int)getNumRowsForSection:(int)section
 {
@@ -125,7 +123,7 @@
     static NSString *questionTextCell = @"questionText";
     
 	// workaround for iOS 5 bug
-	NSString *key = [NSString stringWithFormat:@"%d-%d", indexPath.section, indexPath.row];
+	NSString *key = [NSString stringWithFormat:@"%ld-%ld", (long)indexPath.section, (long)indexPath.row];
 	
 	DTAttributedTextCell *cell = [cellCache objectForKey:key];
     
@@ -165,27 +163,27 @@
     {
         UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
         
-        ActionSheetPickerGlobalRatingDelegate *delg = [delgs objectAtIndex:indexPath.row];
+        ActionSheetPickerCustomDelegate *delg = [delgs objectAtIndex:indexPath.row];
         
-        if(delg.selectedValue < 0)
+        if(delg.selectedValue <= 0)
         {
             delg.selectedValue = 3;
         }
         
-        [ActionSheetCustomPicker showPickerWithTitle:delg.name delegate:delg showCancelButton:NO origin:cell];
+        [ActionSheetCustomPicker showPickerWithTitle:delg.name delegate:delg showCancelButton:NO origin:cell initialSelections:[NSArray arrayWithObject:@(delg.selectedValue-1)]];
     }
     if (indexPath.section == 3)
     {
         UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
         
-        ActionSheetPickerMasteryRatingDelegate *delg = [delgs objectAtIndex:5];
+        ActionSheetPickerCustomDelegate *delg = [delgs objectAtIndex:5];
         
-        if(delg.selectedValue < 0)
+        if(delg.selectedValue <= 0)
         {
-            delg.selectedValue = 0;
+            delg.selectedValue = 1;
         }
         
-        [ActionSheetCustomPicker showPickerWithTitle:delg.name delegate:delg showCancelButton:NO origin:cell];
+        [ActionSheetCustomPicker showPickerWithTitle:delg.name delegate:delg showCancelButton:NO origin:cell initialSelections:[NSArray arrayWithObject:@(delg.selectedValue-1)]];
     }
     else if(indexPath.section == 1)
     {
@@ -200,12 +198,12 @@
             UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
             ActionSheetPickerCustomDelegate *delg = [opt actionPicker];
             
-            if(delg.selectedValue < 0)
+            if(delg.selectedValue <= 0)
             {
-                delg.selectedValue = 0;
+                delg.selectedValue = 1;
             }
             
-            [ActionSheetCustomPicker showPickerWithTitle:delg.name delegate:delg showCancelButton:NO origin:cell];
+            [ActionSheetCustomPicker showPickerWithTitle:delg.name delegate:delg showCancelButton:NO origin:cell initialSelections:[NSArray arrayWithObject:@(delg.selectedValue-1)]];
         }
     }
 }
@@ -248,39 +246,20 @@
         {
             ActionSheetPickerCustomDelegate *delg = [opt actionPicker];
             
-            if(delg.selectedValue > 0)
-            {
-                return [delg titleForSelectedRow];
-            }
-            
-            return delg.name;
+            return [delg fullText];
         }
     }
     else if(section == 2)
     {
-        ActionSheetPickerGlobalRatingDelegate *delg = [delgs objectAtIndex:index];
-        
-        int selectedVal = [delg selectedValue];
-        
-        if(selectedVal > 0)
-        {
-            return [NSString stringWithFormat:@"%@: %i",delg.name,selectedVal];
-        }
-        
-        return delg.name;
+        ActionSheetPickerCustomDelegate *delg = [delgs objectAtIndex:index];
+
+        return [delg fullText];
     }
     else if(section == 3)
     {
-        ActionSheetPickerMasteryRatingDelegate *delg = [delgs objectAtIndex:5];
+        ActionSheetPickerCustomDelegate *delg = [delgs objectAtIndex:5];
         
-        int selectedVal = [delg selectedValue];
-        
-        if(selectedVal > 0)
-        {
-            return [delg titleForSelectedRow];
-        }
-        
-        return delg.name;
+        return [delg fullText];
     }
     else
     {
@@ -310,7 +289,7 @@
         
     for (int i = 0; i < 5; i++)
     {
-        ActionSheetPickerGlobalRatingDelegate *grd = [delgs objectAtIndex:i];
+        ActionSheetPickerCustomDelegate *grd = [delgs objectAtIndex:i];
         NSNumber *ans = [cc.globalRating objectAtIndex:i];
         
         if(ans.integerValue > 0)
@@ -327,7 +306,7 @@
     
     if([cc.globalRating count] == 6)
     {
-        ActionSheetPickerMasteryRatingDelegate *grd = [delgs objectAtIndex:5];
+        ActionSheetPickerCustomDelegate *grd = [delgs objectAtIndex:5];
         NSNumber *ans = [cc.globalRating objectAtIndex:5];
         
         if(ans.integerValue > 0)
@@ -374,7 +353,7 @@
     /* Save global rating */
     for (int i = 0; i < 5; i++)
     {
-        ActionSheetPickerGlobalRatingDelegate *delg = [delgs objectAtIndex:i];
+        ActionSheetPickerCustomDelegate *delg = [delgs objectAtIndex:i];
         
         int ga = [delg selectedValue];
         
@@ -382,7 +361,7 @@
     }
     
     /* Save rating */
-    ActionSheetPickerMasteryRatingDelegate *delg = [delgs objectAtIndex:5];
+    ActionSheetPickerCustomDelegate *delg = [delgs objectAtIndex:5];
     
     int ga = [delg selectedValue];
     
@@ -425,13 +404,14 @@
     }
 }
 
--(id)initWithId:(int)caseId description:(NSString *)description options:(NSArray *)options index:(int)index
+-(id)initWithId:(int)caseId description:(NSString *)description options:(NSArray *)options index:(int)index globalRatingId:(int)globalRatingId
 {
     if((self = [super init]))
     {
         _caseId = caseId;
         _description = description;
         _options = options;
+        _globalRatingId = globalRatingId;
         
         NSMutableArray *tmpOptions = [NSMutableArray array];
         NSMutableDictionary *dict = [NSMutableDictionary dictionary];
@@ -462,7 +442,29 @@
         
         _index = index;
         
-        delgs = [NSArray arrayWithObjects:[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"1. Kunnskap om prosedyren"],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"2. Flyt"],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"3. Kommunikasjon"],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"4. Selvtillit/ro "],[[ActionSheetPickerGlobalRatingDelegate alloc] initWithName:@"5. Teknisk ferdighet"],[[ActionSheetPickerMasteryRatingDelegate alloc] initWithName:@"Mestringsnivå"], nil];
+        NSArray *mastery = [NSArray arrayWithObjects:@"1. Kan assistere.",@"2. Kan utføre enkelte deler av prosedyren under ledet hånd.",@"3. Kan utføre hele prosedyren under ledet hånd.",@"4. Kan utføre hele prosedyren alene under supervisjon.",@"5. Kunne utført prosedyren alene uten supervisjon.", nil];
+        
+        if (globalRatingId == 0)
+        {
+            NSArray *economy = [NSArray arrayWithObjects:@"1. Mange unødvendige/klumsete bevegelser.",@"2. Overveiende unødvendige/klumsete bevegelser, men tidvis sikker.",@"3. Effektive bevegelser, men enkelte unødvendige/klumsete bevegelser.",@"4. Nesten maksimal bevegelsesøkonomi, men et par klumsete bevegelser.",@"5. Maksimal bevegelssøkonomi og ingen klumsethet.", nil];
+            NSArray *secure = [NSArray arrayWithObjects:@"1. Virket stresset/usikker hele tiden.",@"2. Overveiende stresset/usikker, men tidvis mer sikker.",@"3. Virker å ha kontroll, men tidvis litt stresset/usikker.",@"4. Utstråler ro og kontroll mesteparten av tiden, men glimt av minimalt stress/usikkerhet.",@"5. Utstråler ro og kontroll hele tiden.", nil];
+            NSArray *respect = [NSArray arrayWithObjects:@"1. Ofte unødvendig makt eller risiko for skade grunnet inadekvat utførelse av grep.",@"2. Ganske ofte unødvendig makt eller risiko for skade, men tidvis forsiktig håndtering av vevet.",@"3. Forsiktig håndtering av vevet, men tidvis risiko for (minimal) skade (feil du må rette opp der og da).",@"4. Overveiende forsiktig håndtering av vevet, kun 1-2 ganger risiko for (minimal) skade (feil man kunne gjennomgått etterpå).",@"5. Konsistent og korrekt teknikk uten økt risiko for skade.", nil];
+            NSArray *flow = [NSArray arrayWithObjects:@"1. Upresis, gal utførelse i tilnærmingen til intervensjonen. Trengte instruksjon på mesteparten av stegene.",@"2. Overveiende upresis, gal utførelse, men klarte enkelte deler av prosedyren selv.",@"3.  Grundig utførelse med enkelte feil/stopp.",@"4. Overveiende grundig og korrekt teknikk, men enkelte tilfeller av kortvarig nøling (henter seg inn selv).",@"5. Flytende, trygg og korrekt teknikk i alle stadier av prosedyren. Demonstrerte kjennskap til alle steg i prosedyren.", nil];
+            NSArray *communication = [NSArray arrayWithObjects:@"1. Svært dårlig eller ingen kommunikasjon med paret eller assistenter.",@"2. Bristende kommunikasjon med paret eller assistenter, kun enkelte steder adekvat.",@"3. Ga god informasjon, men enkelte mangler i kommunikasjonen enten til paret eller assistenter.",@"4. Overveiende god kommunikasjon med både par og assistenter, kun tidvise (minimale) mangler.",@"5. God, tydelig og adekvat kommunikasjon med både paret og assistenter gjennom hele prosedyren.", nil];
+            
+            delgs = [NSArray arrayWithObjects:[[ActionSheetPickerCustomDelegate alloc] initWithName:@"Økonomi/selvsikkerhet i bevegelser" options:economy],[[ActionSheetPickerCustomDelegate alloc] initWithName:@"Selvsikkerhet/ro" options:secure],[[ActionSheetPickerCustomDelegate alloc] initWithName:@"Respekt for vev (mor og/eller barn)" options:respect],[[ActionSheetPickerCustomDelegate alloc] initWithName:@"Flyt av utførelse" options:flow],[[ActionSheetPickerCustomDelegate alloc] initWithName:@"Kommunikasjon" options:communication],[[ActionSheetPickerCustomDelegate alloc] initWithName:@"Mestringsnivå" options:mastery], nil];
+
+        }
+        else
+        {
+            NSArray *economy = [NSArray arrayWithObjects:@"1. Mange unødvendige bevegelser.",@"2.",@"3. Effektive bevegelser, men enkelte unødvendige bevegelser.",@"4.",@"5. Maksimal bevegelssøkonomi.", nil];
+            NSArray *secure = [NSArray arrayWithObjects:@"1. Gjentatte tentative eller klumsete bevegelser med instrumentene.",@"2.",@"3.  Kompetent bruk av instrumentene, men fremstår tidvis litt stiv og klumsete.",@"4.",@"5.  Flytende bevegelser med instrumentene og ingen klumsethet.", nil];
+            NSArray *time = [NSArray arrayWithObjects:@"1. Bruker for lang tid på å utføre tilfredstillende.",@"2.",@"3. Intermediær bruk av tid for å utføre tilfredsstillende.",@"4.",@"5. Minimal bruk av tid for å utføre tilfredsstillende.", nil];
+            NSArray *error = [NSArray arrayWithObjects:@"1. Ofte unødvendig makt eller risiko for skade grunnet inadekvat bruk av instrumentene.",@"2.",@"3. Forsiktig håndtering av vevet, men tidvis risiko for (minimal) skade.",@"4.",@"5. Konsistent og korrekt håndtering av vevet uten økt risiko for skade.", nil];
+            NSArray *flow = [NSArray arrayWithObjects:@"1. Upresis, gal teknikk i tilnærmingen til den operative intervensjonen.",@"2.",@"3. Grundig teknikk med enkelte feil.",@"4.",@"5. Flytende, trygg og korrekt teknikk i alle stadier av den operative prosedyren.", nil];
+            
+            delgs = [NSArray arrayWithObjects:[[ActionSheetPickerCustomDelegate alloc] initWithName:@"Økonomi i bevegelser" options:economy],[[ActionSheetPickerCustomDelegate alloc] initWithName:@"Selvsikkerhet i bevegelser/instrumenthåndtering" options:secure],[[ActionSheetPickerCustomDelegate alloc] initWithName:@"Tidsbruk" options:time],[[ActionSheetPickerCustomDelegate alloc] initWithName:@"Feil: Respekt for vev (perineum, vulva og vaginal)" options:error],[[ActionSheetPickerCustomDelegate alloc] initWithName:@"Flyt av teknikk" options:flow],[[ActionSheetPickerCustomDelegate alloc] initWithName:@"Mestringsnivå" options:mastery], nil];
+        }
         
         cc = [[LLCandidateCaseProcedure alloc] initWithOptionsSize:[self.options count]];
         

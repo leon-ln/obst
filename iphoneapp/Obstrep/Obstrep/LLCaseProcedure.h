@@ -16,6 +16,7 @@
 @property (strong,readonly) NSString *description;
 @property (strong,readonly) NSArray *options;
 @property (assign,readonly) int index;
+@property (assign,readonly) int globalRatingId;
 
 -(int)getNumRowsForSection:(int)section;
 -(int)getNumSections;
@@ -37,6 +38,6 @@
 
 -(BOOL)hasAnswerWithSessionId:(int)sessionId candidateGuid:(NSString*)candidateGuid opeartorId:(int)operatorId;
 
--(id)initWithId:(int)caseId description:(NSString*)description options:(NSArray*)options index:(int)index;
+-(id)initWithId:(int)caseId description:(NSString*)description options:(NSArray*)options index:(int)index globalRatingId:(int)globalRatingId;
 
 @end

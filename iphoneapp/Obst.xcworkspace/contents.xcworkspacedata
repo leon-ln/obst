@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Workspace
    version = "1.0">
-   <FileRef
-      location = "group:Externals/SDWebImage/SDWebImage.xcodeproj">
-   </FileRef>
-   <FileRef
-      location = "group:Externals/DTCoreText/DTCoreText.xcodeproj">
-   </FileRef>
+   <Group
+      location = "container:"
+      name = "Externals">
+      <FileRef
+         location = "group:Externals/DTCoreText/DTCoreText.xcodeproj">
+      </FileRef>
+      <FileRef
+         location = "group:Externals/SDWebImage/SDWebImage.xcodeproj">
+      </FileRef>
+   </Group>
    <FileRef
       location = "group:Obstquiz/Obstquiz.xcodeproj">
    </FileRef>

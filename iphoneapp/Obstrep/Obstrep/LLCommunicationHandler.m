@@ -275,7 +275,10 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
             
             NSString *description = [item valueForKey:@"description"];
             
-            cas = [[LLDbCaseProcedure alloc] initWithCaseProcedureId:caseId description:description];
+            num = [item valueForKey:@"globalratingid"];
+            int globalRatingId = [num intValue];
+            
+            cas = [[LLDbCaseProcedure alloc] initWithCaseProcedureId:caseId description:description globalRatingId:globalRatingId];
             
             [cases addObject:cas];
         }

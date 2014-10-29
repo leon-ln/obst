@@ -149,7 +149,7 @@
         }
         else
         {
-            NSLog(@"Did not get a case from session, selected row = %i", index.row);
+            NSLog(@"Did not get a case from session, selected row = %li", (long)index.row);
         }
     }
 }

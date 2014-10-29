@@ -18,5 +18,6 @@
 - (id)initWithName:(NSString*)pickerName options:(NSArray*)pickerOptions;
 - (NSString *)titleForRow:(int)row;
 - (NSString*)titleForSelectedRow;
+- (NSString*)fullText;
 
 @end

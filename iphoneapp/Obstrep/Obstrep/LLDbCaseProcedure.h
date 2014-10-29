@@ -12,7 +12,8 @@
 
 @property (assign,readonly) int caseProcedureId;
 @property (strong,readonly) NSString *description;
+@property (assign,readonly) int globalRatingId;
 
--(id)initWithCaseProcedureId:(int)caseProcedureId description:(NSString*)description;
+-(id)initWithCaseProcedureId:(int)caseProcedureId description:(NSString*)description globalRatingId:(int)globalRatingId;
 
 @end

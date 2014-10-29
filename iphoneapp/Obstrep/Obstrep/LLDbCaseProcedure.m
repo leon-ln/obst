@@ -10,14 +10,15 @@
 
 @implementation LLDbCaseProcedure
 
-@synthesize caseProcedureId = _caseProcedureId, description = _description;
+@synthesize caseProcedureId = _caseProcedureId, description = _description, globalRatingId = _globalRatingId;
 
--(id)initWithCaseProcedureId:(int)caseProcedureId description:(NSString *)description
+-(id)initWithCaseProcedureId:(int)caseProcedureId description:(NSString *)description globalRatingId:(int)globalRatingId
 {
     if(self = [super init])
     {
         _caseProcedureId = caseProcedureId;
         _description = description;
+        _globalRatingId = globalRatingId;
     }
     
     return self;
