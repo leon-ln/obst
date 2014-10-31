@@ -24,9 +24,9 @@
 @interface LLSqlHandler : LLSqlHandlerLib
 
 -(NSArray*)getCasesForSessionId:(unsigned int)sessionId;
-//-(void)fixSessionTable;
-//-(int)getRandomSessionIdForCandidate:(NSString*)candidateGuid;
+
 -(int)getNextSessionIdForCandidate:(NSString*)candidateGuid;
+-(int)getCindexForSessionId:(int)sessionId;
 
 -(void)saveCaseHeads:(NSMutableArray*)cases;
 

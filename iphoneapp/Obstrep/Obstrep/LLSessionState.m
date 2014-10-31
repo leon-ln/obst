@@ -8,6 +8,7 @@
 
 #import "LLSessionState.h"
 #import "LLUtil.h"
+#import "LLSqlHandler.h"
 
 @implementation LLSessionState
 
@@ -27,12 +28,17 @@
 
 -(NSString*)getName
 {
+    /*
     NSDate *added = [NSDate dateWithTimeIntervalSince1970:(self.started/1000)];
     
     NSDateFormatter *dateFormat = [[NSDateFormatter alloc] init];
     [dateFormat setDateFormat:@"yyyy-MM-dd HH:mm"];
     
     return [dateFormat stringFromDate:added];
+     */
+    int cindex = [[LLSqlHandler shared] getCindexForSessionId:self.sessionId];
+    
+    return [NSString stringWithFormat:@"Session %d", (cindex+1)];
 }
 
 -(id)initWithSessionId:(int)sessionId operatorId:(int)operatorId candidateGuid:(NSString*)candidateGuid started:(int64_t)started lastactive:(int64_t)lastactive finished:(int64_t)finished synced:(int)synced

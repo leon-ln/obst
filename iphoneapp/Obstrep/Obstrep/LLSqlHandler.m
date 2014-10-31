@@ -456,33 +456,6 @@
     sqlite3_finalize(stmt);
 }
 
-///*
-// * Build the session table with available sessions
-// */
-//-(void)fixSessionTable
-//{
-//    sqlite3_stmt *stmt=nil;
-//    
-//    //insert
-//    NSString *sql = @"INSERT OR REPLACE INTO Session select session_id from SessionCase";
-//    
-//    if(sqlite3_prepare_v2(database,[sql UTF8String], -1, &stmt, NULL) == SQLITE_OK)
-//    {
-//        if (sqlite3_step(stmt) == SQLITE_DONE)
-//        {
-//            // Weee success
-//        }
-//        else {
-//            NSLog(@"could not insert: %s\n", sqlite3_errmsg(database));
-//        }
-//    }
-//    else {
-//        NSLog(@"could not prepare statement: %s\n", sqlite3_errmsg(database));
-//    }
-//    
-//    sqlite3_finalize(stmt);
-//}
-
 /**
  * Gets the next session id of those not yet taken by the candidate (regardles of the operator)
  */
@@ -512,34 +485,31 @@
     return quizId;
 }
 
-///**
-// * Gets a random session id of those not yet taken by the candidate (regardles of the operator)
-// */
-//-(int)getRandomSessionIdForCandidate:(NSString*)candidateGuid
-//{
-//	int quizId = -1;
-//
-//    const char *sqlStatement = "select session_id from Session where session_id not in (select session_id from SessionState where candidate_guid = ?) order by random() limit 1";
-//    
-//    sqlite3_stmt *compiledStatement;
-//    if(sqlite3_prepare_v2(database, sqlStatement, -1, &compiledStatement, NULL) == SQLITE_OK)
-//    {
-//        sqlite3_bind_text(compiledStatement, 1, [candidateGuid UTF8String], -1, SQLITE_TRANSIENT);
-//        
-//        if(sqlite3_step(compiledStatement) == SQLITE_ROW)
-//        {
-//            quizId= sqlite3_column_int(compiledStatement, 0);
-//        }
-//    }
-//    else
-//    {
-//        NSLog(@"Database error when getAvailableQuizzesForUserGuid: %s", sqlite3_errmsg(database));
-//    }
-//    
-//    sqlite3_finalize(compiledStatement);
-//    
-//    return quizId;
-//}
+-(int)getCindexForSessionId:(int)sessionId
+{
+    int cindex = -1;
+    
+    const char *sqlStatement = "select cindex from Session where session_id = ?";
+    
+    sqlite3_stmt *compiledStatement;
+    if(sqlite3_prepare_v2(database, sqlStatement, -1, &compiledStatement, NULL) == SQLITE_OK)
+    {
+        sqlite3_bind_int(compiledStatement, 1, sessionId);
+        
+        if(sqlite3_step(compiledStatement) == SQLITE_ROW)
+        {
+            cindex = sqlite3_column_int(compiledStatement, 0);
+        }
+    }
+    else
+    {
+        NSLog(@"Database error when getCindexForSessionId: %s", sqlite3_errmsg(database));
+    }
+    
+    sqlite3_finalize(compiledStatement);
+    
+    return cindex;
+}
 
 -(NSArray*)getSessionStatesForOperatorId:(int)operatorId candidateGuid:(NSString*)candidateGuid onlyOpen:(BOOL)onlyOpen
 {
