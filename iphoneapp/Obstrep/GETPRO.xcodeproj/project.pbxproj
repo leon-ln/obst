@@ -112,14 +112,14 @@
 		354A6B4716C6A55F00F6B183 /* Obstrep copy-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Obstrep copy-Info.plist"; path = "/Users/leon/Dropbox/Obstrep/iphoneapp/Obstrep/Obstrep copy-Info.plist"; sourceTree = "<absolute>"; };
 		356229D715D3DF3500FEC4AC /* LLTranslationTable.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLTranslationTable.h; sourceTree = "<group>"; };
 		356229D815D3DF3500FEC4AC /* LLTranslationTable.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLTranslationTable.m; sourceTree = "<group>"; };
-		356C1C7515D28B5000D67D5D /* Obstrep.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Obstrep.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		356C1C7515D28B5000D67D5D /* GETPRO.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GETPRO.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		356C1C7915D28B5000D67D5D /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		356C1C7B15D28B5000D67D5D /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		356C1C7D15D28B5000D67D5D /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
-		356C1C8115D28B5000D67D5D /* Obstrep-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Obstrep-Info.plist"; sourceTree = "<group>"; };
+		356C1C8115D28B5000D67D5D /* GETPRO-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GETPRO-Info.plist"; sourceTree = "<group>"; };
 		356C1C8315D28B5000D67D5D /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		356C1C8515D28B5000D67D5D /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
-		356C1C8715D28B5000D67D5D /* Obstrep-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Obstrep-Prefix.pch"; sourceTree = "<group>"; };
+		356C1C8715D28B5000D67D5D /* GETPRO-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "GETPRO-Prefix.pch"; sourceTree = "<group>"; };
 		356C1C8815D28B5000D67D5D /* LLAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LLAppDelegate.h; sourceTree = "<group>"; };
 		356C1C8915D28B5000D67D5D /* LLAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LLAppDelegate.m; sourceTree = "<group>"; };
 		356C1C8C15D28B5000D67D5D /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPhone.storyboard; sourceTree = "<group>"; };
@@ -268,7 +268,7 @@
 		356C1C7615D28B5000D67D5D /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				356C1C7515D28B5000D67D5D /* Obstrep.app */,
+				356C1C7515D28B5000D67D5D /* GETPRO.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -317,10 +317,10 @@
 				357C6A4B15DD08E9002D45AA /* iPhoneIcon_Medium.png */,
 				357C6A4915DD089F002D45AA /* iPhoneIcon_Small.png */,
 				357C6A4715DD0876002D45AA /* iPhoneIcon_Big.png */,
-				356C1C8115D28B5000D67D5D /* Obstrep-Info.plist */,
+				356C1C8115D28B5000D67D5D /* GETPRO-Info.plist */,
 				356C1C8215D28B5000D67D5D /* InfoPlist.strings */,
 				356C1C8515D28B5000D67D5D /* main.m */,
-				356C1C8715D28B5000D67D5D /* Obstrep-Prefix.pch */,
+				356C1C8715D28B5000D67D5D /* GETPRO-Prefix.pch */,
 			);
 			name = "Supporting Files";
 			sourceTree = "<group>";
@@ -404,9 +404,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		356C1C7415D28B5000D67D5D /* Obstrep */ = {
+		356C1C7415D28B5000D67D5D /* GETPRO */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 356C1C9915D28B5000D67D5D /* Build configuration list for PBXNativeTarget "Obstrep" */;
+			buildConfigurationList = 356C1C9915D28B5000D67D5D /* Build configuration list for PBXNativeTarget "GETPRO" */;
 			buildPhases = (
 				3525A6D715DF092F00262061 /* ShellScript */,
 				356C1C7115D28B5000D67D5D /* Sources */,
@@ -417,9 +417,9 @@
 			);
 			dependencies = (
 			);
-			name = Obstrep;
+			name = GETPRO;
 			productName = Obstrep;
-			productReference = 356C1C7515D28B5000D67D5D /* Obstrep.app */;
+			productReference = 356C1C7515D28B5000D67D5D /* GETPRO.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -436,7 +436,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 356C1C6F15D28B5000D67D5D /* Build configuration list for PBXProject "Obstrep" */;
+			buildConfigurationList = 356C1C6F15D28B5000D67D5D /* Build configuration list for PBXProject "GETPRO" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = English;
 			hasScannedForEncodings = 0;
@@ -448,7 +448,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				356C1C7415D28B5000D67D5D /* Obstrep */,
+				356C1C7415D28B5000D67D5D /* GETPRO */,
 			);
 		};
 /* End PBXProject section */
@@ -638,13 +638,13 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "Obstrep/Obstrep-Prefix.pch";
-				INFOPLIST_FILE = "Obstrep/Obstrep-Info.plist";
+				GCC_PREFIX_HEADER = "Obstrep/GETPRO-Prefix.pch";
+				INFOPLIST_FILE = "Obstrep/GETPRO-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 7.1;
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
 				ONLY_ACTIVE_ARCH = NO;
 				OTHER_LDFLAGS = "-ObjC";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = GETPRO;
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
 				"USER_HEADER_SEARCH_PATHS[arch=*]" = "$(BUILT_PRODUCTS_DIR)/** ../Externals/DTCoreText/Core/** ../Externals/DTCoreText/Externals/DTFoundation/Core/**";
@@ -660,13 +660,13 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "Obstrep/Obstrep-Prefix.pch";
-				INFOPLIST_FILE = "Obstrep/Obstrep-Info.plist";
+				GCC_PREFIX_HEADER = "Obstrep/GETPRO-Prefix.pch";
+				INFOPLIST_FILE = "Obstrep/GETPRO-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 7.1;
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
 				ONLY_ACTIVE_ARCH = NO;
 				OTHER_LDFLAGS = "-ObjC";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = GETPRO;
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
 				"USER_HEADER_SEARCH_PATHS[arch=*]" = "$(BUILT_PRODUCTS_DIR)/** ../Externals/DTCoreText/Core/** ../Externals/DTCoreText/Externals/DTFoundation/Core/**";
@@ -677,7 +677,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		356C1C6F15D28B5000D67D5D /* Build configuration list for PBXProject "Obstrep" */ = {
+		356C1C6F15D28B5000D67D5D /* Build configuration list for PBXProject "GETPRO" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				356C1C9715D28B5000D67D5D /* Debug */,
@@ -686,7 +686,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		356C1C9915D28B5000D67D5D /* Build configuration list for PBXNativeTarget "Obstrep" */ = {
+		356C1C9915D28B5000D67D5D /* Build configuration list for PBXNativeTarget "GETPRO" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				356C1C9A15D28B5000D67D5D /* Debug */,

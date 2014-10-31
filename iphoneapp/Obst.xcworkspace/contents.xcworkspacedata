@@ -15,7 +15,7 @@
       location = "group:Obstquiz/Obstquiz.xcodeproj">
    </FileRef>
    <FileRef
-      location = "group:Obstrep/Obstrep.xcodeproj">
+      location = "group:Obstrep/GETPRO.xcodeproj">
    </FileRef>
    <FileRef
       location = "group:Obstlib/Obstlib.xcodeproj">
