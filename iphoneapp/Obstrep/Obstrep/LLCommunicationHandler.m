@@ -34,7 +34,7 @@
 
 @implementation LLCommunicationHandler
 
-static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
+static NSString *SEVER_URL = @"https://obstrep.2ldev.com/obstrep_test/primer.ap";
 
 
 -(int)getCurrentHospitalId
@@ -71,9 +71,9 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
     return NO;
 }
 
--(BOOL)loginWithUsername:(NSString*)username password:(NSString*)password
+-(BOOL)loginWithUsername:(NSString*)username password:(NSString*)password responseCode:(NSInteger*)responseCode
 {
-    LLCurrentUser *newCurrent = [self doLoginWithUsername:username password:password];
+    LLCurrentUser *newCurrent = [self doLoginWithUsername:username password:password responseCode:responseCode];
     
     if(newCurrent)
     {
@@ -87,9 +87,9 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
     return NO;
 }
 
--(LLCurrentUser*)doLoginWithUsername:(NSString*)username password:(NSString*)password
+-(LLCurrentUser*)doLoginWithUsername:(NSString*)username password:(NSString*)password responseCode:(NSInteger*)responseCode
 {
-    NSString *resp = [LLJsonHandler doHttpRequestWithUsername:username password:password url:SEVER_URL];
+    NSString *resp = [LLJsonHandler doHttpRequestWithUsername:username password:password url:SEVER_URL responseCode:responseCode];
     
     if([resp length] == 0)
     {
@@ -132,7 +132,8 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
 
 -(BOOL)pullSyncSessionsWithSession:(NSString*)session modified:(int64_t)modified
 {
-    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullsessions" modified:modified session:session url:SEVER_URL];
+    NSInteger respCode = 0;
+    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullsessions" modified:modified session:session url:SEVER_URL responseCode:&respCode];
     
     if([jsonResponse length] == 0)
     {
@@ -183,7 +184,8 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
 
 -(BOOL)pullSyncSessionCasesWithSession:(NSString*)session modified:(int64_t)modified
 {
-    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullsessioncases" modified:modified session:session url:SEVER_URL];
+    NSInteger respCode = 0;
+    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullsessioncases" modified:modified session:session url:SEVER_URL responseCode:&respCode];
     
     if([jsonResponse length] == 0)
     {
@@ -238,7 +240,8 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
 
 -(BOOL)pullSyncCaseProceduresWithSession:(NSString*)session modified:(int64_t)modified
 {
-    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullcaseprocedures" modified:modified session:session url:SEVER_URL];
+    NSInteger respCode = 0;
+    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullcaseprocedures" modified:modified session:session url:SEVER_URL responseCode:&respCode];
     
     if([jsonResponse length] == 0)
     {
@@ -291,7 +294,8 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
 
 -(BOOL)pullSyncCaseProcedureOptionsWithSession:(NSString*)session modified:(int64_t)modified
 {
-    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullcaseprocedureoptions" modified:modified session:session url:SEVER_URL];
+    NSInteger respCode = 0;
+    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullcaseprocedureoptions" modified:modified session:session url:SEVER_URL responseCode:&respCode];
     
     if([jsonResponse length] == 0)
     {
@@ -348,7 +352,8 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
                     
 -(BOOL)pullSyncCaseHeadsWithSession:(NSString*)session modified:(int64_t)modified
 {
-    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullcaseheads" modified:modified session:session url:SEVER_URL];
+    NSInteger respCode = 0;
+    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullcaseheads" modified:modified session:session url:SEVER_URL responseCode:&respCode];
     
     if([jsonResponse length] == 0)
     {
@@ -405,7 +410,8 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
 
 -(BOOL)pullSyncCandidatesWithSession:(NSString*)session modified:(int64_t)modified
 {
-    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullcandidates" modified:modified session:session url:SEVER_URL];
+    NSInteger respCode = 0;
+    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullcandidates" modified:modified session:session url:SEVER_URL responseCode:&respCode];
     
     if([jsonResponse length] == 0)
     {
@@ -556,7 +562,8 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
 
 -(BOOL)pullSyncCandidateCaseProcedureWithSession:(NSString*)session modified:(int64_t)modified
 {
-    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullccprocedure" modified:modified session:session url:SEVER_URL];
+    NSInteger respCode = 0;
+    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullccprocedure" modified:modified session:session url:SEVER_URL responseCode:&respCode];
     
     if([jsonResponse length] == 0)
     {
@@ -665,7 +672,8 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
 
 -(BOOL)pullSyncCandidateCaseProcedureGlobalRatingWithSession:(NSString*)session modified:(int64_t)modified
 {
-    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullccprocedureglobal" modified:modified session:session url:SEVER_URL];
+    NSInteger respCode = 0;
+    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullccprocedureglobal" modified:modified session:session url:SEVER_URL responseCode:&respCode];
     
     if([jsonResponse length] == 0)
     {
@@ -774,7 +782,8 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
 
 -(BOOL)pullSyncCandidateCaseProcedureOptionWithSession:(NSString*)session modified:(int64_t)modified
 {
-    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullccprocedureoption" modified:modified session:session url:SEVER_URL];
+    NSInteger respCode = 0;
+    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullccprocedureoption" modified:modified session:session url:SEVER_URL responseCode:&respCode];
     
     if([jsonResponse length] == 0)
     {
@@ -883,7 +892,8 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
 
 -(BOOL)pullSyncSessionStatesWithSession:(NSString*)session modified:(int64_t)modified
 {
-    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullsessionstates" modified:modified session:session url:SEVER_URL];
+    NSInteger respCode = 0;
+    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullsessionstates" modified:modified session:session url:SEVER_URL responseCode:&respCode];
     
     if([jsonResponse length] == 0)
     {
@@ -998,7 +1008,8 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
 
 -(BOOL)pullSyncCandidateCaseHeadsWithSession:(NSString*)session modified:(int64_t)modified
 {
-    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullcchead" modified:modified session:session url:SEVER_URL];
+    NSInteger respCode = 0;
+    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pullcchead" modified:modified session:session url:SEVER_URL responseCode:&respCode];
     
     if([jsonResponse length] == 0)
     {
@@ -1068,7 +1079,8 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
 
 -(BOOL)pullSyncOperatorsWithSession:(NSString*)session modified:(int64_t)modified
 {
-    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pulloperators" modified:modified session:session url:SEVER_URL];
+    NSInteger respCode = 0;
+    NSString *jsonResponse = [LLJsonHandler doHttpRequestWithAction:@"pulloperators" modified:modified session:session url:SEVER_URL responseCode:&respCode];
     
     if([jsonResponse length] == 0)
     {
@@ -1177,7 +1189,8 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
 
 -(BOOL)haveConnection
 {
-    if (currentUser && [LLJsonHandler doHttpRequestWithValidateSession:currentUser.session url:SEVER_URL])
+    NSInteger respCode = 0;
+    if (currentUser && [LLJsonHandler doHttpRequestWithValidateSession:currentUser.session url:SEVER_URL responseCode:&respCode])
     {
         return YES;
     }
@@ -1226,6 +1239,22 @@ static NSString *SEVER_URL = @"http://obstrep.2ldev.com/obstrep_test/primer.ap";
         });
         
         NSLog(@"Data asynced");
+    }
+}
+
+-(void)asyncDataWithCallback:(void (^)(void))callback
+{
+    currentUser = [[LLSqlHandler shared] getCurrentUser];
+    
+    if(currentUser)
+    {
+        dispatch_async(serialQueue, ^{
+            [self doPushSync];
+            [self doPullSync];
+            callback();
+        });
+        
+        NSLog(@"Data synced");
     }
 }
 

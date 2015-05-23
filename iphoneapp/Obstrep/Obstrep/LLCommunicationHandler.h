@@ -20,7 +20,7 @@
 
 -(BOOL)isLoggedIn;
 
--(BOOL)loginWithUsername:(NSString*)username password:(NSString*)password;
+-(BOOL)loginWithUsername:(NSString*)username password:(NSString*)password responseCode:(NSInteger*)responseCode;
 
 -(BOOL)haveConnection;
 
@@ -28,5 +28,7 @@
 
 -(void)syncData;
 -(void)asyncData;
+
+-(void)asyncDataWithCallback:(void (^)(void))callback;
 
 @end

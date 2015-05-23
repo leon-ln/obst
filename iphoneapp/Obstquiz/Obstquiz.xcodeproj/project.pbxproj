@@ -328,6 +328,11 @@
 				CLASSPREFIX = LL;
 				LastUpgradeCheck = 0460;
 				ORGANIZATIONNAME = "Leon Ljunggren";
+				TargetAttributes = {
+					359890B016C7D64E00E832C4 = {
+						DevelopmentTeam = 8E6YTJ3MYT;
+					};
+				};
 			};
 			buildConfigurationList = 359890AC16C7D64E00E832C4 /* Build configuration list for PBXProject "Obstquiz" */;
 			compatibilityVersion = "Xcode 3.2";
@@ -530,7 +535,7 @@
 		359890DC16C7D64E00E832C4 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Obstquiz/Obstquiz-Prefix.pch";

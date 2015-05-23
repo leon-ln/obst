@@ -20,11 +20,11 @@
     return [self doPostWithJson:json action:action session:session url:url];
 }
 
-+(BOOL)doHttpRequestWithValidateSession:(NSString*)session url:(NSString *)url
++(BOOL)doHttpRequestWithValidateSession:(NSString*)session url:(NSString *)url responseCode:(NSInteger*)responseCode
 {
     NSString *myRequestString = [NSString stringWithFormat:@"&action=validatesession&session=%@", session];
     
-    NSString *resp = [self doHTTpRequestWithRequestString:myRequestString url:url];
+    NSString *resp = [self doHTTpRequestWithRequestString:myRequestString url:url responseCode:responseCode];
     
     if([resp length] > 0)
     {
@@ -34,35 +34,35 @@
     return NO;
 }
 
-+(NSString*)doHttpRequestWithUsername:(NSString*)username password:(NSString*)password url:(NSString *)url
++(NSString*)doHttpRequestWithUsername:(NSString*)username password:(NSString*)password url:(NSString *)url responseCode:(NSInteger*)responseCode
 {
     NSString *myRequestString = [NSString stringWithFormat:@"&action=login&username=%@&password=%@", username, password];
     
-    return [self doHTTpRequestWithRequestString:myRequestString url:url];
+    return [self doHTTpRequestWithRequestString:myRequestString url:url responseCode:responseCode];
 }
 
-+(NSString*)doHttpRequestWithAction:(NSString*)action index:(int)index session:(NSString*)session url:(NSString *)url
++(NSString*)doHttpRequestWithAction:(NSString*)action index:(int)index session:(NSString*)session url:(NSString *)url responseCode:(NSInteger*)responseCode
 {
     NSString *myRequestString = [NSString stringWithFormat:@"&action=%@&session=%@&maxindex=%i", action, session, index];
     
-    return [self doHTTpRequestWithRequestString:myRequestString url:url];
+    return [self doHTTpRequestWithRequestString:myRequestString url:url responseCode:responseCode];
 }
 
-+(NSString*)doHttpRequestWithAction:(NSString*)action modified:(int64_t)modified session:(NSString*)session url:(NSString *)url
++(NSString*)doHttpRequestWithAction:(NSString*)action modified:(int64_t)modified session:(NSString*)session url:(NSString *)url responseCode:(NSInteger*)responseCode
 {
     NSString *myRequestString = [NSString stringWithFormat:@"&action=%@&session=%@&time=%lli", action, session, modified];
     
-    return [self doHTTpRequestWithRequestString:myRequestString url:url];
+    return [self doHTTpRequestWithRequestString:myRequestString url:url responseCode:responseCode];
 }
 
-+(NSString*)doHttpRequestWithAction:(NSString*)action session:(NSString*)session url:(NSString *)url
++(NSString*)doHttpRequestWithAction:(NSString*)action session:(NSString*)session url:(NSString *)url responseCode:(NSInteger*)responseCode
 {
     NSString *myRequestString = [NSString stringWithFormat:@"&action=%@&session=%@", action, session];
     
-    return [self doHTTpRequestWithRequestString:myRequestString url:url];
+    return [self doHTTpRequestWithRequestString:myRequestString url:url responseCode:responseCode];
 }
 
-+(NSString*)doHTTpRequestWithRequestString:(NSString*)requestString url:(NSString *)url
++(NSString*)doHTTpRequestWithRequestString:(NSString*)requestString url:(NSString *)url responseCode:(NSInteger*)responseCode
 {
     NSURL *theURL = [NSURL URLWithString:url];
     NSMutableURLRequest *theRequest = [NSMutableURLRequest requestWithURL:theURL cachePolicy:NSURLRequestReloadIgnoringCacheData timeoutInterval:10.0f];
@@ -82,6 +82,8 @@
     
     if(theError)
     {
+        *responseCode = theError.code;
+        
         // Don't log offline errors
         if(theError.code != -1009)
         {
@@ -91,11 +93,11 @@
         return @"";
     }
     
-    NSInteger responseStatusCode = [theResponse statusCode];
+    *responseCode = [theResponse statusCode];
     
-    if(responseStatusCode != 200)
+    if(*responseCode != 200)
     {
-        NSLog(@"Bad response code %zd for request %@", responseStatusCode, requestString);
+        NSLog(@"Bad response code %zd for request %@", *responseCode, requestString);
         
         return @"";
     }

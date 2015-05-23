@@ -42,14 +42,27 @@
 -(void)viewWillAppear:(BOOL)animated
 {
     // Load currentuser and sync
-    [[LLCommunicationHandler shared] asyncData];
+    //[[LLCommunicationHandler shared] asyncData];
 }
 
 - (void)viewDidAppear:(BOOL)animated 
 {
     [super viewDidAppear:animated];
     
-    [self updateView];
+    [lblMessage setText:@"Laster data..."];
+    dispatch_async(dispatch_get_main_queue(), ^{
+    [UIApplication sharedApplication].networkActivityIndicatorVisible = TRUE;
+    
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_BACKGROUND, 0), ^{
+        [[LLCommunicationHandler shared] asyncData];
+        
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [self updateView];
+            
+            [UIApplication sharedApplication].networkActivityIndicatorVisible = FALSE;
+        });
+    });
+    });
     
     segment.selectedSegmentIndex = 0;
 }
@@ -140,8 +153,6 @@
         NSIndexPath *indexPath = [NSIndexPath indexPathForRow:0 inSection:0];
         
         [self.tableView insertRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationAutomatic];
-        
-//        [self segmentedControlIndexChanged];
     }
 }
 
@@ -158,7 +169,8 @@
     [myAlertView show];
 }
 
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
+//- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
+- (void)alertView:(UIAlertView *)alertView didDismissWithButtonIndex:(NSInteger)buttonIndex
 {
     NSString *title = [alertView buttonTitleAtIndex:buttonIndex];
     
@@ -170,28 +182,63 @@
         // If the user enters maildb/yes as username/password we mail the database file to leon/lars
         // else just do the regular login.
         BOOL mailUsername = [@"maildb" caseInsensitiveCompare:username.text] == NSOrderedSame;
-        BOOL mailPassowrd = [@"yes" caseInsensitiveCompare:password.text] == NSOrderedSame;
+        BOOL mailPassword = [@"yes" caseInsensitiveCompare:password.text] == NSOrderedSame;
         
-        if(mailUsername && mailPassowrd)
+        if(mailUsername && mailPassword)
         {
             [self mailDatabase];
         }
-        else {
-            BOOL loggedin = [[LLCommunicationHandler shared] loginWithUsername:username.text password:password.text];
+        else
+        {
+            UIAlertView *loggingInMessage = [[UIAlertView alloc] initWithTitle:@"Logging in..." message:nil delegate:nil cancelButtonTitle:nil otherButtonTitles:nil];
+            [UIApplication sharedApplication].networkActivityIndicatorVisible = TRUE;
+            [loggingInMessage show];
             
-            if(loggedin)
-            {
-                [[LLCommunicationHandler shared] syncData];
+            dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_BACKGROUND, 0), ^{
                 
-                [[LLViewData shared] loadData];
+                NSInteger responseCode = 0;
+                BOOL loggedin = [[LLCommunicationHandler shared] loginWithUsername:username.text password:password.text responseCode:&responseCode];
                 
-                [self updateView];
-            }
-            else {
-                [self loginWithTitle:@"Feil brukernavn/passord"];
-            }
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    
+                    [loggingInMessage dismissWithClickedButtonIndex:0 animated:YES];
+                    [UIApplication sharedApplication].networkActivityIndicatorVisible = FALSE;
+                
+                    if(loggedin)
+                    {
+                        [lblMessage setText:@"Laster data fra serveren..."];
+                        
+                        UIActivityIndicatorView *indicator = [[UIActivityIndicatorView alloc]initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleGray];
+                        indicator.frame = CGRectMake(0.0, 0.0, 40.0, 40.0);
+                        indicator.center = self.view.center;
+                        [self.view addSubview:indicator];
+                        [indicator bringSubviewToFront:self.view];
+                        [UIApplication sharedApplication].networkActivityIndicatorVisible = TRUE;
+                        
+                        [indicator startAnimating];
+                        
+                        [[LLCommunicationHandler shared] asyncDataWithCallback:^{
+                            [[LLViewData shared] loadData];
+                            [self updateView];
+                            [indicator stopAnimating];
+                            [UIApplication sharedApplication].networkActivityIndicatorVisible = FALSE;
+                        }];
+                    }
+                    else
+                    {
+                        NSLog(@"LOGIN FAILED: %zd",responseCode);
+                        if(responseCode == 400)
+                        {
+                            [self loginWithTitle:@"Feil brukernavn/passord"];
+                        }
+                        else
+                        {
+                            [self loginWithTitle:@"Kan ikke kontakte serveren. Er nettverket opp?"];
+                        }
+                    }
+                });
+            });
         }
-        
     }
 }
 
