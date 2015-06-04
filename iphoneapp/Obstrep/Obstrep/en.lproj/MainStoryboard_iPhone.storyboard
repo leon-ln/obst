@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="4510" systemVersion="12F37" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" initialViewController="3">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="7706" systemVersion="14D136" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" initialViewController="3">
     <dependencies>
-        <deployment defaultVersion="1792" identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="3742"/>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="7703"/>
     </dependencies>
     <scenes>
         <!--Navigation Controller-->
@@ -21,7 +21,7 @@
             </objects>
             <point key="canvasLocation" x="-1" y="64"/>
         </scene>
-        <!--Candidates View Controller - Candidates-->
+        <!--Candidates-->
         <scene sceneID="18">
             <objects>
                 <tableViewController title="Candidates" id="12" customClass="LLCandidatesViewController" sceneMemberID="viewController">
@@ -36,7 +36,7 @@
                             <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <label key="tableFooterView" opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="Label" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="10" id="TGx-yv-t3k">
+                        <label key="tableFooterView" opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="Label" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" minimumFontSize="10" id="TGx-yv-t3k">
                             <rect key="frame" x="0.0" y="162" width="320" height="44"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
@@ -102,7 +102,7 @@
             </objects>
             <point key="canvasLocation" x="459" y="64"/>
         </scene>
-        <!--Add Candidate View Controler - newCandidate-->
+        <!--newCandidate-->
         <scene sceneID="ima-bk-ZsM">
             <objects>
                 <viewController title="newCandidate" id="eA1-Gc-qR3" customClass="LLAddCandidateViewControler" sceneMemberID="viewController">
@@ -116,7 +116,6 @@
                         <subviews>
                             <toolbar opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jLi-0T-uJu">
                                 <rect key="frame" x="0.0" y="436" width="320" height="44"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                 <items>
                                     <barButtonItem style="plain" systemItem="flexibleSpace" id="bzS-V5-5QD"/>
                                     <barButtonItem title="Lagre" width="310" style="done" id="lpi-WA-rkF">
@@ -129,7 +128,6 @@
                             </toolbar>
                             <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Förnamn" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="4wb-PP-R9s">
                                 <rect key="frame" x="16" y="76" width="296" height="31"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits" autocapitalizationType="words"/>
                                 <connections>
@@ -138,7 +136,6 @@
                             </textField>
                             <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Efternamn" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="x9h-rR-60i">
                                 <rect key="frame" x="16" y="117" width="296" height="31"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits" autocapitalizationType="words"/>
                                 <connections>
@@ -147,7 +144,6 @@
                             </textField>
                             <label hidden="YES" opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" fixedFrame="YES" text="Minst ett av feltene må fylles ut" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="10" translatesAutoresizingMaskIntoConstraints="NO" id="ChA-vJ-ch5">
                                 <rect key="frame" x="60" y="197" width="201" height="21"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <color key="textColor" red="1" green="0.0" blue="0.082320259039999996" alpha="1" colorSpace="calibratedRGB"/>
                                 <nil key="highlightedColor"/>
@@ -168,7 +164,7 @@
             </objects>
             <point key="canvasLocation" x="821" y="-500"/>
         </scene>
-        <!--Sessions View Controller - Sessions-->
+        <!--Sessions-->
         <scene sceneID="lZB-2t-WZ9">
             <objects>
                 <tableViewController title="Sessions" id="iD5-aw-hWI" customClass="LLSessionsViewController" sceneMemberID="viewController">
@@ -227,7 +223,7 @@
             </objects>
             <point key="canvasLocation" x="899" y="73"/>
         </scene>
-        <!--Case Table View Controller - Case-->
+        <!--Case-->
         <scene sceneID="OHr-j3-5Wy">
             <objects>
                 <tableViewController storyboardIdentifier="Case" title="Case" useStoryboardIdentifierAsRestorationIdentifier="YES" id="dQ6-zS-OMs" customClass="LLCaseTableViewController" sceneMemberID="viewController">
@@ -286,7 +282,7 @@
             </objects>
             <point key="canvasLocation" x="1292" y="80"/>
         </scene>
-        <!--Summation View Controller - Report-->
+        <!--Report-->
         <scene sceneID="doN-eH-q0r">
             <objects>
                 <tableViewController title="Report" clearsSelectionOnViewWillAppear="NO" id="Jrj-4R-gus" customClass="LLSummationViewController" sceneMemberID="viewController">

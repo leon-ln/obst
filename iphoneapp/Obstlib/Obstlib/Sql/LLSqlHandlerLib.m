@@ -162,7 +162,7 @@
     sqlite3_initialize();
               
     // Check if the SQL database has already been saved to the users phone, if not then copy it over
-    BOOL success;
+    BOOL success; 
     
     // Create a FileManager object, we will use this to check the status
     // of the database and to copy it over if required

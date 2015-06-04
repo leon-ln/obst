@@ -53,7 +53,7 @@
     dispatch_async(dispatch_get_main_queue(), ^{
     [UIApplication sharedApplication].networkActivityIndicatorVisible = TRUE;
     
-    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_BACKGROUND, 0), ^{
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         [[LLCommunicationHandler shared] asyncData];
         
         dispatch_async(dispatch_get_main_queue(), ^{
@@ -87,9 +87,14 @@
 
 -(void)updateView
 {
+    [self updateViewWithMessage:nil];
+}
+
+-(void)updateViewWithMessage:(NSString*)message
+{
     if([[LLCommunicationHandler shared] isLoggedIn])
     {
-        [self addData];
+        [self addDataWithMessage:message];
         btnAddCandidate.enabled = YES;
     }
     else {
@@ -107,7 +112,7 @@
     }
 }
 
--(void)addData
+-(void)addDataWithMessage:(NSString*)message
 {
     [lblMessage setText:nil];
     
@@ -118,10 +123,27 @@
     
     if([[[LLViewData shared] candidates] count] == 0)
     {
-        [lblMessage setText:@"Klikk + for å legge til en ny kandidat"];
+        NSString *text = @"Klikk + for å legge til en ny kandidat";
+        
+        if(message != nil)
+        {
+            text = [NSString stringWithFormat:@"%@\n%@",text,message];
+        }
+        
+        [lblMessage setText:text];
     }
-    else {
-        [lblMessage setText:[NSString stringWithFormat:@"Operatør: %@", [[LLViewData shared] getOperatorNameFromIndex:[[LLCommunicationHandler shared] getCurrentOperatorId]]]];
+    else
+    {
+        NSString *text = [NSString stringWithFormat:@"Operatør: %@", [[LLViewData shared] getOperatorNameFromIndex:[[LLCommunicationHandler shared] getCurrentOperatorId]]];
+        
+        if(message != nil)
+        {
+            text = [NSString stringWithFormat:@"%@\n%@",text,message];
+        }
+        
+        NSLog(@"text=%@ message=%@",text,message);
+        
+        [lblMessage setText:text];
     }
 }
 
@@ -194,7 +216,7 @@
             [UIApplication sharedApplication].networkActivityIndicatorVisible = TRUE;
             [loggingInMessage show];
             
-            dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_BACKGROUND, 0), ^{
+            dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
                 
                 NSInteger responseCode = 0;
                 BOOL loggedin = [[LLCommunicationHandler shared] loginWithUsername:username.text password:password.text responseCode:&responseCode];
@@ -208,20 +230,23 @@
                     {
                         [lblMessage setText:@"Laster data fra serveren..."];
                         
-                        UIActivityIndicatorView *indicator = [[UIActivityIndicatorView alloc]initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleGray];
-                        indicator.frame = CGRectMake(0.0, 0.0, 40.0, 40.0);
-                        indicator.center = self.view.center;
-                        [self.view addSubview:indicator];
-                        [indicator bringSubviewToFront:self.view];
-                        [UIApplication sharedApplication].networkActivityIndicatorVisible = TRUE;
+                        [[LLViewData shared] loadData];
+                        [self updateViewWithMessage:@"Laster data fra serveren i bakgrunnen..."];
                         
-                        [indicator startAnimating];
+//                        UIActivityIndicatorView *indicator = [[UIActivityIndicatorView alloc]initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleGray];
+//                        indicator.frame = CGRectMake(0.0, 0.0, 40.0, 40.0);
+//                        indicator.center = self.view.center;
+//                        [self.view addSubview:indicator];
+//                        [indicator bringSubviewToFront:self.view];
+//                        [UIApplication sharedApplication].networkActivityIndicatorVisible = TRUE;
+                        
+//                        [indicator startAnimating];
                         
                         [[LLCommunicationHandler shared] asyncDataWithCallback:^{
                             [[LLViewData shared] loadData];
                             [self updateView];
-                            [indicator stopAnimating];
-                            [UIApplication sharedApplication].networkActivityIndicatorVisible = FALSE;
+//                            [indicator stopAnimating];
+//                            [UIApplication sharedApplication].networkActivityIndicatorVisible = FALSE;
                         }];
                     }
                     else

@@ -11,6 +11,7 @@
 #import "LLSqlHandler.h"
 #import "LLOperator.h"
 #import "LLCommunicationHandler.h"
+#import "LLUtil.h"
 
 @implementation LLViewData
 
@@ -40,10 +41,29 @@
 {
     NSLog(@"Loading data");
 
+    int64_t loadNow = [LLUtil getCurrentTimeInMilliseconds];
+    int64_t timeTaken;
+    int64_t start = [LLUtil getCurrentTimeInMilliseconds];
+    
     int hospitalId = [[LLCommunicationHandler shared] getCurrentHospitalId];
+    
+    timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+    NSLog(@"Loaded current hospital id %lld", timeTaken);
+    start = [LLUtil getCurrentTimeInMilliseconds];
+    
     self.candidates = [[LLSqlHandler shared] getCandidatesWithOnlyUnSynced:false hospitalId:hospitalId];
+    
+    timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+    NSLog(@"Loaded candidates with only un synced %lld", timeTaken);
+    start = [LLUtil getCurrentTimeInMilliseconds];
+    
     self.operators = [[LLSqlHandler shared] getOperatorsForHospitalId:hospitalId];
-
+    
+    timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+    NSLog(@"Loaded operators for hospital id %lld", timeTaken);
+    
+    timeTaken = [LLUtil getCurrentTimeInMilliseconds] - loadNow;
+    NSLog(@"Loaded total %lld", timeTaken);
 }
 
 #pragma mark Singleton Methods

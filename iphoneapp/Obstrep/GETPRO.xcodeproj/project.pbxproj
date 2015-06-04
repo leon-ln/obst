@@ -27,6 +27,7 @@
 		3544D614190138BB000A3B44 /* LLCaseProcedureOption.m in Sources */ = {isa = PBXBuildFile; fileRef = 3544D613190138BB000A3B44 /* LLCaseProcedureOption.m */; };
 		3544D61619028E75000A3B44 /* optionsubid.sql in Resources */ = {isa = PBXBuildFile; fileRef = 3544D61519028E75000A3B44 /* optionsubid.sql */; };
 		356229D915D3DF3500FEC4AC /* LLTranslationTable.m in Sources */ = {isa = PBXBuildFile; fileRef = 356229D815D3DF3500FEC4AC /* LLTranslationTable.m */; };
+		3564B88E1B20F935001D33FF /* obstrep.db in Resources */ = {isa = PBXBuildFile; fileRef = 3564B88D1B20F935001D33FF /* obstrep.db */; };
 		356C1C7A15D28B5000D67D5D /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 356C1C7915D28B5000D67D5D /* UIKit.framework */; };
 		356C1C7C15D28B5000D67D5D /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 356C1C7B15D28B5000D67D5D /* Foundation.framework */; };
 		356C1C7E15D28B5000D67D5D /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 356C1C7D15D28B5000D67D5D /* CoreGraphics.framework */; };
@@ -62,7 +63,7 @@
 		35D222F615D698B10000D887 /* LLAddCandidateViewControler.m in Sources */ = {isa = PBXBuildFile; fileRef = 35D222F515D698B10000D887 /* LLAddCandidateViewControler.m */; };
 		35D222FA15D6BE790000D887 /* LLViewData.m in Sources */ = {isa = PBXBuildFile; fileRef = 35D222F915D6BE790000D887 /* LLViewData.m */; };
 		35D222FE15D7C77F0000D887 /* libsqlite3.0.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 35D222FD15D7C77F0000D887 /* libsqlite3.0.dylib */; };
-		35D2230115D7C7F40000D887 /* obstrep.db in Resources */ = {isa = PBXBuildFile; fileRef = 35D2230015D7C7F40000D887 /* obstrep.db */; };
+		35D2230115D7C7F40000D887 /* obstrep_template.db in Resources */ = {isa = PBXBuildFile; fileRef = 35D2230015D7C7F40000D887 /* obstrep_template.db */; };
 		35D2230415D7CBB50000D887 /* LLSqlHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 35D2230315D7CBB50000D887 /* LLSqlHandler.m */; };
 		35F3F23C16C6F9BA007BD383 /* libObstlib.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 35F3F23B16C6F9BA007BD383 /* libObstlib.a */; };
 		35F76FB917834FE60088A7EB /* forcepull.sql in Resources */ = {isa = PBXBuildFile; fileRef = 35F76FB817834FE60088A7EB /* forcepull.sql */; };
@@ -112,6 +113,7 @@
 		354A6B4716C6A55F00F6B183 /* Obstrep copy-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Obstrep copy-Info.plist"; path = "/Users/leon/Dropbox/Obstrep/iphoneapp/Obstrep/Obstrep copy-Info.plist"; sourceTree = "<absolute>"; };
 		356229D715D3DF3500FEC4AC /* LLTranslationTable.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLTranslationTable.h; sourceTree = "<group>"; };
 		356229D815D3DF3500FEC4AC /* LLTranslationTable.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLTranslationTable.m; sourceTree = "<group>"; };
+		3564B88D1B20F935001D33FF /* obstrep.db */ = {isa = PBXFileReference; lastKnownFileType = file; name = obstrep.db; path = database/obstrep.db; sourceTree = "<group>"; };
 		356C1C7515D28B5000D67D5D /* GETPRO.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GETPRO.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		356C1C7915D28B5000D67D5D /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		356C1C7B15D28B5000D67D5D /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -165,7 +167,7 @@
 		35D222F815D6BE790000D887 /* LLViewData.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLViewData.h; sourceTree = "<group>"; };
 		35D222F915D6BE790000D887 /* LLViewData.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLViewData.m; sourceTree = "<group>"; };
 		35D222FD15D7C77F0000D887 /* libsqlite3.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libsqlite3.0.dylib; path = usr/lib/libsqlite3.0.dylib; sourceTree = SDKROOT; };
-		35D2230015D7C7F40000D887 /* obstrep.db */ = {isa = PBXFileReference; lastKnownFileType = file; name = obstrep.db; path = database/obstrep.db; sourceTree = "<group>"; };
+		35D2230015D7C7F40000D887 /* obstrep_template.db */ = {isa = PBXFileReference; lastKnownFileType = file; name = obstrep_template.db; path = database/obstrep_template.db; sourceTree = "<group>"; };
 		35D2230215D7CBB50000D887 /* LLSqlHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLSqlHandler.h; sourceTree = "<group>"; };
 		35D2230315D7CBB50000D887 /* LLSqlHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLSqlHandler.m; sourceTree = "<group>"; };
 		35D352A316D2B39500DB6AAE /* LLCase.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LLCase.h; sourceTree = "<group>"; };
@@ -390,7 +392,8 @@
 		35D222FF15D7C7D90000D887 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				35D2230015D7C7F40000D887 /* obstrep.db */,
+				3564B88D1B20F935001D33FF /* obstrep.db */,
+				35D2230015D7C7F40000D887 /* obstrep_template.db */,
 				357431E915DF2AAE002838B7 /* supportskipped.sql */,
 				3544BCD91722E1790059AFA1 /* supportorder.sql */,
 				353688601A0160690024F103 /* supportmultipleglobal.sql */,
@@ -460,7 +463,7 @@
 			files = (
 				356C1C8415D28B5000D67D5D /* InfoPlist.strings in Resources */,
 				356C1C8D15D28B5000D67D5D /* MainStoryboard_iPhone.storyboard in Resources */,
-				35D2230115D7C7F40000D887 /* obstrep.db in Resources */,
+				35D2230115D7C7F40000D887 /* obstrep_template.db in Resources */,
 				357C6A4815DD0876002D45AA /* iPhoneIcon_Big.png in Resources */,
 				357C6A4A15DD089F002D45AA /* iPhoneIcon_Small.png in Resources */,
 				357C6A4C15DD08E9002D45AA /* iPhoneIcon_Medium.png in Resources */,
@@ -478,6 +481,7 @@
 				35FC0B9D16C730510019CE26 /* ActionSheetPicker.h in Resources */,
 				3544BCDA1722E1790059AFA1 /* supportorder.sql in Resources */,
 				35F76FB917834FE60088A7EB /* forcepull.sql in Resources */,
+				3564B88E1B20F935001D33FF /* obstrep.db in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -276,6 +276,8 @@ static NSString *SEVER_URL = @"https://obstrep.2ldev.com/obstrep_test/primer.ap"
             NSNumber *num = [item valueForKey:@"id"];
             int caseId = [num intValue];
             
+//            NSLog(@"%d",caseId);
+
             NSString *description = [item valueForKey:@"description"];
             
             num = [item valueForKey:@"globalratingid"];
@@ -333,6 +335,8 @@ static NSString *SEVER_URL = @"https://obstrep.2ldev.com/obstrep_test/primer.ap"
             num = [item valueForKey:@"optionid"];
             int optionID = [num intValue];
             
+//            NSLog(@"%d %d",caseId,optionID);
+            
             NSString *otext = [item valueForKey:@"otext"];
             
             num = [item valueForKey:@"subid"];
@@ -343,7 +347,13 @@ static NSString *SEVER_URL = @"https://obstrep.2ldev.com/obstrep_test/primer.ap"
             [cases addObject:cas];
         }
         
+        int64_t start = [LLUtil getCurrentTimeInMilliseconds];
+        
         [[LLSqlHandler shared] saveCaseProcedureOptions:cases];
+        
+        int64_t timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"Saved case procedure options %lld", timeTaken);
+
         
         return YES;
     }
@@ -1137,12 +1147,47 @@ static NSString *SEVER_URL = @"https://obstrep.2ldev.com/obstrep_test/primer.ap"
     
     if([self haveConnection])
     {
+        int64_t nowPush = [LLUtil getCurrentTimeInMilliseconds];
+        int64_t timeTaken;
+        int64_t start = [LLUtil getCurrentTimeInMilliseconds];
+        
         success = [self pushSyncCandidatesWithSession:[currentUser session] hospitalId:[currentUser hospitalId]];
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"Push candidates %lld", timeTaken);
+        start = [LLUtil getCurrentTimeInMilliseconds];
+        
         success = [self pushSyncCandidateCaseHeadsWithSession:[currentUser session]] && success;
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"Push candiate case heads %lld", timeTaken);
+        start = [LLUtil getCurrentTimeInMilliseconds];
+        
         success = [self pushSyncCandidateCaseProcedureWithSession:[currentUser session]] && success;
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"CPush candidate case procedure %lld", timeTaken);
+        start = [LLUtil getCurrentTimeInMilliseconds];
+        
         success = [self pushSyncCandidateCaseProcedureOptionWithSession:[currentUser session]] && success;
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"Push candidate case procedure option %lld", timeTaken);
+        start = [LLUtil getCurrentTimeInMilliseconds];
+        
         success = [self pushSyncCandidateCaseProcedureGlobalRatingWithSession:[currentUser session]] && success;
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"Push candiate case procedure global rating %lld", timeTaken);
+        start = [LLUtil getCurrentTimeInMilliseconds];
+        
         success = [self pushSyncSessionStatesWithSession:[currentUser session]] && success;
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"Push session states %lld", timeTaken);
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - nowPush;
+        NSLog(@"Push total %lld", timeTaken);
         
         if(!success)
         {
@@ -1162,21 +1207,86 @@ static NSString *SEVER_URL = @"https://obstrep.2ldev.com/obstrep_test/primer.ap"
         int64_t lastModified = [[LLSqlHandler shared] getLastPull];
         int64_t nowPull = [LLUtil getCurrentTimeInMilliseconds];
         
+        NSLog(@"Pull syncing time=%lld",nowPull);
+        
+        int64_t timeTaken;
+        int64_t start = [LLUtil getCurrentTimeInMilliseconds];
+        
         // Content data
         success = [self pullSyncCaseHeadsWithSession:[currentUser session] modified:lastModified];
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"Case head %lld", timeTaken);
+        start = [LLUtil getCurrentTimeInMilliseconds];
+        
         success = [self pullSyncCaseProceduresWithSession:[currentUser session] modified:lastModified] && success;
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"Case procedures %lld", timeTaken);
+        start = [LLUtil getCurrentTimeInMilliseconds];
+        
         success = [self pullSyncCaseProcedureOptionsWithSession:[currentUser session] modified:lastModified] && success;
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"Case procedures options %lld", timeTaken);
+        start = [LLUtil getCurrentTimeInMilliseconds];
+        
         success = [self pullSyncSessionCasesWithSession:[currentUser session] modified:lastModified] && success;
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"Case session cases %lld", timeTaken);
+        start = [LLUtil getCurrentTimeInMilliseconds];
+        
         success = [self pullSyncSessionsWithSession:[currentUser session] modified:lastModified] && success;
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"Sessions %lld", timeTaken);
+        start = [LLUtil getCurrentTimeInMilliseconds];
+        
         success = [self pullSyncOperatorsWithSession:[currentUser session] modified:lastModified] && success;
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"Operators %lld", timeTaken);
+        start = [LLUtil getCurrentTimeInMilliseconds];
         
         // User data
         success = [self pullSyncCandidatesWithSession:[currentUser session] modified:lastModified] && success;
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"Candidates %lld", timeTaken);
+        start = [LLUtil getCurrentTimeInMilliseconds];
+        
         success = [self pullSyncCandidateCaseHeadsWithSession:[currentUser session] modified:lastModified] && success;
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"Candidate case heads %lld", timeTaken);
+        start = [LLUtil getCurrentTimeInMilliseconds];
+        
         success = [self pullSyncCandidateCaseProcedureWithSession:[currentUser session] modified:lastModified] && success;
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"Candiae case procedures %lld", timeTaken);
+        start = [LLUtil getCurrentTimeInMilliseconds];
+        
         success = [self pullSyncCandidateCaseProcedureOptionWithSession:[currentUser session] modified:lastModified] && success;
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"Candidate case procedure options %lld", timeTaken);
+        start = [LLUtil getCurrentTimeInMilliseconds];
+        
         success = [self pullSyncCandidateCaseProcedureGlobalRatingWithSession:[currentUser session] modified:lastModified] && success;
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"Candidate case procedure global rating %lld", timeTaken);
+        start = [LLUtil getCurrentTimeInMilliseconds];
+        
         success = [self pullSyncSessionStatesWithSession:[currentUser session] modified:lastModified] && success;
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - start;
+        NSLog(@"Session states %lld", timeTaken);
+        
+        timeTaken = [LLUtil getCurrentTimeInMilliseconds] - nowPull;
+        NSLog(@"Total %lld", timeTaken);
         
         if(success)
         {

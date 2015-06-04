@@ -111,131 +111,119 @@
     return cases;
 }
 
--(void)saveCaseProcedures:(NSMutableArray*)cases
+-(void)saveSessionCase:(LLDbSessionCase*)cas
 {
-    if([cases count] > 0)
-    {
-        for (LLDbCaseProcedure *cas in cases) {
-            [self saveCaseProcedure:cas];
-        }
-    }
-    else {
-        NSLog(@"No case procedures");
-    }
-    
-}
-
--(void)saveCaseProcedureOptions:(NSMutableArray*)opts;
-{
-    if([opts count] > 0)
-    {
-        for (LLDbCaseProcedureOption *cas in opts) {
-            [self saveCaseProcedureOption:cas];
-        }
-    }
-    else {
-        NSLog(@"No case heads");
-    }
-    
-}
-
-
-
--(void)saveCaseHeads:(NSMutableArray*)cases
-{
-    if([cases count] > 0)
-    {
-        for (LLCaseHead *cas in cases) {
-            [self saveCaseHead:cas];
-        }
-    }
-    else {
-        NSLog(@"No case heads");
-    }
-    
+    [self saveSessionCases:[NSMutableArray arrayWithObjects:cas, nil]];
 }
 
 -(void)saveSessionCases:(NSMutableArray*)cases
 {
-    if([cases count] > 0)
+    if([cases count] < 1)
     {
-        for (LLDbSessionCase *cas in cases) {
-            [self saveSessionCase:cas];
-        }
-    }
-    else {
-        NSLog(@"No case heads");
+        NSLog(@"No session cases");
+        return;
     }
     
-}
-
-/*
- * Private helper
- */
--(void)saveSessionCase:(LLDbSessionCase*)cas
-{
+    char* errorMessage;
+    sqlite3_exec(database, "BEGIN TRANSACTION", NULL, NULL, &errorMessage);
+    
     sqlite3_stmt *stmt=nil;
     
-    //insert
     NSString *sql = @"INSERT OR REPLACE INTO SessionCase(session_id,case_id,casetype,cindex) VALUES(?,?,?,?)";
     
     if(sqlite3_prepare_v2(database,[sql UTF8String], -1, &stmt, NULL) == SQLITE_OK)
     {
-        sqlite3_bind_int(stmt, 1, cas.sessionId);
-        sqlite3_bind_int(stmt, 2, cas.caseId);
-        sqlite3_bind_int(stmt, 3, cas.caseType);
-        sqlite3_bind_int(stmt, 4, cas.cindex);
-        
-        if (sqlite3_step(stmt) == SQLITE_DONE) {
+        for (LLDbSessionCase *cas in cases)
+        {
+            sqlite3_bind_int(stmt, 1, cas.sessionId);
+            sqlite3_bind_int(stmt, 2, cas.caseId);
+            sqlite3_bind_int(stmt, 3, cas.caseType);
+            sqlite3_bind_int(stmt, 4, cas.cindex);
+            
+            if (sqlite3_step(stmt) == SQLITE_DONE) {
+            }
+            else {
+                NSLog(@"could not insert: %s\n", sqlite3_errmsg(database));
+            }
+            
+            sqlite3_reset(stmt);
         }
-        else {
-            NSLog(@"could not insert: %s\n", sqlite3_errmsg(database));
-        }
-        
     }
-    else {
+    else
+    {
         NSLog(@"could not prepare statement: %s\n", sqlite3_errmsg(database));
     }
     
-    
+    sqlite3_exec(database, "COMMIT TRANSACTION", NULL, NULL, &errorMessage);
     sqlite3_finalize(stmt);
 }
 
 
-/*
- * Private helper
- */
 -(void)saveCaseHead:(LLCaseHead*)cas
 {
+    [self saveCaseHeads:[NSMutableArray arrayWithObjects:cas, nil]];
+}
+
+
+-(void)saveCaseHeads:(NSMutableArray*)cases
+{
+    if([cases count] < 1)
+    {
+        NSLog(@"No case heads");
+        return;
+    }
+    
+    char* errorMessage;
+    sqlite3_exec(database, "BEGIN TRANSACTION", NULL, NULL, &errorMessage);
+    
     sqlite3_stmt *stmt=nil;
     
-    //insert
     NSString *sql = @"INSERT OR REPLACE INTO CaseHead(casehead_id, fixPosition, fixStation, description) VALUES(?,?,?,?)";
     
     if(sqlite3_prepare_v2(database,[sql UTF8String], -1, &stmt, NULL) == SQLITE_OK)
     {
-        sqlite3_bind_int(stmt, 1, cas.caseId);
-        sqlite3_bind_int(stmt, 2, cas.fixPosition);
-        sqlite3_bind_int(stmt, 3, cas.fixStation);
-        sqlite3_bind_text(stmt, 4, [cas.description UTF8String], -1, SQLITE_TRANSIENT);
-        
-        if (sqlite3_step(stmt) == SQLITE_DONE) {
+        for (LLCaseHead *cas in cases)
+        {
+            sqlite3_bind_int(stmt, 1, cas.caseId);
+            sqlite3_bind_int(stmt, 2, cas.fixPosition);
+            sqlite3_bind_int(stmt, 3, cas.fixStation);
+            sqlite3_bind_text(stmt, 4, [cas.description UTF8String], -1, SQLITE_TRANSIENT);
+            
+            if (sqlite3_step(stmt) == SQLITE_DONE) {
+            }
+            else {
+                NSLog(@"could not insert: %s\n", sqlite3_errmsg(database));
+            }
+            sqlite3_reset(stmt);
         }
-        else {
-            NSLog(@"could not insert: %s\n", sqlite3_errmsg(database));
-        }
-        
     }
-    else {
+    else
+    {
         NSLog(@"could not prepare statement: %s\n", sqlite3_errmsg(database));
     }
     
-    
+    sqlite3_exec(database, "COMMIT TRANSACTION", NULL, NULL, &errorMessage);
     sqlite3_finalize(stmt);
 }
 
+
 -(void)saveCaseProcedure:(LLDbCaseProcedure*)cas
 {
+    [self saveCaseProcedures:[NSMutableArray arrayWithObjects:cas, nil]];
+}
+
+-(void)saveCaseProcedures:(NSMutableArray*)cases
+{
+    if([cases count] < 1)
+    {
+        NSLog(@"No case orocedures");
+        return;
+    }
+    
+    char* errorMessage;
+    sqlite3_exec(database, "BEGIN TRANSACTION", NULL, NULL, &errorMessage);
+
+    
     sqlite3_stmt *stmt=nil;
     
     //insert
@@ -243,42 +231,67 @@
     
     if(sqlite3_prepare_v2(database,[sql UTF8String], -1, &stmt, NULL) == SQLITE_OK)
     {
-        sqlite3_bind_int(stmt, 1, cas.caseProcedureId);
-        sqlite3_bind_text(stmt, 2, [cas.description UTF8String], -1, SQLITE_TRANSIENT);
-        sqlite3_bind_int(stmt, 3, cas.globalRatingId);
+        for (LLDbCaseProcedure *cas in cases)
+        {
+            sqlite3_bind_int(stmt, 1, cas.caseProcedureId);
+            sqlite3_bind_text(stmt, 2, [cas.description UTF8String], -1, SQLITE_TRANSIENT);
+            sqlite3_bind_int(stmt, 3, cas.globalRatingId);
         
-        if (sqlite3_step(stmt) == SQLITE_DONE) {
+            if (sqlite3_step(stmt) == SQLITE_DONE) {
+            }
+            else
+            {
+                NSLog(@"could not insert: %s\n", sqlite3_errmsg(database));
+            }
+            
+            sqlite3_reset(stmt);
         }
-        else {
-            NSLog(@"could not insert: %s\n", sqlite3_errmsg(database));
-        }
-        
     }
-    else {
+    else
+    {
         NSLog(@"could not prepare statement: %s\n", sqlite3_errmsg(database));
     }
     
-    
+    sqlite3_exec(database, "COMMIT TRANSACTION", NULL, NULL, &errorMessage);
     sqlite3_finalize(stmt);
 }
 
 -(void)saveCaseProcedureOption:(LLDbCaseProcedureOption*)cas
 {
+    [self saveCaseProcedureOptions:[NSMutableArray arrayWithObjects:cas, nil]];
+}
+
+-(void)saveCaseProcedureOptions:(NSMutableArray*)opts;
+{
+    if([opts count] < 1)
+    {
+        NSLog(@"No case procedure options");
+        return;
+    }
+    
+    char* errorMessage;
+    sqlite3_exec(database, "BEGIN TRANSACTION", NULL, NULL, &errorMessage);
+    
     sqlite3_stmt *stmt=nil;
     
-    NSString *sql = @"INSERT OR REPLACE INTO CaseProcedureOption(caseprocedure_id, option_id, otext, sub_id) VALUES(?,?,?,?)";
+    NSString *sql = @"INSERT OR REPLACE INTO CaseProcedureOption(caseprocedure_id, option_id, otext, sub_id) VALUES(?1,?2,?3,?4)";
     
     if(sqlite3_prepare_v2(database,[sql UTF8String], -1, &stmt, NULL) == SQLITE_OK)
     {
-        sqlite3_bind_int(stmt, 1, cas.caseProcedureId);
-        sqlite3_bind_int(stmt, 2, cas.optionId);
-        sqlite3_bind_text(stmt, 3, [cas.otext UTF8String], -1, SQLITE_TRANSIENT);
-        sqlite3_bind_int(stmt, 4, cas.subId);
-        
-        if (sqlite3_step(stmt) == SQLITE_DONE) {
-        }
-        else {
-            NSLog(@"could not insert: %s\n", sqlite3_errmsg(database));
+        for (LLDbCaseProcedureOption *cas in opts)
+        {
+            sqlite3_bind_int(stmt, 1, cas.caseProcedureId);
+            sqlite3_bind_int(stmt, 2, cas.optionId);
+            sqlite3_bind_text(stmt, 3, [cas.otext UTF8String], -1, SQLITE_TRANSIENT);
+            sqlite3_bind_int(stmt, 4, cas.subId);
+            
+            if (sqlite3_step(stmt) == SQLITE_DONE) {
+            }
+            else {
+                NSLog(@"could not insert: %s\n", sqlite3_errmsg(database));
+            }
+            
+            sqlite3_reset(stmt);
         }
         
     }
@@ -286,7 +299,7 @@
         NSLog(@"could not prepare statement: %s\n", sqlite3_errmsg(database));
     }
     
-    
+    sqlite3_exec(database, "COMMIT TRANSACTION", NULL, NULL, &errorMessage);
     sqlite3_finalize(stmt);
 }
 
@@ -416,43 +429,48 @@
 /*
  * Build the session table with available sessions
  */
--(void)saveSessions:(NSMutableArray *)sessions
-{
-    if([sessions count] > 0)
-    {
-        for (LLDbSession *ses in sessions) {
-            [self saveSession:ses];
-        }
-    }
-    else {
-        NSLog(@"No sessions");
-    }
-}
-
 -(void)saveSession:(LLDbSession *)session
 {
+    [self saveSessions:[NSMutableArray arrayWithObjects:session, nil]];}
+
+
+-(void)saveSessions:(NSMutableArray *)sessions
+{
+    if([sessions count] < 1)
+    {
+        NSLog(@"No sessions");
+        return;
+    }
+    
+    char* errorMessage;
+    sqlite3_exec(database, "BEGIN TRANSACTION", NULL, NULL, &errorMessage);
+    
     sqlite3_stmt *stmt=nil;
     
-    //insert
     NSString *sql = @"INSERT OR REPLACE INTO Session(session_id, cindex) VALUES(?,?)";
     
     if(sqlite3_prepare_v2(database,[sql UTF8String], -1, &stmt, NULL) == SQLITE_OK)
     {
-        sqlite3_bind_int(stmt, 1, session.sessionId);
-        sqlite3_bind_int(stmt, 2, session.cindex);
-                
-        if (sqlite3_step(stmt) == SQLITE_DONE) {
-        }
-        else {
-            NSLog(@"could not insert: %s\n", sqlite3_errmsg(database));
+        for (LLDbSession *session in sessions)
+        {
+            sqlite3_bind_int(stmt, 1, session.sessionId);
+            sqlite3_bind_int(stmt, 2, session.cindex);
+            
+            if (sqlite3_step(stmt) == SQLITE_DONE) {
+            }
+            else {
+                NSLog(@"could not insert: %s\n", sqlite3_errmsg(database));
+            }
+            
+            sqlite3_reset(stmt);
         }
         
     }
     else {
         NSLog(@"could not prepare statement: %s\n", sqlite3_errmsg(database));
     }
-
     
+    sqlite3_exec(database, "COMMIT TRANSACTION", NULL, NULL, &errorMessage);
     sqlite3_finalize(stmt);
 }
 
@@ -660,8 +678,7 @@
 -(void)saveCurrentUser:(LLCurrentUser*)currentUser
 {
     sqlite3_stmt *stmt=nil;
-    
-    //insert
+
     NSString *sql = @"INSERT OR REPLACE INTO CurrentUser(forceone, operator_id, hospital_id, session, persistent) VALUES(?,?,?,?,?)";
     
     if(sqlite3_prepare_v2(database,[sql UTF8String], -1, &stmt, NULL) == SQLITE_OK) 
@@ -684,13 +701,6 @@
     }
     
     sqlite3_finalize(stmt);
-}
-
--(void)saveCandidates:(NSMutableArray *)candidates
-{
-    for (LLCandidate *cand in candidates) {
-        [self saveCandidate:cand];
-    }
 }
 
 -(void)updateCandidateLastActiveWithGuid:(NSString*)guid
@@ -725,32 +735,50 @@
 
 -(void)saveCandidate:(LLCandidate *)candidate
 {
+    [self saveCandidates:[NSMutableArray arrayWithObjects:candidate, nil]];
+}
+
+-(void)saveCandidates:(NSMutableArray *)candidates
+{
+    if([candidates count] < 1)
+    {
+        NSLog(@"No candidates");
+        return;
+    }
+    
+    char* errorMessage;
+    sqlite3_exec(database, "BEGIN TRANSACTION", NULL, NULL, &errorMessage);
+    
     sqlite3_stmt *stmt=nil;
     
-    //NSLog(@"Candidate last active = %lli", candidate.lastActive);
-    
-    //insert
     NSString *sql = @"INSERT OR REPLACE INTO Candidate(candidate_guid, firstname, lastname, hospital_id, lastactive, synced) VALUES(?,?,?,?,?,?)";
     
     if(sqlite3_prepare_v2(database,[sql UTF8String], -1, &stmt, NULL) == SQLITE_OK) 
     {
-        sqlite3_bind_text(stmt, 1, [candidate.guid UTF8String], -1, SQLITE_TRANSIENT);
-        sqlite3_bind_text(stmt, 2, [candidate.firstname UTF8String], -1, SQLITE_TRANSIENT);
-        sqlite3_bind_text(stmt, 3, [candidate.lastname UTF8String], -1, SQLITE_TRANSIENT);
-        sqlite3_bind_int(stmt, 4, candidate.hospitalId);
-        sqlite3_bind_int64(stmt, 5, candidate.lastActive);
-        sqlite3_bind_int(stmt, 6, candidate.synced);
+        for (LLCandidate *candidate in candidates)
+        {
+            sqlite3_bind_text(stmt, 1, [candidate.guid UTF8String], -1, SQLITE_TRANSIENT);
+            sqlite3_bind_text(stmt, 2, [candidate.firstname UTF8String], -1, SQLITE_TRANSIENT);
+            sqlite3_bind_text(stmt, 3, [candidate.lastname UTF8String], -1, SQLITE_TRANSIENT);
+            sqlite3_bind_int(stmt, 4, candidate.hospitalId);
+            sqlite3_bind_int64(stmt, 5, candidate.lastActive);
+            sqlite3_bind_int(stmt, 6, candidate.synced);
+            
+            if (sqlite3_step(stmt) == SQLITE_DONE) {
+            }
+            else {
+                NSLog(@"could not insert: %s\n", sqlite3_errmsg(database));
+            }
+            
+            sqlite3_reset(stmt);
+        }
         
-        if (sqlite3_step(stmt) == SQLITE_DONE) {
-        }
-        else {
-            NSLog(@"could not insert: %s\n", sqlite3_errmsg(database));
-        }
     }
     else {
         NSLog(@"could not prepare statement: %s\n", sqlite3_errmsg(database));
     }
     
+    sqlite3_exec(database, "COMMIT TRANSACTION", NULL, NULL, &errorMessage);
     sqlite3_finalize(stmt);
 }
 
