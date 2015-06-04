@@ -28,7 +28,6 @@
 {
     @private
     LLCurrentUser *currentUser;
-    dispatch_queue_t serialQueue;
 }
 @end
 
@@ -1312,7 +1311,7 @@ static NSString *SEVER_URL = @"https://obstrep.2ldev.com/obstrep_test/primer.ap"
 {
     if(currentUser)
     {
-        dispatch_async(serialQueue, ^{
+        dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
             [self doPushSync];
         });
     }
@@ -1328,7 +1327,7 @@ static NSString *SEVER_URL = @"https://obstrep.2ldev.com/obstrep_test/primer.ap"
     
     if(currentUser)
     {
-        dispatch_sync(serialQueue, ^{
+        dispatch_sync(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
             [self doPushSync];
             [self doPullSync];
         });
@@ -1343,12 +1342,12 @@ static NSString *SEVER_URL = @"https://obstrep.2ldev.com/obstrep_test/primer.ap"
     
     if(currentUser)
     {
-        dispatch_async(serialQueue, ^{
+        dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
             [self doPushSync];
             [self doPullSync];
+            
+            NSLog(@"Data asynced");
         });
-        
-        NSLog(@"Data asynced");
     }
 }
 
@@ -1358,13 +1357,13 @@ static NSString *SEVER_URL = @"https://obstrep.2ldev.com/obstrep_test/primer.ap"
     
     if(currentUser)
     {
-        dispatch_async(serialQueue, ^{
+        dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
             [self doPushSync];
             [self doPullSync];
             callback();
+            
+            NSLog(@"Data asynced");
         });
-        
-        NSLog(@"Data synced");
     }
 }
 
@@ -1383,7 +1382,7 @@ static NSString *SEVER_URL = @"https://obstrep.2ldev.com/obstrep_test/primer.ap"
 {
     if (self = [super init]) 
     {
-        serialQueue = dispatch_queue_create("com.2ldev.obstrep.commhandler", DISPATCH_QUEUE_SERIAL);
+
     }
     
     return self;

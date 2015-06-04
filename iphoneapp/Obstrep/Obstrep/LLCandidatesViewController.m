@@ -238,13 +238,17 @@
 //                        indicator.center = self.view.center;
 //                        [self.view addSubview:indicator];
 //                        [indicator bringSubviewToFront:self.view];
-//                        [UIApplication sharedApplication].networkActivityIndicatorVisible = TRUE;
+                        [UIApplication sharedApplication].networkActivityIndicatorVisible = TRUE;
                         
 //                        [indicator startAnimating];
                         
                         [[LLCommunicationHandler shared] asyncDataWithCallback:^{
                             [[LLViewData shared] loadData];
-                            [self updateView];
+                            
+                            dispatch_async(dispatch_get_main_queue(), ^{
+                                [self updateView];
+                                [UIApplication sharedApplication].networkActivityIndicatorVisible = FALSE;
+                            });
 //                            [indicator stopAnimating];
 //                            [UIApplication sharedApplication].networkActivityIndicatorVisible = FALSE;
                         }];
