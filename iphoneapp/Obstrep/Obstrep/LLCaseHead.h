@@ -17,7 +17,7 @@
 @property (assign) int caseId;
 @property (assign) int fixStation;
 @property (assign) int fixPosition;
-@property (strong) NSString *description;
+@property (copy) NSString *description;
 @property (assign,readonly) int index;
 
 -(int)getNumRowsForSection:(int)section;

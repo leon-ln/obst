@@ -1,0 +1,37 @@
+{
+  "DVTSourceControlWorkspaceBlueprintPrimaryRemoteRepositoryKey" : "EABE7DF1460E9425D3BADB6BC96DE3AD609F327D",
+  "DVTSourceControlWorkspaceBlueprintWorkingCopyRepositoryLocationsKey" : {
+
+  },
+  "DVTSourceControlWorkspaceBlueprintWorkingCopyStatesKey" : {
+    "2CC69C7EFC439AC727F09E33B49EFBD1D2365CBA" : 0,
+    "F501F6253A6AEB746530F92C6B0EA8E3AD06410B" : 0,
+    "EABE7DF1460E9425D3BADB6BC96DE3AD609F327D" : 0
+  },
+  "DVTSourceControlWorkspaceBlueprintIdentifierKey" : "7E9E29BD-82C1-4770-B0CB-CB2E2B514259",
+  "DVTSourceControlWorkspaceBlueprintWorkingCopyPathsKey" : {
+    "2CC69C7EFC439AC727F09E33B49EFBD1D2365CBA" : "obst\/iphoneapp\/Externals\/DTCoreText",
+    "F501F6253A6AEB746530F92C6B0EA8E3AD06410B" : "obst\/iphoneapp\/Externals\/DTCoreText\/Externals\/DTFoundation",
+    "EABE7DF1460E9425D3BADB6BC96DE3AD609F327D" : "obst\/"
+  },
+  "DVTSourceControlWorkspaceBlueprintNameKey" : "Obst",
+  "DVTSourceControlWorkspaceBlueprintVersion" : 204,
+  "DVTSourceControlWorkspaceBlueprintRelativePathToProjectKey" : "iphoneapp\/Obst.xcworkspace",
+  "DVTSourceControlWorkspaceBlueprintRemoteRepositoriesKey" : [
+    {
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryURLKey" : "https:\/\/github.com\/Cocoanetics\/DTCoreText.git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositorySystemKey" : "com.apple.dt.Xcode.sourcecontrol.Git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryIdentifierKey" : "2CC69C7EFC439AC727F09E33B49EFBD1D2365CBA"
+    },
+    {
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryURLKey" : "https:\/\/bitbucket.org\/2ldevelopment\/obst.git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositorySystemKey" : "com.apple.dt.Xcode.sourcecontrol.Git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryIdentifierKey" : "EABE7DF1460E9425D3BADB6BC96DE3AD609F327D"
+    },
+    {
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryURLKey" : "https:\/\/github.com\/Cocoanetics\/DTFoundation.git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositorySystemKey" : "com.apple.dt.Xcode.sourcecontrol.Git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryIdentifierKey" : "F501F6253A6AEB746530F92C6B0EA8E3AD06410B"
+    }
+  ]
+}

@@ -1,1 +1,0 @@
-alter table Question add column html integer not null default 0;

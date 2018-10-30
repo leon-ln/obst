@@ -31,9 +31,10 @@
 {
     [self updateView];
     
+    NSLog(@"awakeFromNib AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
+    
     if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPad) {
         self.clearsSelectionOnViewWillAppear = NO;
-        //self.contentSizeForViewInPopover = CGSizeMake(320.0, 600.0);
     }
     
     [super awakeFromNib];
@@ -191,7 +192,6 @@
     [myAlertView show];
 }
 
-//- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
 - (void)alertView:(UIAlertView *)alertView didDismissWithButtonIndex:(NSInteger)buttonIndex
 {
     NSString *title = [alertView buttonTitleAtIndex:buttonIndex];
@@ -233,14 +233,7 @@
                         [[LLViewData shared] loadData];
                         [self updateViewWithMessage:@"Laster data fra serveren i bakgrunnen..."];
                         
-//                        UIActivityIndicatorView *indicator = [[UIActivityIndicatorView alloc]initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleGray];
-//                        indicator.frame = CGRectMake(0.0, 0.0, 40.0, 40.0);
-//                        indicator.center = self.view.center;
-//                        [self.view addSubview:indicator];
-//                        [indicator bringSubviewToFront:self.view];
                         [UIApplication sharedApplication].networkActivityIndicatorVisible = TRUE;
-                        
-//                        [indicator startAnimating];
                         
                         [[LLCommunicationHandler shared] asyncDataWithCallback:^{
                             [[LLViewData shared] loadData];
@@ -249,8 +242,6 @@
                                 [self updateView];
                                 [UIApplication sharedApplication].networkActivityIndicatorVisible = FALSE;
                             });
-//                            [indicator stopAnimating];
-//                            [UIApplication sharedApplication].networkActivityIndicatorVisible = FALSE;
                         }];
                     }
                     else

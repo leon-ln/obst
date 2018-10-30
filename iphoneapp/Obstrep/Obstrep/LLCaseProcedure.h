@@ -13,7 +13,7 @@
 @interface LLCaseProcedure : NSObject<LLCase>
 
 @property (assign,readonly) int caseId;
-@property (strong,readonly) NSString *description;
+@property (copy,readonly) NSString *description;
 @property (strong,readonly) NSArray *options;
 @property (assign,readonly) int index;
 @property (assign,readonly) int globalRatingId;

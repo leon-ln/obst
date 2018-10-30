@@ -1,7 +1,0 @@
-//
-// Prefix header for all source files of the 'Obstlib' target in the 'Obstlib' project
-//
-
-#ifdef __OBJC__
-    #import <Foundation/Foundation.h>
-#endif

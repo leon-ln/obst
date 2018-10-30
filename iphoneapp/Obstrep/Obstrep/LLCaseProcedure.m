@@ -12,7 +12,7 @@
 #import "LLSqlHandler.h"
 #import "LLUtil.h"
 #import "DTCoreText.h"
-#import "UIView+DTDebug.h"
+//#import "UIView+DTDebug.h"
 #import "LLDbCaseProcedureOption.h"
 #import "LLCaseProcedureOption.h"
 
@@ -38,7 +38,7 @@
     }
     else if(section == 1)
     {
-        return [self.options count];
+        return (int)[self.options count];
     }
     else if(section == 2)
     {
@@ -89,7 +89,7 @@
 {
     int totGlobal = cc.getTotalGlobal;
     int totOption = cc.getTotalOptions;
-    int numOption = [self.options count];
+    int numOption = (int)[self.options count];
     
     return [NSString stringWithFormat:@"Case %i: %i/%i - %i", self.index+1, totOption, numOption, totGlobal];
 }

@@ -18,15 +18,15 @@
 
 @synthesize sessionId = _sessionId, cases = _cases, state = _state, candidateGuid = _candidateGuid, operatorId = _operatorId;
 
--(BOOL)isLastCaseForIndex:(int)index
+-(BOOL)isLastCaseForIndex:(NSInteger)index
 {
     return ![self hasNextCaseForIndex:index];
 }
 
--(BOOL)hasNextCaseForIndex:(int)index
+-(BOOL)hasNextCaseForIndex:(NSInteger)index
 {
-    int cur = index;
-    int num = [self numCases] - 1;
+    NSInteger cur = index;
+    NSInteger num = [self numCases] - 1;
     
     return cur < num;
 }
@@ -54,9 +54,9 @@
     return [self nextCaseForIndex:-1];
 }
 
--(id<LLCase>)nextCaseForIndex:(int)index
+-(id<LLCase>)nextCaseForIndex:(NSInteger)index
 {
-    int nextIndex = index + 1;
+    NSInteger nextIndex = index + 1;
     
     assert(nextIndex < [self.cases count]);
     
@@ -67,7 +67,7 @@
 
 -(unsigned int)numCases
 {
-    return [self.cases count];
+    return (unsigned int)[self.cases count];
 }
 
 -(void)saveStateWithCase:(id<LLCase>)cas
@@ -124,7 +124,7 @@
     return anss;
 }
 
--(NSString*)getTitleForCaseIndex:(int)index
+-(NSString*)getTitleForCaseIndex:(NSInteger)index
 {
     assert(index < [self.cases count]);
     

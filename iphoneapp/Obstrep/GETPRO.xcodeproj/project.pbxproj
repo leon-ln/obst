@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		288EFB99C96624033629BED9 /* libPods-GETPRO.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A19B957A448B7EEE84DF90EC /* libPods-GETPRO.a */; };
 		3504401916D6989700F7216A /* ActionSheetPickerGlobalRatingDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 3504401816D6989700F7216A /* ActionSheetPickerGlobalRatingDelegate.m */; };
 		3504401C16D6AD4100F7216A /* LLCandidateCaseProcedure.m in Sources */ = {isa = PBXBuildFile; fileRef = 3504401B16D6AD4000F7216A /* LLCandidateCaseProcedure.m */; };
 		3504402216D6C64D00F7216A /* LLDbCandidateCaseProcedure.m in Sources */ = {isa = PBXBuildFile; fileRef = 3504402116D6C64D00F7216A /* LLDbCandidateCaseProcedure.m */; };
@@ -47,7 +48,6 @@
 		357C6A4A15DD089F002D45AA /* iPhoneIcon_Small.png in Resources */ = {isa = PBXBuildFile; fileRef = 357C6A4915DD089F002D45AA /* iPhoneIcon_Small.png */; };
 		357C6A4C15DD08E9002D45AA /* iPhoneIcon_Medium.png in Resources */ = {isa = PBXBuildFile; fileRef = 357C6A4B15DD08E9002D45AA /* iPhoneIcon_Medium.png */; };
 		3581F50017EF56C600CD42E4 /* libxml2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 3581F4FF17EF56C600CD42E4 /* libxml2.dylib */; };
-		3581F50217EF56DF00CD42E4 /* CoreText.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3581F50117EF56DF00CD42E4 /* CoreText.framework */; };
 		3581F50417EF570500CD42E4 /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3581F50317EF570500CD42E4 /* ImageIO.framework */; };
 		3581F50617EF571A00CD42E4 /* MobileCoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3581F50517EF571A00CD42E4 /* MobileCoreServices.framework */; };
 		3581F50817EF5A5100CD42E4 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3581F50717EF5A5100CD42E4 /* QuartzCore.framework */; };
@@ -55,8 +55,6 @@
 		3585304616D2B03100B4B3AF /* LLCaseTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 3585304516D2B03100B4B3AF /* LLCaseTableViewController.m */; };
 		358A908F1903DBED00CC2B7F /* optionsubidkey.sql in Resources */ = {isa = PBXBuildFile; fileRef = 358A908E1903DBED00CC2B7F /* optionsubidkey.sql */; };
 		35984CD715D911FE00C8394A /* LLCommunicationHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 35984CD615D911FE00C8394A /* LLCommunicationHandler.m */; };
-		359A05AF16C702200083021F /* LLSqlHandlerLib.h in Resources */ = {isa = PBXBuildFile; fileRef = 359A05AD16C702200083021F /* LLSqlHandlerLib.h */; };
-		35B9570B19E1770500A470F1 /* libDTCoreText.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 35B9570A19E1770500A470F1 /* libDTCoreText.a */; };
 		35C0DD6C15D2D72500BD5361 /* ActionSheetPickerStationPositionDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 35C0DD6215D2D72500BD5361 /* ActionSheetPickerStationPositionDelegate.m */; };
 		35C8E67D18FB00CC00981F28 /* ActionSheetPickerCustomDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 35C8E67C18FB00CC00981F28 /* ActionSheetPickerCustomDelegate.m */; };
 		35CC723D16C67A65003A0934 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 35CC723C16C67A65003A0934 /* Default-568h@2x.png */; };
@@ -65,14 +63,23 @@
 		35D222FE15D7C77F0000D887 /* libsqlite3.0.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 35D222FD15D7C77F0000D887 /* libsqlite3.0.dylib */; };
 		35D2230115D7C7F40000D887 /* obstrep_template.db in Resources */ = {isa = PBXBuildFile; fileRef = 35D2230015D7C7F40000D887 /* obstrep_template.db */; };
 		35D2230415D7CBB50000D887 /* LLSqlHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 35D2230315D7CBB50000D887 /* LLSqlHandler.m */; };
-		35F3F23C16C6F9BA007BD383 /* libObstlib.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 35F3F23B16C6F9BA007BD383 /* libObstlib.a */; };
 		35F76FB917834FE60088A7EB /* forcepull.sql in Resources */ = {isa = PBXBuildFile; fileRef = 35F76FB817834FE60088A7EB /* forcepull.sql */; };
 		35FC0B8B16C714450019CE26 /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 35FC0B8A16C714440019CE26 /* Default.png */; };
 		35FC0B8D16C714560019CE26 /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 35FC0B8C16C714560019CE26 /* Default@2x.png */; };
-		35FC0B9316C729140019CE26 /* LLJsonHandler.h in Resources */ = {isa = PBXBuildFile; fileRef = 35FC0B9216C729140019CE26 /* LLJsonHandler.h */; };
-		35FC0B9916C72AF60019CE26 /* LLUtil.h in Resources */ = {isa = PBXBuildFile; fileRef = 35FC0B9816C72AF60019CE26 /* LLUtil.h */; };
-		35FC0B9D16C730510019CE26 /* ActionSheetPicker.h in Resources */ = {isa = PBXBuildFile; fileRef = 35FC0B9C16C730510019CE26 /* ActionSheetPicker.h */; };
 		35FF2A0517E7AAD9002E3AB8 /* ActionSheetPickerMasteryRatingDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 35FF2A0417E7AAD9002E3AB8 /* ActionSheetPickerMasteryRatingDelegate.m */; };
+		35FFA1CA217E178900442F11 /* LLJsonHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 35FFA1C8217E178900442F11 /* LLJsonHandler.m */; };
+		35FFA1CE217E17BE00442F11 /* LLLocalNotificationHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 35FFA1CC217E17BD00442F11 /* LLLocalNotificationHandler.m */; };
+		35FFA1E2217E17E200442F11 /* AbstractActionSheetPicker.m in Sources */ = {isa = PBXBuildFile; fileRef = 35FFA1D0217E17E000442F11 /* AbstractActionSheetPicker.m */; };
+		35FFA1E3217E17E200442F11 /* ActionSheetDatePicker.m in Sources */ = {isa = PBXBuildFile; fileRef = 35FFA1D2217E17E000442F11 /* ActionSheetDatePicker.m */; };
+		35FFA1E4217E17E200442F11 /* ActionSheetStringPicker.m in Sources */ = {isa = PBXBuildFile; fileRef = 35FFA1D5217E17E000442F11 /* ActionSheetStringPicker.m */; };
+		35FFA1E5217E17E200442F11 /* ActionSheetLocalePicker.m in Sources */ = {isa = PBXBuildFile; fileRef = 35FFA1D8217E17E100442F11 /* ActionSheetLocalePicker.m */; };
+		35FFA1E6217E17E200442F11 /* DistancePickerView.m in Sources */ = {isa = PBXBuildFile; fileRef = 35FFA1D9217E17E100442F11 /* DistancePickerView.m */; };
+		35FFA1E7217E17E200442F11 /* ActionSheetCustomPicker.m in Sources */ = {isa = PBXBuildFile; fileRef = 35FFA1DD217E17E100442F11 /* ActionSheetCustomPicker.m */; };
+		35FFA1E8217E17E200442F11 /* ActionSheetDistancePicker.m in Sources */ = {isa = PBXBuildFile; fileRef = 35FFA1DF217E17E100442F11 /* ActionSheetDistancePicker.m */; };
+		35FFA1E9217E17E200442F11 /* SWActionSheet.m in Sources */ = {isa = PBXBuildFile; fileRef = 35FFA1E0217E17E200442F11 /* SWActionSheet.m */; };
+		35FFA1ED217E180600442F11 /* LLUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = 35FFA1EC217E180600442F11 /* LLUtil.m */; };
+		35FFA1F3217E182E00442F11 /* LLSqlUpdaterLib.m in Sources */ = {isa = PBXBuildFile; fileRef = 35FFA1F0217E182E00442F11 /* LLSqlUpdaterLib.m */; };
+		35FFA1F4217E182E00442F11 /* LLSqlHandlerLib.m in Sources */ = {isa = PBXBuildFile; fileRef = 35FFA1F2217E182E00442F11 /* LLSqlHandlerLib.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -110,7 +117,6 @@
 		3544D612190138BB000A3B44 /* LLCaseProcedureOption.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLCaseProcedureOption.h; sourceTree = "<group>"; };
 		3544D613190138BB000A3B44 /* LLCaseProcedureOption.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLCaseProcedureOption.m; sourceTree = "<group>"; };
 		3544D61519028E75000A3B44 /* optionsubid.sql */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = optionsubid.sql; sourceTree = "<group>"; };
-		354A6B4716C6A55F00F6B183 /* Obstrep copy-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Obstrep copy-Info.plist"; path = "/Users/leon/Dropbox/Obstrep/iphoneapp/Obstrep/Obstrep copy-Info.plist"; sourceTree = "<absolute>"; };
 		356229D715D3DF3500FEC4AC /* LLTranslationTable.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLTranslationTable.h; sourceTree = "<group>"; };
 		356229D815D3DF3500FEC4AC /* LLTranslationTable.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLTranslationTable.m; sourceTree = "<group>"; };
 		3564B88D1B20F935001D33FF /* obstrep.db */ = {isa = PBXFileReference; lastKnownFileType = file; name = obstrep.db; path = database/obstrep.db; sourceTree = "<group>"; };
@@ -142,7 +148,6 @@
 		357C6A4715DD0876002D45AA /* iPhoneIcon_Big.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = iPhoneIcon_Big.png; path = ../iPhoneIcon_Big.png; sourceTree = "<group>"; };
 		357C6A4915DD089F002D45AA /* iPhoneIcon_Small.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = iPhoneIcon_Small.png; path = ../iPhoneIcon_Small.png; sourceTree = "<group>"; };
 		357C6A4B15DD08E9002D45AA /* iPhoneIcon_Medium.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = iPhoneIcon_Medium.png; path = ../iPhoneIcon_Medium.png; sourceTree = "<group>"; };
-		3581F4FD17EF557800CD42E4 /* libDTCoreText.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libDTCoreText.a; path = "../Externals/DTCoreText/build/Release-iphoneos/libDTCoreText.a"; sourceTree = "<group>"; };
 		3581F4FF17EF56C600CD42E4 /* libxml2.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libxml2.dylib; path = usr/lib/libxml2.dylib; sourceTree = SDKROOT; };
 		3581F50117EF56DF00CD42E4 /* CoreText.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreText.framework; path = System/Library/Frameworks/CoreText.framework; sourceTree = SDKROOT; };
 		3581F50317EF570500CD42E4 /* ImageIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ImageIO.framework; path = System/Library/Frameworks/ImageIO.framework; sourceTree = SDKROOT; };
@@ -155,8 +160,6 @@
 		358A908E1903DBED00CC2B7F /* optionsubidkey.sql */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = optionsubidkey.sql; sourceTree = "<group>"; };
 		35984CD515D911FE00C8394A /* LLCommunicationHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLCommunicationHandler.h; sourceTree = "<group>"; };
 		35984CD615D911FE00C8394A /* LLCommunicationHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLCommunicationHandler.m; sourceTree = "<group>"; };
-		359A05AD16C702200083021F /* LLSqlHandlerLib.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = LLSqlHandlerLib.h; path = Sql/LLSqlHandlerLib.h; sourceTree = "<group>"; };
-		35B9570A19E1770500A470F1 /* libDTCoreText.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libDTCoreText.a; path = "../Externals/DTCoreText/build/Release-iphoneos/libDTCoreText.a"; sourceTree = "<group>"; };
 		35C0DD6215D2D72500BD5361 /* ActionSheetPickerStationPositionDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ActionSheetPickerStationPositionDelegate.m; path = Obstrep/ActionSheetPickerStationPositionDelegate.m; sourceTree = SOURCE_ROOT; };
 		35C0DD7115D2D7A400BD5361 /* ActionSheetPickerStationPositionDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ActionSheetPickerStationPositionDelegate.h; sourceTree = "<group>"; };
 		35C8E67B18FB00CC00981F28 /* ActionSheetPickerCustomDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ActionSheetPickerCustomDelegate.h; sourceTree = "<group>"; };
@@ -175,11 +178,39 @@
 		35F76FB817834FE60088A7EB /* forcepull.sql */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = forcepull.sql; sourceTree = "<group>"; };
 		35FC0B8A16C714440019CE26 /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = Default.png; path = ../Default.png; sourceTree = "<group>"; };
 		35FC0B8C16C714560019CE26 /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Default@2x.png"; path = "../Default@2x.png"; sourceTree = "<group>"; };
-		35FC0B9216C729140019CE26 /* LLJsonHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLJsonHandler.h; sourceTree = "<group>"; };
-		35FC0B9816C72AF60019CE26 /* LLUtil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLUtil.h; sourceTree = "<group>"; };
-		35FC0B9C16C730510019CE26 /* ActionSheetPicker.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = ActionSheetPicker.h; path = Pickers/ActionSheetPicker.h; sourceTree = "<group>"; };
 		35FF2A0317E7AAD9002E3AB8 /* ActionSheetPickerMasteryRatingDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ActionSheetPickerMasteryRatingDelegate.h; sourceTree = "<group>"; };
 		35FF2A0417E7AAD9002E3AB8 /* ActionSheetPickerMasteryRatingDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ActionSheetPickerMasteryRatingDelegate.m; sourceTree = "<group>"; };
+		35FFA1C8217E178900442F11 /* LLJsonHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLJsonHandler.m; sourceTree = "<group>"; };
+		35FFA1C9217E178900442F11 /* LLJsonHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLJsonHandler.h; sourceTree = "<group>"; };
+		35FFA1CC217E17BD00442F11 /* LLLocalNotificationHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLLocalNotificationHandler.m; sourceTree = "<group>"; };
+		35FFA1CD217E17BE00442F11 /* LLLocalNotificationHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLLocalNotificationHandler.h; sourceTree = "<group>"; };
+		35FFA1D0217E17E000442F11 /* AbstractActionSheetPicker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AbstractActionSheetPicker.m; path = Obstrep/Pickers/AbstractActionSheetPicker.m; sourceTree = SOURCE_ROOT; };
+		35FFA1D1217E17E000442F11 /* ActionSheetCustomPickerDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ActionSheetCustomPickerDelegate.h; path = Obstrep/Pickers/ActionSheetCustomPickerDelegate.h; sourceTree = SOURCE_ROOT; };
+		35FFA1D2217E17E000442F11 /* ActionSheetDatePicker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ActionSheetDatePicker.m; path = Obstrep/Pickers/ActionSheetDatePicker.m; sourceTree = SOURCE_ROOT; };
+		35FFA1D3217E17E000442F11 /* ActionSheetDatePicker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ActionSheetDatePicker.h; path = Obstrep/Pickers/ActionSheetDatePicker.h; sourceTree = SOURCE_ROOT; };
+		35FFA1D4217E17E000442F11 /* ActionSheetPicker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ActionSheetPicker.h; path = Obstrep/Pickers/ActionSheetPicker.h; sourceTree = SOURCE_ROOT; };
+		35FFA1D5217E17E000442F11 /* ActionSheetStringPicker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ActionSheetStringPicker.m; path = Obstrep/Pickers/ActionSheetStringPicker.m; sourceTree = SOURCE_ROOT; };
+		35FFA1D6217E17E100442F11 /* ActionSheetDistancePicker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ActionSheetDistancePicker.h; path = Obstrep/Pickers/ActionSheetDistancePicker.h; sourceTree = SOURCE_ROOT; };
+		35FFA1D7217E17E100442F11 /* ActionSheetLocalePicker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ActionSheetLocalePicker.h; path = Obstrep/Pickers/ActionSheetLocalePicker.h; sourceTree = SOURCE_ROOT; };
+		35FFA1D8217E17E100442F11 /* ActionSheetLocalePicker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ActionSheetLocalePicker.m; path = Obstrep/Pickers/ActionSheetLocalePicker.m; sourceTree = SOURCE_ROOT; };
+		35FFA1D9217E17E100442F11 /* DistancePickerView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = DistancePickerView.m; path = Obstrep/Pickers/DistancePickerView.m; sourceTree = SOURCE_ROOT; };
+		35FFA1DA217E17E100442F11 /* AbstractActionSheetPicker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AbstractActionSheetPicker.h; path = Obstrep/Pickers/AbstractActionSheetPicker.h; sourceTree = SOURCE_ROOT; };
+		35FFA1DB217E17E100442F11 /* ActionSheetStringPicker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ActionSheetStringPicker.h; path = Obstrep/Pickers/ActionSheetStringPicker.h; sourceTree = SOURCE_ROOT; };
+		35FFA1DC217E17E100442F11 /* DistancePickerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = DistancePickerView.h; path = Obstrep/Pickers/DistancePickerView.h; sourceTree = SOURCE_ROOT; };
+		35FFA1DD217E17E100442F11 /* ActionSheetCustomPicker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ActionSheetCustomPicker.m; path = Obstrep/Pickers/ActionSheetCustomPicker.m; sourceTree = SOURCE_ROOT; };
+		35FFA1DE217E17E100442F11 /* SWActionSheet.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SWActionSheet.h; path = Obstrep/Pickers/SWActionSheet.h; sourceTree = SOURCE_ROOT; };
+		35FFA1DF217E17E100442F11 /* ActionSheetDistancePicker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ActionSheetDistancePicker.m; path = Obstrep/Pickers/ActionSheetDistancePicker.m; sourceTree = SOURCE_ROOT; };
+		35FFA1E0217E17E200442F11 /* SWActionSheet.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SWActionSheet.m; path = Obstrep/Pickers/SWActionSheet.m; sourceTree = SOURCE_ROOT; };
+		35FFA1E1217E17E200442F11 /* ActionSheetCustomPicker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ActionSheetCustomPicker.h; path = Obstrep/Pickers/ActionSheetCustomPicker.h; sourceTree = SOURCE_ROOT; };
+		35FFA1EB217E180500442F11 /* LLUtil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LLUtil.h; sourceTree = "<group>"; };
+		35FFA1EC217E180600442F11 /* LLUtil.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LLUtil.m; sourceTree = "<group>"; };
+		35FFA1EF217E182E00442F11 /* LLSqlUpdaterLib.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = LLSqlUpdaterLib.h; path = Sql/LLSqlUpdaterLib.h; sourceTree = "<group>"; };
+		35FFA1F0217E182E00442F11 /* LLSqlUpdaterLib.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = LLSqlUpdaterLib.m; path = Sql/LLSqlUpdaterLib.m; sourceTree = "<group>"; };
+		35FFA1F1217E182E00442F11 /* LLSqlHandlerLib.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = LLSqlHandlerLib.h; path = Sql/LLSqlHandlerLib.h; sourceTree = "<group>"; };
+		35FFA1F2217E182E00442F11 /* LLSqlHandlerLib.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = LLSqlHandlerLib.m; path = Sql/LLSqlHandlerLib.m; sourceTree = "<group>"; };
+		A19B957A448B7EEE84DF90EC /* libPods-GETPRO.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-GETPRO.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		ACBF69ED4F57C0DBBC23F0AE /* Pods-GETPRO.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GETPRO.debug.xcconfig"; path = "../Pods/Target Support Files/Pods-GETPRO/Pods-GETPRO.debug.xcconfig"; sourceTree = "<group>"; };
+		F57FC888A6297391B8FAFFEA /* Pods-GETPRO.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GETPRO.release.xcconfig"; path = "../Pods/Target Support Files/Pods-GETPRO/Pods-GETPRO.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -187,18 +218,16 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				35B9570B19E1770500A470F1 /* libDTCoreText.a in Frameworks */,
 				3581F50817EF5A5100CD42E4 /* QuartzCore.framework in Frameworks */,
 				3581F50617EF571A00CD42E4 /* MobileCoreServices.framework in Frameworks */,
-				3581F50217EF56DF00CD42E4 /* CoreText.framework in Frameworks */,
 				3581F50417EF570500CD42E4 /* ImageIO.framework in Frameworks */,
 				3581F50017EF56C600CD42E4 /* libxml2.dylib in Frameworks */,
-				35F3F23C16C6F9BA007BD383 /* libObstlib.a in Frameworks */,
 				3525A6D615DF00DD00262061 /* MessageUI.framework in Frameworks */,
 				35D222FE15D7C77F0000D887 /* libsqlite3.0.dylib in Frameworks */,
 				356C1C7A15D28B5000D67D5D /* UIKit.framework in Frameworks */,
 				356C1C7C15D28B5000D67D5D /* Foundation.framework in Frameworks */,
 				356C1C7E15D28B5000D67D5D /* CoreGraphics.framework in Frameworks */,
+				288EFB99C96624033629BED9 /* libPods-GETPRO.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -263,7 +292,7 @@
 				356C1C7F15D28B5000D67D5D /* Obstrep */,
 				356C1C7815D28B5000D67D5D /* Frameworks */,
 				356C1C7615D28B5000D67D5D /* Products */,
-				354A6B4716C6A55F00F6B183 /* Obstrep copy-Info.plist */,
+				4DA663C82DCAFE4369AE5773 /* Pods */,
 			);
 			sourceTree = "<group>";
 		};
@@ -278,19 +307,18 @@
 		356C1C7815D28B5000D67D5D /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				35B9570A19E1770500A470F1 /* libDTCoreText.a */,
 				3581F50717EF5A5100CD42E4 /* QuartzCore.framework */,
 				3581F50517EF571A00CD42E4 /* MobileCoreServices.framework */,
 				3581F50317EF570500CD42E4 /* ImageIO.framework */,
 				3581F50117EF56DF00CD42E4 /* CoreText.framework */,
 				3581F4FF17EF56C600CD42E4 /* libxml2.dylib */,
-				3581F4FD17EF557800CD42E4 /* libDTCoreText.a */,
 				35F3F23B16C6F9BA007BD383 /* libObstlib.a */,
 				3525A6D515DF00DD00262061 /* MessageUI.framework */,
 				35D222FD15D7C77F0000D887 /* libsqlite3.0.dylib */,
 				356C1C7915D28B5000D67D5D /* UIKit.framework */,
 				356C1C7B15D28B5000D67D5D /* Foundation.framework */,
 				356C1C7D15D28B5000D67D5D /* CoreGraphics.framework */,
+				A19B957A448B7EEE84DF90EC /* libPods-GETPRO.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -298,7 +326,11 @@
 		356C1C7F15D28B5000D67D5D /* Obstrep */ = {
 			isa = PBXGroup;
 			children = (
-				359A05AE16C702200083021F /* LibHeaders */,
+				35FFA1EE217E181300442F11 /* Sql */,
+				35FFA1EA217E17EF00442F11 /* Utils */,
+				35FFA1CF217E17C700442F11 /* Pickers */,
+				35FFA1CB217E179500442F11 /* Notifications */,
+				35FFA1C7217E177500442F11 /* Json */,
 				35D222FF15D7C7D90000D887 /* Resources */,
 				356229D515D3D9E400FEC4AC /* Util */,
 				353D226B15D2CAB80094FA4B /* ActionPicker */,
@@ -377,18 +409,6 @@
 			name = Model;
 			sourceTree = "<group>";
 		};
-		359A05AE16C702200083021F /* LibHeaders */ = {
-			isa = PBXGroup;
-			children = (
-				35FC0B9C16C730510019CE26 /* ActionSheetPicker.h */,
-				35FC0B9816C72AF60019CE26 /* LLUtil.h */,
-				35FC0B9216C729140019CE26 /* LLJsonHandler.h */,
-				359A05AD16C702200083021F /* LLSqlHandlerLib.h */,
-			);
-			name = LibHeaders;
-			path = ../../Obstlib/Obstlib;
-			sourceTree = "<group>";
-		};
 		35D222FF15D7C7D90000D887 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -404,6 +424,79 @@
 			name = Resources;
 			sourceTree = "<group>";
 		};
+		35FFA1C7217E177500442F11 /* Json */ = {
+			isa = PBXGroup;
+			children = (
+				35FFA1C9217E178900442F11 /* LLJsonHandler.h */,
+				35FFA1C8217E178900442F11 /* LLJsonHandler.m */,
+			);
+			name = Json;
+			sourceTree = "<group>";
+		};
+		35FFA1CB217E179500442F11 /* Notifications */ = {
+			isa = PBXGroup;
+			children = (
+				35FFA1CD217E17BE00442F11 /* LLLocalNotificationHandler.h */,
+				35FFA1CC217E17BD00442F11 /* LLLocalNotificationHandler.m */,
+			);
+			name = Notifications;
+			sourceTree = "<group>";
+		};
+		35FFA1CF217E17C700442F11 /* Pickers */ = {
+			isa = PBXGroup;
+			children = (
+				35FFA1DA217E17E100442F11 /* AbstractActionSheetPicker.h */,
+				35FFA1D0217E17E000442F11 /* AbstractActionSheetPicker.m */,
+				35FFA1E1217E17E200442F11 /* ActionSheetCustomPicker.h */,
+				35FFA1DD217E17E100442F11 /* ActionSheetCustomPicker.m */,
+				35FFA1D1217E17E000442F11 /* ActionSheetCustomPickerDelegate.h */,
+				35FFA1D3217E17E000442F11 /* ActionSheetDatePicker.h */,
+				35FFA1D2217E17E000442F11 /* ActionSheetDatePicker.m */,
+				35FFA1D6217E17E100442F11 /* ActionSheetDistancePicker.h */,
+				35FFA1DF217E17E100442F11 /* ActionSheetDistancePicker.m */,
+				35FFA1D7217E17E100442F11 /* ActionSheetLocalePicker.h */,
+				35FFA1D8217E17E100442F11 /* ActionSheetLocalePicker.m */,
+				35FFA1D4217E17E000442F11 /* ActionSheetPicker.h */,
+				35FFA1DB217E17E100442F11 /* ActionSheetStringPicker.h */,
+				35FFA1D5217E17E000442F11 /* ActionSheetStringPicker.m */,
+				35FFA1DC217E17E100442F11 /* DistancePickerView.h */,
+				35FFA1D9217E17E100442F11 /* DistancePickerView.m */,
+				35FFA1DE217E17E100442F11 /* SWActionSheet.h */,
+				35FFA1E0217E17E200442F11 /* SWActionSheet.m */,
+			);
+			name = Pickers;
+			path = "New Group";
+			sourceTree = "<group>";
+		};
+		35FFA1EA217E17EF00442F11 /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				35FFA1EB217E180500442F11 /* LLUtil.h */,
+				35FFA1EC217E180600442F11 /* LLUtil.m */,
+			);
+			name = Utils;
+			sourceTree = "<group>";
+		};
+		35FFA1EE217E181300442F11 /* Sql */ = {
+			isa = PBXGroup;
+			children = (
+				35FFA1F1217E182E00442F11 /* LLSqlHandlerLib.h */,
+				35FFA1F2217E182E00442F11 /* LLSqlHandlerLib.m */,
+				35FFA1EF217E182E00442F11 /* LLSqlUpdaterLib.h */,
+				35FFA1F0217E182E00442F11 /* LLSqlUpdaterLib.m */,
+			);
+			name = Sql;
+			sourceTree = "<group>";
+		};
+		4DA663C82DCAFE4369AE5773 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				ACBF69ED4F57C0DBBC23F0AE /* Pods-GETPRO.debug.xcconfig */,
+				F57FC888A6297391B8FAFFEA /* Pods-GETPRO.release.xcconfig */,
+			);
+			name = Pods;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -411,6 +504,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 356C1C9915D28B5000D67D5D /* Build configuration list for PBXNativeTarget "GETPRO" */;
 			buildPhases = (
+				F7820724B048E905B58D6A13 /* [CP] Check Pods Manifest.lock */,
 				3525A6D715DF092F00262061 /* ShellScript */,
 				356C1C7115D28B5000D67D5D /* Sources */,
 				356C1C7215D28B5000D67D5D /* Frameworks */,
@@ -432,7 +526,7 @@
 			isa = PBXProject;
 			attributes = {
 				CLASSPREFIX = LL;
-				LastUpgradeCheck = 0600;
+				LastUpgradeCheck = 1000;
 				TargetAttributes = {
 					356C1C7415D28B5000D67D5D = {
 						DevelopmentTeam = 8E6YTJ3MYT;
@@ -469,16 +563,12 @@
 				357C6A4C15DD08E9002D45AA /* iPhoneIcon_Medium.png in Resources */,
 				357431EA15DF2AAE002838B7 /* supportskipped.sql in Resources */,
 				35CC723D16C67A65003A0934 /* Default-568h@2x.png in Resources */,
-				359A05AF16C702200083021F /* LLSqlHandlerLib.h in Resources */,
 				3544D61619028E75000A3B44 /* optionsubid.sql in Resources */,
 				35FC0B8B16C714450019CE26 /* Default.png in Resources */,
 				35FC0B8D16C714560019CE26 /* Default@2x.png in Resources */,
 				35705B9017EF8A300015067A /* Images.xcassets in Resources */,
 				353688611A0160690024F103 /* supportmultipleglobal.sql in Resources */,
-				35FC0B9316C729140019CE26 /* LLJsonHandler.h in Resources */,
-				35FC0B9916C72AF60019CE26 /* LLUtil.h in Resources */,
 				358A908F1903DBED00CC2B7F /* optionsubidkey.sql in Resources */,
-				35FC0B9D16C730510019CE26 /* ActionSheetPicker.h in Resources */,
 				3544BCDA1722E1790059AFA1 /* supportorder.sql in Resources */,
 				35F76FB917834FE60088A7EB /* forcepull.sql in Resources */,
 				3564B88E1B20F935001D33FF /* obstrep.db in Resources */,
@@ -501,6 +591,28 @@
 			shellPath = /bin/sh;
 			shellScript = "${PROJECT_DIR}/tools/bump_build_num.sh \"${PROJECT_DIR}/${INFOPLIST_FILE}\"";
 		};
+		F7820724B048E905B58D6A13 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-GETPRO-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -519,27 +631,40 @@
 				35D222F615D698B10000D887 /* LLAddCandidateViewControler.m in Sources */,
 				35D222FA15D6BE790000D887 /* LLViewData.m in Sources */,
 				35D2230415D7CBB50000D887 /* LLSqlHandler.m in Sources */,
+				35FFA1E6217E17E200442F11 /* DistancePickerView.m in Sources */,
+				35FFA1E9217E17E200442F11 /* SWActionSheet.m in Sources */,
 				35984CD715D911FE00C8394A /* LLCommunicationHandler.m in Sources */,
 				356C506A15DBED86009C509D /* LLCurrentUser.m in Sources */,
 				3525A6D315DE7BAC00262061 /* LLOperator.m in Sources */,
 				3585304316D297F600B4B3AF /* LLSessionsViewController.m in Sources */,
+				35FFA1E5217E17E200442F11 /* ActionSheetLocalePicker.m in Sources */,
 				3585304616D2B03100B4B3AF /* LLCaseTableViewController.m in Sources */,
+				35FFA1E8217E17E200442F11 /* ActionSheetDistancePicker.m in Sources */,
 				3522D43316D3F820005629AA /* LLSession.m in Sources */,
 				3522D43616D3F91F005629AA /* LLSessionState.m in Sources */,
 				3522D43A16D41184005629AA /* LLDbSessionCase.m in Sources */,
 				3522D43D16D41BFB005629AA /* LLCaseProcedure.m in Sources */,
 				3522D44016D43436005629AA /* LLSessionHandler.m in Sources */,
+				35FFA1ED217E180600442F11 /* LLUtil.m in Sources */,
 				352E479416D564CF0079C4DF /* LLSummationViewController.m in Sources */,
 				35C8E67D18FB00CC00981F28 /* ActionSheetPickerCustomDelegate.m in Sources */,
 				3504401916D6989700F7216A /* ActionSheetPickerGlobalRatingDelegate.m in Sources */,
 				3544D614190138BB000A3B44 /* LLCaseProcedureOption.m in Sources */,
+				35FFA1F3217E182E00442F11 /* LLSqlUpdaterLib.m in Sources */,
 				3504401C16D6AD4100F7216A /* LLCandidateCaseProcedure.m in Sources */,
 				3504402216D6C64D00F7216A /* LLDbCandidateCaseProcedure.m in Sources */,
+				35FFA1E3217E17E200442F11 /* ActionSheetDatePicker.m in Sources */,
+				35FFA1E2217E17E200442F11 /* AbstractActionSheetPicker.m in Sources */,
 				3504402516D6CF3300F7216A /* LLDbCandidateCaseProcedureOption.m in Sources */,
+				35FFA1CE217E17BE00442F11 /* LLLocalNotificationHandler.m in Sources */,
+				35FFA1F4217E182E00442F11 /* LLSqlHandlerLib.m in Sources */,
 				3504402816D6D01E00F7216A /* LLDbCandidateCaseProcedureGlobal.m in Sources */,
+				35FFA1E4217E17E200442F11 /* ActionSheetStringPicker.m in Sources */,
 				35781C4B16D9487300E69C90 /* LLDbCaseProcedure.m in Sources */,
 				35781C4E16D9494A00E69C90 /* LLDbCaseProcedureOption.m in Sources */,
+				35FFA1E7217E17E200442F11 /* ActionSheetCustomPicker.m in Sources */,
 				3544BCD81722DD6B0059AFA1 /* LLDbSession.m in Sources */,
+				35FFA1CA217E178900442F11 /* LLJsonHandler.m in Sources */,
 				35FF2A0517E7AAD9002E3AB8 /* ActionSheetPickerMasteryRatingDelegate.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -571,18 +696,30 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
 				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
@@ -596,7 +733,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 5.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -608,17 +745,28 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
 				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
@@ -626,7 +774,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 5.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
 				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -636,6 +784,7 @@
 		};
 		356C1C9A15D28B5000D67D5D /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = ACBF69ED4F57C0DBBC23F0AE /* Pods-GETPRO.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
@@ -644,10 +793,11 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Obstrep/GETPRO-Prefix.pch";
 				INFOPLIST_FILE = "Obstrep/GETPRO-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 7.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
-				ONLY_ACTIVE_ARCH = NO;
-				OTHER_LDFLAGS = "-ObjC";
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = "$(inherited)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.2ldev.getpro;
 				PRODUCT_NAME = GETPRO;
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
@@ -658,6 +808,7 @@
 		};
 		356C1C9B15D28B5000D67D5D /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = F57FC888A6297391B8FAFFEA /* Pods-GETPRO.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
@@ -666,10 +817,11 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Obstrep/GETPRO-Prefix.pch";
 				INFOPLIST_FILE = "Obstrep/GETPRO-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 7.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
-				ONLY_ACTIVE_ARCH = NO;
-				OTHER_LDFLAGS = "-ObjC";
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = "$(inherited)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.2ldev.getpro;
 				PRODUCT_NAME = GETPRO;
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";

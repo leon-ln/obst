@@ -20,12 +20,12 @@
 @property (strong,readonly) NSString *candidateGuid;
 
 
--(BOOL)isLastCaseForIndex:(int)index;
--(BOOL)hasNextCaseForIndex:(int)index;
+-(BOOL)isLastCaseForIndex:(NSInteger)index;
+-(BOOL)hasNextCaseForIndex:(NSInteger)index;
 -(BOOL)isCompleted;
 
 -(id<LLCase>)startSession;
--(id<LLCase>)nextCaseForIndex:(int)index;
+-(id<LLCase>)nextCaseForIndex:(NSInteger)index;
 
 -(void)saveStateWithCase:(id<LLCase>)cas;
 
@@ -35,7 +35,7 @@
 
 -(NSArray*)hasAnswers;
 
--(NSString*)getTitleForCaseIndex:(int)index;
+-(NSString*)getTitleForCaseIndex:(NSInteger)index;
 
 -(id)initWithId:(unsigned int)sessionId operatorId:(int)operatorId candidateGuid:(NSString*)candidateGuid state:(LLSessionState*)state;
 
