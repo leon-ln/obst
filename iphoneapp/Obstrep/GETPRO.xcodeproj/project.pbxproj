@@ -465,7 +465,6 @@
 				35FFA1E0217E17E200442F11 /* SWActionSheet.m */,
 			);
 			name = Pickers;
-			path = "New Group";
 			sourceTree = "<group>";
 		};
 		35FFA1EA217E17EF00442F11 /* Utils */ = {
